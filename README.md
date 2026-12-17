@@ -1,3 +1,19 @@
+# Seerah Explorer — The First Twenty Years
+
+An educational web project exploring the verified events of the first twenty years of the life of Prophet Muhammad ﷺ (approx. 570–590 CE), based on classical sources and *Ar-Raheeq Al-Makhtum*.
+
+## Team Members & Contributions
+
+| Name | Roll # | Role | Contribution |
+| :--- | :--- | :--- | :--- |
+| **Abdul Aali** | 001 | Website Development | Website design, structure, layout, and interactive features |
+| **M. Hammad** | 23 | Website Development | Website development, styling, and content integration |
+| **M. Lakhmeer Allam** | 27 | Research | Data collection and historical research on the first 20 years |
+| **M. Rafay** | 30 | Research | Historical research, source review, and event compilation |
+| **M. Waqar** | 35 | Research | Historical research and timeline data verification |
+
+## Live Preview
+*(Deployment ke baad yahan apna GitHub Pages link paste kar dein)*
 # SEERAH EXPLORER — The First Twenty Years of Prophet Muhammad ﷺ
 
 **Subtitle:** An Educational Journey Through Early Seerah  

@@ -1,0 +1,89 @@
+[
+  {
+    "id": "plc-01",
+    "name": "Makkah al-Mukarramah",
+    "arabicName": "مكة المكرمة",
+    "region": "Hijaz (Western Arabia)",
+    "mapPos": { "x": 46, "y": 73 },
+    "isSchematicOnly": true,
+    "historicalRole": "Birthplace of Prophet Muhammad ﷺ, site of the Sacred Kaaba, Dar al-Nadwah, Shi'b Bani Hashim, and Hilf al-Fudul, as well as the city where he grew up under Abdul Muttalib and Abu Talib and worked as a shepherd.",
+    "relatedEvents": [
+      "Qusayy ibn Kilab unites Quraysh & organizes Kaaba offices",
+      "Rediscovery of Zamzam & vow of Abdullah",
+      "Birth in Shi'b Bani Hashim (9 Rabi' al-Awwal, Year of the Elephant)",
+      "Rain supplication (Istisqa) by the Kaaba wall & Hilf al-Fudul"
+    ],
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 50–53, 78–90"
+  },
+  {
+    "id": "plc-02",
+    "name": "Territory of Banu Sa'd ibn Bakr",
+    "arabicName": "ديار بني سعد بن بكر",
+    "region": "Desert Southeast / East of Makkah",
+    "mapPos": { "x": 58, "y": 76 },
+    "isSchematicOnly": true,
+    "historicalRole": "Bedouin desert homeland of foster mother Halimah al-Sa'diyyah where Prophet Muhammad ﷺ spent his early childhood (up to age ~4–5), gaining desert vigor, eloquent Arabic, and experiencing the Opening of the Chest (Shaq al-Sadr).",
+    "relatedEvents": [
+      "Foster nursing & upbringing with Halimah al-Sa'diyyah",
+      "Blossoming of livestock and household provisions",
+      "Opening of the Chest (Shaq al-Sadr) by Angel Jibril عليه السلام"
+    ],
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 84–87"
+  },
+  {
+    "id": "plc-03",
+    "name": "Al-Abwa'",
+    "arabicName": "الأبواء",
+    "region": "Between Makkah and Yathrib",
+    "mapPos": { "x": 43, "y": 58 },
+    "isSchematicOnly": true,
+    "historicalRole": "Settlement located roughly halfway between Makkah and Yathrib where mother Aminah bint Wahb fell ill on the return journey from Madinah and passed away when Muhammad ﷺ was six years old.",
+    "relatedEvents": [
+      "Return journey from Yathrib at age 6",
+      "Passing of Aminah bint Wahb and burial at Al-Abwa'"
+    ],
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 87"
+  },
+  {
+    "id": "plc-04",
+    "name": "Yathrib (Al-Madinah)",
+    "arabicName": "يثرب (المدينة المنورة)",
+    "region": "Northern Hijaz",
+    "mapPos": { "x": 45, "y": 46 },
+    "isSchematicOnly": true,
+    "historicalRole": "Oasis settlement north of Makkah where Abdullah ibn Abdul Muttalib passed away and was buried, and which Aminah visited with six-year-old Muhammad ﷺ and Umm Ayman to see his grave and maternal relatives of Banu Najjar.",
+    "relatedEvents": [
+      "Passing and burial of father Abdullah ibn Abdul Muttalib",
+      "One-month visit with mother Aminah & Umm Ayman at age 6"
+    ],
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 82, 87"
+  },
+  {
+    "id": "plc-05",
+    "name": "Vicinity of Ukaz",
+    "arabicName": "عكاظ ونواحيها",
+    "region": "East of Makkah (Najd/Hijaz Border)",
+    "mapPos": { "x": 62, "y": 66 },
+    "isSchematicOnly": true,
+    "historicalRole": "Historic regional gathering and market area near which the clashes of Harb al-Fijar unfolded between Quraysh/Kinanah and Qays 'Aylan when the Prophet ﷺ was fifteen years old.",
+    "relatedEvents": [
+      "Harb al-Fijar (Sacrilegious War) at age 15",
+      "Young Muhammad ﷺ collecting arrows for his uncles"
+    ],
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 89"
+  },
+  {
+    "id": "plc-06",
+    "name": "Busra (Southern Syria / Bilad al-Sham)",
+    "arabicName": "بصرى (بلاد الشام)",
+    "region": "Hawran Region, Levant (Syria)",
+    "mapPos": { "x": 52, "y": 14 },
+    "isSchematicOnly": true,
+    "historicalRole": "Northern destination of Quraysh's summer trade caravans in Bilad al-Sham where twelve-year-old Muhammad ﷺ traveled with Abu Talib and encountered the monk Bahira.",
+    "relatedEvents": [
+      "Merchant caravan journey with Abu Talib at age ~12",
+      "Meeting with the monk Bahira (subject to scholarly Isnad notes)"
+    ],
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 88–89"
+  }
+]

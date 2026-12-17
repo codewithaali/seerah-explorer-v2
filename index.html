@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seerah Explorer — The First Twenty Years of Prophet Muhammad ﷺ</title>
+  <meta name="description" content="Interactive source-verified Seerah platform covering Events, Dates, Age, and History from pre-Islamic Arabia through age ~20 with real place & section imagery." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="top"></div>
+
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
+
+  <input type="file" id="real-photo-file-input" accept="image/*" class="visually-hidden" />
+
+  <div class="top-notice-bar" role="region" aria-label="Academic Verification Notice">
+    <div class="container top-notice-inner">
+      <p class="notice-text" data-i18n="topNotice">
+        <strong>Verified Source:</strong> <em>Ar-Raheeq Al-Makhtum</em> (الرحیق المختوم — Urdu Ed., Printed pp. 33–95) &bull;
+        <strong>Visual Standard:</strong> Zero physical depictions of Prophets or Sahaba (RAA)
+      </p>
+      <div class="top-utility-actions">
+        <button type="button" class="lang-switch-btn" id="btn-lang-toggle" aria-label="Switch between English and Urdu">
+          اردو / UR
+        </button>
+        <button type="button" class="lang-switch-btn" id="btn-print-summary" data-i18n="printBtn">
+          Print Handout
+        </button>
+        <span class="notice-badge" id="server-status-badge">Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" data-section="home" aria-label="Seerah Explorer Home">
+        <span class="brand-emblem" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">Seerah Explorer</span>
+          <span class="brand-sub" lang="ur" dir="rtl">الرحیق المختوم • ابتدائی بیس سال</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-section="home" data-i18n="navHome">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about" data-i18n="navAbout">About</a></li>
+          <li><a href="#timeline" class="nav-link" data-section="timeline" data-i18n="navTimeline">Timeline</a></li>
+          <li><a href="#chapters" class="nav-link" data-section="chapters" data-i18n="navChapters">Chapters</a></li>
+          <li><a href="#lineage" class="nav-link" data-section="lineage" data-i18n="navLineage">Lineage</a></li>
+          <li><a href="#personalities" class="nav-link" data-section="personalities" data-i18n="navPersonalities">Personalities</a></li>
+          <li><a href="#places-map" class="nav-link" data-section="places-map" data-i18n="navPlaces">Places &amp; Map</a></li>
+          <li><a href="#disputes" class="nav-link" data-section="disputes" data-i18n="navDisputes">Scholarly Notes</a></li>
+          <li><a href="#documentary" class="nav-link" data-section="documentary" data-i18n="navDocumentary">Documentary</a></li>
+          <li><a href="#library" class="nav-link" data-section="library" data-i18n="navLibrary">Library</a></li>
+          <li><a href="#quiz" class="nav-link" data-section="quiz" data-i18n="navQuiz">Quiz</a></li>
+          <li><a href="#team" class="nav-link" data-section="team" data-i18n="navTeam">Team</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section" id="home" aria-labelledby="hero-heading">
+      <div class="hero-bg-photo" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-kicker" data-i18n="heroKicker">HITMS &bull; Computer Science &bull; Events, Dates, Age &amp; History</p>
+          <h1 class="hero-title" id="hero-heading">
+            <span data-i18n="heroTitleStart">The First Twenty Years of</span>
+            <span class="amber-accent">Prophet Muhammad ﷺ</span>
+          </h1>
+          <p class="hero-arabic-banner" lang="ar" dir="rtl">
+            سِيرَةُ النَّبِيِّ مُحَمَّدٍ ﷺ — مِّنْ مَوْلِدِهِ الْمُبَارَكِ إِلَى حِلْفِ الْفُضُولِ
+          </p>
+          <p class="hero-lead" data-i18n="heroLead">
+            An interactive frosted-glass Seerah exploration covering Events, Dates, Age, and History from pre-Islamic
+            Arabia through age twenty—verified against Ar-Raheeq Al-Makhtum (printed pp. 33–95).
+          </p>
+
+          <div class="hero-actions">
+            <a href="#timeline" class="btn btn-amber" data-section="timeline" data-i18n="ctaTimeline">Explore Timeline</a>
+            <a href="#places-map" class="btn btn-glass" data-section="places-map" data-i18n="ctaPlaces">Places &amp; Photos</a>
+            <a href="#documentary" class="btn btn-glass" data-section="documentary" data-i18n="ctaDocumentary">Watch Documentary</a>
+          </div>
+
+          <div class="hero-stats" role="list" aria-label="Key Project Highlights">
+            <div class="stat-card glass-card" role="listitem">
+              <span class="stat-value">0–20 Yrs</span>
+              <span class="stat-label" data-i18n="statAgeScope">Age &amp; Historical Scope</span>
+            </div>
+            <div class="stat-card glass-card" role="listitem">
+              <span class="stat-value">14 + 10</span>
+              <span class="stat-label" data-i18n="statMilestones">Events &amp; Chapters</span>
+            </div>
+            <div class="stat-card glass-card" role="listitem">
+              <span class="stat-value">pp. 33–95</span>
+              <span class="stat-label" data-i18n="statPages">Ar-Raheeq Al-Makhtum</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-medallion-panel" aria-label="Islamic Geometric Emblem">
+          <div class="medallion-frame glass-card">
+            <svg class="geometric-svg" viewBox="0 0 320 320" role="img" aria-label="Eight-pointed Islamic star geometric ornament">
+              <defs>
+                <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F0A548" />
+                  <stop offset="100%" stop-color="#D9822B" />
+                </linearGradient>
+              </defs>
+              <circle cx="160" cy="160" r="146" fill="none" stroke="url(#amberGrad)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.75" />
+              <circle cx="160" cy="160" r="126" fill="rgba(255,255,255,0.04)" stroke="url(#amberGrad)" stroke-width="2" />
+              <rect x="85" y="85" width="150" height="150" fill="none" stroke="url(#amberGrad)" stroke-width="1.8" opacity="0.85" />
+              <rect x="85" y="85" width="150" height="150" fill="none" stroke="url(#amberGrad)" stroke-width="1.8" transform="rotate(45 160 160)" opacity="0.85" />
+              <circle cx="160" cy="160" r="72" fill="rgba(7, 19, 31, 0.88)" stroke="url(#amberGrad)" stroke-width="2" />
+            </svg>
+            <div class="medallion-center-text">
+              <span class="medallion-calligraphy" lang="ar" dir="rtl">مُحَمَّدٌ ﷺ</span>
+              <span class="medallion-caption">Al-Amin &bull; الأمين</span>
+              <span class="medallion-subcaption">Events &bull; Dates &bull; Age &bull; History</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-sand page-section hidden-page" id="about" aria-labelledby="about-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-hero.jpg.jpg');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="aboutTag">Academic Scope &amp; Methodology</span>
+          <h2 class="section-title" id="about-heading" data-i18n="aboutTitle">About This Seerah Research</h2>
+          <p class="section-subtitle" data-i18n="aboutSub">
+            Covers Events, Dates, Age, and History from pre-Islamic Arabia through age ~20.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="info-card glass-light-card">
+            <h3 data-i18n="aboutCard1Title">Events, Dates, Age &amp; History</h3>
+            <p data-i18n="aboutCard1Body">
+              Every milestone presents the Event, historical Date, Prophetic Age, and broader History up to ~20 years
+              (with brief context for ages 25, 35, and 40).
+            </p>
+            <p class="card-note">Click any card across the site to open a popup detail box.</p>
+          </article>
+
+          <article class="info-card glass-light-card">
+            <h3 data-i18n="aboutCard2Title">Ar-Raheeq Al-Makhtum Verification</h3>
+            <p data-i18n="aboutCard2Body">
+              Verified against Ar-Raheeq Al-Makhtum (Urdu edition, printed pp. 33–95) and your coursework notes,
+              clearly marking disputed dates, ages, and Isnad notes.
+            </p>
+            <p class="card-note">Toggle Urdu / EN anytime to read headings and summaries in Urdu or English.</p>
+          </article>
+
+          <article class="info-card glass-light-card">
+            <h3 data-i18n="aboutCard3Title">Real Place Photos &amp; Zero Depictions</h3>
+            <p data-i18n="aboutCard3Body">
+              Zero physical depictions of Prophets or Sahaba. Real location and background photos can be placed in
+              assets/images/ or attached directly via the button on any place card.
+            </p>
+            <p class="card-note">Includes Print Handout option for classroom distribution.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE TIMELINE SECTION -->
+    <section class="section section-slate page-section hidden-page" id="timeline" aria-labelledby="timeline-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-timeline.jpg.jpg');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Events &bull; Dates &bull; Age &bull; History</span>
+          <h2 class="section-title" id="timeline-heading" data-i18n="timelineTitle">Interactive Seerah Timeline</h2>
+          <p class="section-subtitle" data-i18n="timelineSub">
+            Filter by stage or search by event, date, age, or location; click "Open History Popup" for full details.
+          </p>
+        </div>
+
+        <div class="search-filter-row">
+          <input
+            type="search"
+            id="timeline-search"
+            class="search-input"
+            placeholder="Search timeline by event, date (571, Rabi' al-Awwal), age (6, 12, 15, 20), or place..."
+          />
+          <span class="library-count" id="timeline-count">Showing events</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Timeline Stage Filters">
+          <button type="button" class="filter-btn active" data-filter="all">All Milestones</button>
+          <button type="button" class="filter-btn" data-filter="pre-birth">Pre-Birth &amp; Elephant</button>
+          <button type="button" class="filter-btn" data-filter="infancy">Birth &amp; Banu Sa'd</button>
+          <button type="button" class="filter-btn" data-filter="childhood">Childhood (Ages 4–8)</button>
+          <button type="button" class="filter-btn" data-filter="guardianship">Abu Talib &amp; Busra</button>
+          <button type="button" class="filter-btn" data-filter="youth">Youth (~15–20 Years)</button>
+          <button type="button" class="filter-btn" data-filter="disputed">Scholarly Notes / Disputed</button>
+        </div>
+
+        <div id="timeline-container" class="timeline-list" aria-live="polite">
+          <p class="loading-state">Loading verified timeline events...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DETAILED CHAPTERS SECTION -->
+    <section class="section section-sand page-section hidden-page" id="chapters" aria-labelledby="chapters-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-library.jpg.jpg');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">10 Verified Study Modules</span>
+          <h2 class="section-title" id="chapters-heading" data-i18n="chaptersTitle">Detailed Historical Chapters</h2>
+          <p class="section-subtitle" data-i18n="chaptersSub">
+            Search chapters or select a tab to inspect historical points, lessons, or open a popup box.
+          </p>
+        </div>
+
+        <div class="search-filter-row">
+          <input
+            type="search"
+            id="chapter-search"
+            class="search-input"
+            placeholder="Search chapters by topic, page number (pp. 33–95), or key term..."
+          />
+          <span class="library-count" id="chapter-count">10 Chapters</span>
+        </div>
+
+        <div class="chapters-layout">
+          <div class="chapter-tabs" id="chapter-tabs" role="tablist" aria-label="Seerah Chapters"></div>
+          <article class="chapter-detail-panel glass-light-card" id="chapter-detail-panel" role="tabpanel" aria-live="polite">
+            <p class="loading-state">Loading chapter details...</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LINEAGE TREE SECTION -->
+    <section class="section section-slate page-section hidden-page" id="lineage" aria-labelledby="lineage-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-places.jpg.jpg');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Nasab Nama &bull; Verified Ancestry</span>
+          <h2 class="section-title" id="lineage-heading" data-i18n="lineageTitle">Prophetic Lineage</h2>
+          <p class="section-subtitle" data-i18n="lineageSub">
+            Click any ancestor node to open a popup box with era, role, and historical notes.
+          </p>
+        </div>
+
+        <div id="lineage-tree-container" class="lineage-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 6. PERSONALITIES SECTION -->
+    <section class="section section-sand page-section hidden-page" id="personalities" aria-labelledby="personalities-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-hero.jpg.jpg');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Ancestry, Guardians &amp; Caregivers</span>
+          <h2 class="section-title" id="personalities-heading" data-i18n="personalitiesTitle">Key Personalities in the Early Years</h2>
+          <p class="section-subtitle" data-i18n="personalitiesSub">
+            Calligraphic monograms only (zero physical depictions)—click any card to open a popup box.
+          </p>
+        </div>
+
+        <div id="personalities-grid" class="cards-grid personalities-grid" aria-live="polite">
+          <p class="loading-state">Loading personalities...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HISTORICAL PLACES, REAL PHOTOS & SCHEMATIC MAP -->
+    <section class="section section-slate page-section hidden-page" id="places-map" aria-labelledby="places-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-places.jpg.jpg');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Geography, Real Place Photos &amp; Route Map</span>
+          <h2 class="section-title" id="places-heading" data-i18n="placesTitle">Historical Places, Photos &amp; Schematic Map</h2>
+          <p class="section-subtitle" data-i18n="placesSub">
+            Each place box supports real photos (assets/images/places/...) plus live photo attachment and popup view.
+          </p>
+        </div>
+
+        <div class="map-disclaimer-banner" role="note">
+          <strong>Photo &amp; Schematic Notice:</strong> Place boxes load real images from <code>assets/images/places/</code>
+          when present, or you can click <strong>Attach Photo</strong> on any place box to load an image from your device.
+          Zero human depictions.
+        </div>
+
+        <div class="map-workspace">
+          <div class="map-canvas-card">
+            <div id="schematic-map-container" class="schematic-map-container" aria-label="Interactive Schematic Map of Hijaz and Southern Syria"></div>
+            <div class="map-legend">
+              <span><i class="legend-dot dot-gold"></i> Click a marker or pill to inspect place</span>
+              <span><i class="legend-line"></i> Schematic Journey &amp; Trade Routes</span>
+            </div>
+          </div>
+
+          <aside class="place-inspector-card glass-light-card" id="place-inspector-card" aria-live="polite">
+            <p class="loading-state">Loading historical locations...</p>
+          </aside>
+        </div>
+
+        <div class="places-quick-pills" id="places-quick-pills" aria-label="Quick Location Selector"></div>
+
+        <div class="places-gallery-block">
+          <h3 class="subsection-heading" data-i18n="placesGalleryTitle">Historical Place Photo Boxes</h3>
+          <div id="places-illustration-grid" class="places-gallery-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SCHOLARLY DISPUTES & VERIFICATION -->
+    <section class="section section-sand page-section hidden-page" id="disputes" aria-labelledby="disputes-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-library.jpg.jpg');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Source Audit &amp; Scholarly Precision</span>
+          <h2 class="section-title" id="disputes-heading" data-i18n="disputesTitle">Scholarly Notes &amp; Variant Reports</h2>
+          <p class="section-subtitle" data-i18n="disputesSub">
+            Variant dates, ages, and Isnad notes highlighted in Ar-Raheeq Al-Makhtum (printed pp. 33–95).
+          </p>
+        </div>
+
+        <div id="disputes-grid" class="disputes-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 9. DOCUMENTARY SECTION -->
+    <section class="section section-twilight page-section hidden-page" id="documentary" aria-labelledby="documentary-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-hero.jpg.jpg'); opacity:0.18;" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header section-header-light">
+          <span class="section-tag">Group Multimedia Presentation</span>
+          <h2 class="section-title" id="documentary-heading" data-i18n="docTitle">Seerah Documentary Showcase</h2>
+          <p class="section-subtitle" data-i18n="docSub">
+            Save your exported documentary at assets/videos/seerah-documentary.mp4 or choose a local MP4 file below.
+          </p>
+        </div>
+
+        <div class="video-showcase-card glass-dark-card">
+          <div class="video-player-wrapper">
+            <video
+              id="seerah-video-player"
+              class="video-element"
+              controls
+              preload="metadata"
+              poster=""
+            >
+              <source src="assets/videos/seerah-documentary.mp4" type="video/mp4" />
+              Your browser does not support the HTML5 video element.
+            </video>
+
+            <div class="video-fallback-overlay" id="video-fallback-overlay">
+              <div class="fallback-badge">Documentary Video Slot Ready</div>
+              <h3>assets/videos/seerah-documentary.mp4</h3>
+              <p>
+                Place your group MP4 documentary in <code>assets/videos/seerah-documentary.mp4</code> or select an MP4
+                file from your computer to preview during your presentation.
+              </p>
+              <label class="btn btn-amber video-upload-label" for="local-video-input">
+                Load Local MP4 File
+              </label>
+              <input type="file" id="local-video-input" accept="video/mp4,video/*" class="visually-hidden" />
+            </div>
+          </div>
+
+          <div class="video-meta-bar">
+            <div>
+              <h3 class="video-meta-title">The First Twenty Years — Group Documentary</h3>
+              <p class="video-meta-desc">
+                Covers Events, Dates, Age, and History from pre-Islamic Arabia through Hilf al-Fudul (~age 20).
+              </p>
+            </div>
+            <div class="video-controls-right">
+              <span class="duration-pill" id="video-duration-badge">MP4 Ready</span>
+              <button type="button" class="btn btn-glass btn-sm" id="btn-fullscreen-video">
+                Fullscreen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. RESEARCH LIBRARY SECTION -->
+    <section class="section section-sand page-section hidden-page" id="library" aria-labelledby="library-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-library.jpg.jpg');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Citations &amp; Source Verification</span>
+          <h2 class="section-title" id="library-heading" data-i18n="libraryTitle">Research Library &amp; Bibliography</h2>
+          <p class="section-subtitle" data-i18n="librarySub">
+            Search verified sources and page numbers from Ar-Raheeq Al-Makhtum (printed pp. 33–95).
+          </p>
+        </div>
+
+        <div class="library-toolbar">
+          <label for="library-search" class="visually-hidden">Search sources by title, author, or topic</label>
+          <input
+            type="search"
+            id="library-search"
+            class="search-input"
+            placeholder="Search by book title, author, page number (e.g. p. 83), or topic..."
+          />
+          <span class="library-count" id="library-count">Showing sources</span>
+        </div>
+
+        <div id="library-list" class="library-grid" aria-live="polite">
+          <p class="loading-state">Loading research references...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. INTERACTIVE QUIZ SECTION -->
+    <section class="section section-slate page-section hidden-page" id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-timeline.jpg.jpg');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header quiz-header-flex">
+          <div>
+            <span class="section-tag">Knowledge Assessment</span>
+            <h2 class="section-title" id="quiz-heading" data-i18n="quizTitle">Interactive Seerah Quiz (12 Questions)</h2>
+            <p class="section-subtitle" data-i18n="quizSub">
+              Test Events, Dates, Age, and History with shuffle mode and missed-question review.
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline-dark btn-sm" id="btn-shuffle-quiz">
+            Shuffle &amp; Restart
+          </button>
+        </div>
+
+        <div class="quiz-card glass-light-card" id="quiz-card" aria-live="polite">
+          <div class="quiz-topbar">
+            <span class="quiz-progress-text" id="quiz-progress-text">Question 1 of 12</span>
+            <span class="quiz-score-text" id="quiz-score-text">Score: 0 / 12</span>
+          </div>
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 8.33%;"></div>
+          </div>
+
+          <div id="quiz-stage" class="quiz-stage">
+            <p class="loading-state">Loading quiz questions...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. PROJECT TEAM SECTION -->
+    <section class="section section-sand page-section hidden-page" id="team" aria-labelledby="team-heading">
+  <div class="section-bg-photo" style="background-image:url('assets/images/bg-places.jpg.jpg');" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-header team-header-row">
+      <div>
+        <span class="section-tag">Academic Credits</span>
+        <h2 class="section-title" id="team-heading" data-i18n="teamTitle">Project Team &amp; Course Details</h2>
+        <p class="section-subtitle" id="course-meta-display">
+          <strong>Institution:</strong> Hyderabad Institute for Management and Science (HITMS) &bull;
+          <strong>Department:</strong> Computer Science &bull;
+          <strong>Instructor:</strong> Sir Hafiz Sufiyan
+        </p>
+      </div>
+      <button type="button" class="btn btn-amber" id="btn-open-team-editor">
+        Edit Team Details
+      </button>
+    </div>
+
+    <div id="team-grid" class="cards-grid team-grid">
+      <div class="team-card">
+        <span class="team-role-badge">Website Development</span>
+        <h3 class="team-member-name">Abdul Aali</h3>
+        <p class="team-member-meta">Roll #: 001</p>
+        <p class="team-member-task">Core UI/UX theme styling, navigation bar, language switch, interactive Timeline, and Chapters module.</p>
+      </div>
+
+      <div class="team-card">
+        <span class="team-role-badge">Website Development</span>
+        <h3 class="team-member-name">M. Hammad</h3>
+        <p class="team-member-meta">Roll #: 23</p>
+        <p class="team-member-task">Places &amp; Map integration, Research Library search, Interactive Quiz, Documentary section, and GitHub deployment.</p>
+      </div>
+
+      <div class="team-card">
+        <span class="team-role-badge">Research</span>
+        <h3 class="team-member-name">M. Lakhmeer Allam</h3>
+        <p class="team-member-meta">Roll #: 27</p>
+        <p class="team-member-task">Historical research and data collection on the first 20 years of the Seerah.</p>
+      </div>
+
+      <div class="team-card">
+        <span class="team-role-badge">Research</span>
+        <h3 class="team-member-name">M. Rafay</h3>
+        <p class="team-member-meta">Roll #: 30</p>
+        <p class="team-member-task">Research, source verification, and event documentation.</p>
+      </div>
+
+      <div class="team-card">
+        <span class="team-role-badge">Research</span>
+        <h3 class="team-member-name">M. Waqar</h3>
+        <p class="team-member-meta">Roll #: 35</p>
+        <p class="team-member-task">Historical research and compilation of verified timeline details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer page-section hidden-page" id="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Seerah Explorer — The First Twenty Years of Prophet Muhammad ﷺ</p>
+        <p class="footer-copy">
+          Primary Reference: <em>Ar-Raheeq Al-Makhtum</em> (الرحیق المختوم — Urdu Ed., Printed pp. 33–95) &bull;
+          HITMS Computer Science Research Project.
+        </p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="back-to-top" id="btn-back-to-top">Back to Top ↑</button>
+        <button type="button" class="back-to-top" id="btn-home-only">Only Home View</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Popup Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Popup Details</h3>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close popup">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
