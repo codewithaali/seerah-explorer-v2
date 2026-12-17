@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Seerah Explorer — Responsive Breakpoints & Presentation Polish
+   ========================================================================== */
+
+/* Large Tablets & Small Laptops (<= 1080px) */
+@media (max-width: 1080px) {
+  .nav-link {
+    padding: 6px 7px;
+    font-size: 0.78rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 28px;
+  }
+
+  .medallion-frame {
+    width: 265px;
+    height: 265px;
+  }
+
+  .chapters-layout {
+    grid-template-columns: 270px 1fr;
+  }
+
+  .map-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .schematic-map-container {
+    min-height: 360px;
+  }
+}
+
+/* Tablets & Mobile Navigation Drawer (<= 920px) */
+@media (max-width: 920px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .primary-nav {
+    position: fixed;
+    top: 110px;
+    left: 0;
+    right: 0;
+    background: var(--emerald-950);
+    border-bottom: 2px solid var(--gold-500);
+    padding: 16px 20px 22px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.28s ease, opacity 0.28s ease;
+    z-index: 999;
+  }
+
+  .primary-nav.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    border: 1px solid rgba(197, 155, 39, 0.14);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    margin: 0 auto;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chapters-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+
+  .chapter-tab-btn {
+    flex: 0 0 210px;
+  }
+}
+
+/* Mobile Phones (<= 600px) */
+@media (max-width: 600px) {
+  .top-notice-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+
+  .primary-nav {
+    top: 128px;
+  }
+
+  .section {
+    padding: 54px 0;
+  }
+
+  .hero-section {
+    padding: 46px 0 54px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .medallion-frame {
+    width: 230px;
+    height: 230px;
+  }
+
+  .medallion-calligraphy {
+    font-size: 1.85rem;
+  }
+
+  .timeline-list {
+    padding-left: 20px;
+  }
+
+  .timeline-item {
+    padding: 16px;
+  }
+
+  .timeline-item::before {
+    left: -29px;
+  }
+
+  .chapter-detail-panel,
+  .quiz-card,
+  .place-inspector-card {
+    padding: 18px;
+  }
+
+  .video-meta-bar {
+    padding: 14px 16px;
+  }
+
+  .edit-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Wide Projector / Full-HD Screens (>= 1440px) */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1320px;
+  }
+
+  html {
+    font-size: 17px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .top-notice-bar,
+  .site-header,
+  .hero-actions,
+  .filter-bar,
+  .video-fallback-overlay,
+  .quiz-actions-row,
+  #btn-open-team-editor,
+  .back-to-top,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  .section {
+    padding: 24px 0;
+    break-inside: avoid;
+  }
+}
