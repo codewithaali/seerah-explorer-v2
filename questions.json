@@ -1,0 +1,158 @@
+[
+  {
+    "id": "q-01",
+    "question": "According to Ar-Raheeq Al-Makhtum, which day of the week was Prophet Muhammad ﷺ born?",
+    "options": [
+      "Friday",
+      "Monday",
+      "Wednesday",
+      "Sunday"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ar-Raheeq Al-Makhtum (printed p. 83) states that Prophet Muhammad ﷺ was born on a Monday morning in Rabi' al-Awwal during the Year of the Elephant.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 83"
+  },
+  {
+    "id": "q-02",
+    "question": "Which date in Rabi' al-Awwal is preferred in Ar-Raheeq Al-Makhtum for the Prophet's ﷺ birth?",
+    "options": [
+      "1st Rabi' al-Awwal",
+      "9th Rabi' al-Awwal",
+      "18th Rabi' al-Awwal",
+      "27th Rabi' al-Awwal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ar-Raheeq Al-Makhtum (printed p. 83) notes Monday, 9 Rabi' al-Awwal (corresponding to 20 or 22 April 571 CE), while acknowledging that 12 Rabi' al-Awwal is also commonly cited.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 83"
+  },
+  {
+    "id": "q-03",
+    "question": "Who named the newborn Prophet 'Muhammad' inside the Kaaba?",
+    "options": [
+      "His uncle Abu Talib",
+      "His foster mother Halimah",
+      "His grandfather Abdul Muttalib",
+      "His maternal uncle Wahb"
+    ],
+    "correctIndex": 2,
+    "explanation": "His grandfather Abdul Muttalib took him into the Kaaba, thanked Allah, and named him Muhammad—a distinctive name not common among the Arabs of that time.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 83"
+  },
+  {
+    "id": "q-04",
+    "question": "Where did the Prophet's ﷺ father, Abdullah ibn Abdul Muttalib, pass away according to the majority report?",
+    "options": [
+      "In Busra, Syria",
+      "In Yathrib (Madinah)",
+      "In Ta'if",
+      "In Sana'a, Yemen"
+    ],
+    "correctIndex": 1,
+    "explanation": "Abdullah passed away at age 25 in Yathrib (Madinah) and was buried there, with the majority of historians stating this occurred while Aminah was pregnant.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 82"
+  },
+  {
+    "id": "q-05",
+    "question": "Which desert clan fostered the young Prophet ﷺ during his early childhood years?",
+    "options": [
+      "Banu Tamim",
+      "Banu Sa'd ibn Bakr",
+      "Banu Ghifar",
+      "Banu Aslam"
+    ],
+    "correctIndex": 1,
+    "explanation": "Halimah al-Sa'diyyah of Banu Sa'd ibn Bakr fostered him in the desert southeast/east of Makkah, where his presence coincided with abundant blessings.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 84–86"
+  },
+  {
+    "id": "q-06",
+    "question": "What happened at Al-Abwa' when the Prophet ﷺ was six years old?",
+    "options": [
+      "He joined his first trade caravan to Syria",
+      "His mother Aminah bint Wahb passed away on the return journey from Yathrib",
+      "The Pact of Hilf al-Fudul was signed",
+      "Abdul Muttalib excavated the Well of Zamzam"
+    ],
+    "correctIndex": 1,
+    "explanation": "After visiting Yathrib for a month, Aminah fell ill on the way back to Makkah and passed away at Al-Abwa' when Muhammad ﷺ was six years old.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 87"
+  },
+  {
+    "id": "q-07",
+    "question": "Approximately how old was the Prophet ﷺ when his grandfather Abdul Muttalib passed away?",
+    "options": [
+      "4 years old",
+      "8 years, 2 months, and 10 days old",
+      "15 years old",
+      "20 years old"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ar-Raheeq Al-Makhtum (printed p. 88) states that Abdul Muttalib passed away in Makkah when the Prophet ﷺ was 8 years, 2 months, and 10 days old.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 88"
+  },
+  {
+    "id": "q-08",
+    "question": "Who became the Prophet's ﷺ guardian after Abdul Muttalib's death?",
+    "options": [
+      "Al-Abbas ibn Abdul Muttalib",
+      "Abu Lahab ibn Abdul Muttalib",
+      "Abu Talib ibn Abdul Muttalib",
+      "Harb ibn Umayyah"
+    ],
+    "correctIndex": 2,
+    "explanation": "Abdul Muttalib entrusted him to his full brother-uncle Abu Talib, who cared for him with deep devotion ahead of his own children.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 88"
+  },
+  {
+    "id": "q-09",
+    "question": "What was the young Prophet's ﷺ role during Harb al-Fijar at age fifteen?",
+    "options": [
+      "He commanded the Quraysh archers",
+      "He gathered arrows shot by the opposing side and handed them to his uncles",
+      "He negotiated the peace treaty in Syria",
+      "He served as guardian of Dar al-Nadwah"
+    ],
+    "correctIndex": 1,
+    "explanation": "At age 15 during Harb al-Fijar, Muhammad ﷺ stayed near his uncles and picked up enemy arrows to hand to them rather than engaging in offensive fighting.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 89"
+  },
+  {
+    "id": "q-10",
+    "question": "Where did the Quraysh clans gather in Dhul Qa'dah to form Hilf al-Fudul?",
+    "options": [
+      "At the house of Abdullah ibn Jud'an",
+      "At the oasis of Khaybar",
+      "At the monastery of Busra",
+      "At Wadi Muhassar"
+    ],
+    "correctIndex": 0,
+    "explanation": "Five Quraysh clans met at the residence of Abdullah ibn Jud'an in Dhul Qa'dah to form Hilf al-Fudul, pledging to protect every oppressed person in Makkah.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 89–90"
+  },
+  {
+    "id": "q-11",
+    "question": "By which title of trustworthiness was Prophet Muhammad ﷺ widely known in Makkah prior to prophethood?",
+    "options": [
+      "Al-Faruq",
+      "Al-Amin",
+      "Sayf Allah",
+      "Dhul-Nurayn"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because of his unwavering honesty, reliability, and upright conduct in Makkah, he was universally known by the title Al-Amin (The Trustworthy).",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 90, 94–95"
+  },
+  {
+    "id": "q-12",
+    "question": "What work did the young Prophet ﷺ perform in Banu Sa'd and around Makkah for modest earnings?",
+    "options": [
+      "Tending sheep (shepherding)",
+      "Blacksmithing",
+      "Shipbuilding",
+      "Tax collecting"
+    ],
+    "correctIndex": 0,
+    "explanation": "Like earlier prophets mentioned in Sahih al-Bukhari, he tended sheep in Banu Sa'd and for the people of Makkah for modest wages.",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 90, 93"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ref-01",
+    "category": "Primary Project Source",
+    "title": "Ar-Raheeq Al-Makhtum (الرحیق المختوم — Urdu Translation by Author)",
+    "author": "Maulana Safiur Rahman Mubarakpuri",
+    "publisherEdition": "Al-Maktabah As-Salafiyyah, Lahore (1995 Edition; Printed pp. 33–95)",
+    "scopeCovered": "Pre-Islamic Arabia's geography, tribes, governance, religions, and society; prophetic lineage, Zamzam, Year of the Elephant, birth, Banu Sa'd, Shaq al-Sadr, bereavement, Abu Talib, Busra, Harb al-Fijar, Hilf al-Fudul, and youth character up to age ~20 (with brief context thereafter).",
+    "verificationNote": "Used as the primary textual benchmark to cross-check dates, ages, page numbers, and scholarly notes on disputed narrations."
+  },
+  {
+    "id": "ref-02",
+    "category": "Secondary Group Material",
+    "title": "Events of the First Twenty Years of the Life of the Holy Prophet Muhammad ﷺ (DOCX Assignment)",
+    "author": "HITMS Computer Science Group Research Notes",
+    "publisherEdition": "Coursework Draft for Sir Hafiz Sufiyan",
+    "scopeCovered": "Summary of early life milestones from pre-birth context through Hilf al-Fudul around age twenty.",
+    "verificationNote": "Cross-verified against Ar-Raheeq Al-Makhtum; standard ages and dates were retained while minor discrepancies or unverified details were refined or annotated."
+  },
+  {
+    "id": "ref-03",
+    "category": "Classical Seerah Source",
+    "title": "As-Sirah an-Nabawiyyah (سيرة ابن هشام)",
+    "author": "Abu Muhammad 'Abd al-Malik ibn Hisham (d. 218 AH)",
+    "publisherEdition": "Classical Seerah Corpus (Cited in Ar-Raheeq Al-Makhtum, pp. 50–90)",
+    "scopeCovered": "Qusayy's leadership, Zamzam excavation, Abdullah's vow, birth and nursing in Banu Sa'd, passing of Aminah and Abdul Muttalib, Busra journey, Harb al-Fijar, and Hilf al-Fudul.",
+    "verificationNote": "Foundational early Seerah source frequently referenced in Ar-Raheeq Al-Makhtum."
+  },
+  {
+    "id": "ref-04",
+    "category": "Authentic Hadith Collection",
+    "title": "Sahih al-Bukhari (صحيح البخاري)",
+    "author": "Imam Muhammad ibn Isma'il al-Bukhari (d. 256 AH)",
+    "publisherEdition": "Kitab al-Anbiya / Kitab al-Ijarah (Cited in Ar-Raheeq Al-Makhtum, pp. 90, 93)",
+    "scopeCovered": "Prophetic precedent of tending sheep for modest wages (Qirats) and divine protection and noble conduct.",
+    "verificationNote": "Authentic Hadith reference supporting the historical account of youth labor."
+  },
+  {
+    "id": "ref-05",
+    "category": "Authentic Hadith Collection",
+    "title": "Sahih Muslim (صحيح مسلم)",
+    "author": "Imam Muslim ibn al-Hajjaj (d. 261 AH)",
+    "publisherEdition": "Kitab al-Iman (Cited in Ar-Raheeq Al-Makhtum, pp. 83, 86–87)",
+    "scopeCovered": "Narration of Anas ibn Malik (RA) regarding Shaq al-Sadr (Opening of the Chest) and references to birth on a Monday.",
+    "verificationNote": "Authentic Hadith basis for the purification of the young Prophet's ﷺ heart."
+  },
+  {
+    "id": "ref-06",
+    "category": "Classical Biographical & Seerah Reference",
+    "title": "At-Tabaqat al-Kubra & Zad al-Ma'ad",
+    "author": "Ibn Sa'd (d. 230 AH) & Ibn Qayyim al-Jawziyyah (d. 751 AH)",
+    "publisherEdition": "Classical Biographical Works (Cited in Ar-Raheeq Al-Makhtum, pp. 82, 88–89)",
+    "scopeCovered": "Details on Abdullah's passing in Yathrib and critical scholarly notes on the Bahira narration and Tirmidhi's transmission note regarding Bilal.",
+    "verificationNote": "Provides critical chain-of-narration (Isnad) context preserved in Ar-Raheeq Al-Makhtum."
+  }
+]
