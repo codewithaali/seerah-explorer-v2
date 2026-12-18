@@ -2,55 +2,91 @@
   {
     "id": "ref-01",
     "category": "Primary Project Source",
+    "urduCategory": "پروجیکٹ کا بنیادی ماخذ",
     "title": "Ar-Raheeq Al-Makhtum (الرحیق المختوم — Urdu Translation by Author)",
+    "urduTitle": "الرحیق المختوم (مؤلف کا اردو ترجمہ)",
     "author": "Maulana Safiur Rahman Mubarakpuri",
+    "urduAuthor": "مولانا صفی الرحمن مبارکپوری",
     "publisherEdition": "Al-Maktabah As-Salafiyyah, Lahore (1995 Edition; Printed pp. 33–95)",
+    "urduPublisherEdition": "المکتبۃ السلفیہ، لاہور (1995ء ایڈیشن؛ مطبوعہ صفحات 33 تا 95)",
     "scopeCovered": "Pre-Islamic Arabia's geography, tribes, governance, religions, and society; prophetic lineage, Zamzam, Year of the Elephant, birth, Banu Sa'd, Shaq al-Sadr, bereavement, Abu Talib, Busra, Harb al-Fijar, Hilf al-Fudul, and youth character up to age ~20 (with brief context thereafter).",
-    "verificationNote": "Used as the primary textual benchmark to cross-check dates, ages, page numbers, and scholarly notes on disputed narrations."
+    "urduScopeCovered": "قبل از اسلام عرب کا جغرافیہ، قبائل، نظم و نسق، مذاہب اور معاشرت؛ نسبِ نبوی، زمزم، عام الفیل، ولادت، بنو سعد، شقِ صدر، والدہ و دادا کی وفات، ابو طالب، بصریٰ، حربِ فجار، حلف الفضول، اور تقریباً 20 سال تک کا کردار۔",
+    "verificationNote": "Used as the primary textual benchmark to cross-check dates, ages, page numbers, and scholarly notes on disputed narrations.",
+    "urduVerificationNote": "تاریخوں، عمروں، صفحہ نمبروں اور اختلافی روایات پر علمی تنبیہات کی تصدیق کے لیے بنیادی معیار کے طور پر استعمال کیا گیا۔"
   },
   {
     "id": "ref-02",
     "category": "Secondary Group Material",
+    "urduCategory": "ثانوی گروپ مواد",
     "title": "Events of the First Twenty Years of the Life of the Holy Prophet Muhammad ﷺ (DOCX Assignment)",
+    "urduTitle": "نبی کریم ﷺ کی زندگی کے ابتدائی بیس سالوں کے واقعات (اسائنمنٹ)",
     "author": "HITMS Computer Science Group Research Notes",
+    "urduAuthor": "ہٹمز کمپیوٹر سائنس گروپ تحقیقی نوٹس",
     "publisherEdition": "Coursework Draft for Sir Hafiz Sufiyan",
+    "urduPublisherEdition": "سر حافظ سفیان کے لیے کورس ورک ڈرافٹ",
     "scopeCovered": "Summary of early life milestones from pre-birth context through Hilf al-Fudul around age twenty.",
-    "verificationNote": "Cross-verified against Ar-Raheeq Al-Makhtum; standard ages and dates were retained while minor discrepancies or unverified details were refined or annotated."
+    "urduScopeCovered": "ولادت سے قبل کے پس منظر سے لے کر تقریباً بیس سال کی عمر میں حلف الفضول تک ابتدائی زندگی کے اہم واقعات کا خلاصہ۔",
+    "verificationNote": "Cross-verified against Ar-Raheeq Al-Makhtum; standard ages and dates were retained while minor discrepancies or unverified details were refined or annotated.",
+    "urduVerificationNote": "الرحیق المختوم سے تقابلی تصدیق کی گئی؛ درست عمریں اور تاریخیں برقرار رکھ کر معمولی اختلافات کی وضاحت کر دی گئی۔"
   },
   {
     "id": "ref-03",
     "category": "Classical Seerah Source",
+    "urduCategory": "کلاسیکی ماخذِ سیرت",
     "title": "As-Sirah an-Nabawiyyah (سيرة ابن هشام)",
+    "urduTitle": "السیرۃ النبویۃ (سیرت ابن ہشام)",
     "author": "Abu Muhammad 'Abd al-Malik ibn Hisham (d. 218 AH)",
+    "urduAuthor": "ابو محمد عبد الملک بن ہشام (متوفی 218ھ)",
     "publisherEdition": "Classical Seerah Corpus (Cited in Ar-Raheeq Al-Makhtum, pp. 50–90)",
+    "urduPublisherEdition": "کلاسیکی ذخیرۂ سیرت (الرحیق المختوم، صفحات 50 تا 90 میں مذکور)",
     "scopeCovered": "Qusayy's leadership, Zamzam excavation, Abdullah's vow, birth and nursing in Banu Sa'd, passing of Aminah and Abdul Muttalib, Busra journey, Harb al-Fijar, and Hilf al-Fudul.",
-    "verificationNote": "Foundational early Seerah source frequently referenced in Ar-Raheeq Al-Makhtum."
+    "urduScopeCovered": "قصی کی قیادت، زمزم کی کھدائی، عبد اللہ کی نذر، بنو سعد میں ولادت و رضاعت، آمنہ و عبد المطلب کی وفات، سفرِ بصریٰ، حربِ فجار اور حلف الفضول۔",
+    "verificationNote": "Foundational early Seerah source frequently referenced in Ar-Raheeq Al-Makhtum.",
+    "urduVerificationNote": "سیرت کا بنیادی قدیم ماخذ جس کا الرحیق المختوم میں کثرت سے حوالہ دیا گیا ہے۔"
   },
   {
     "id": "ref-04",
     "category": "Authentic Hadith Collection",
+    "urduCategory": "صحیح حدیث کا مجموعہ",
     "title": "Sahih al-Bukhari (صحيح البخاري)",
+    "urduTitle": "صحیح البخاری",
     "author": "Imam Muhammad ibn Isma'il al-Bukhari (d. 256 AH)",
+    "urduAuthor": "امام محمد بن اسماعیل البخاری (متوفی 256ھ)",
     "publisherEdition": "Kitab al-Anbiya / Kitab al-Ijarah (Cited in Ar-Raheeq Al-Makhtum, pp. 90, 93)",
+    "urduPublisherEdition": "کتاب الانبیاء / کتاب الاجارۃ (الرحیق المختوم، ص 90، 93 میں مذکور)",
     "scopeCovered": "Prophetic precedent of tending sheep for modest wages (Qirats) and divine protection and noble conduct.",
-    "verificationNote": "Authentic Hadith reference supporting the historical account of youth labor."
+    "urduScopeCovered": "معمولی اجرت (قیراط) پر بکریاں چرانے کی سنتِ انبیاء، الٰہی حفاظت اور اعلیٰ اخلاقی کردار۔",
+    "verificationNote": "Authentic Hadith reference supporting the historical account of youth labor.",
+    "urduVerificationNote": "نوجوانی میں محنت مزدوری کے تاریخی واقعے کی تائید کرنے والا صحیح حدیث کا حوالہ۔"
   },
   {
     "id": "ref-05",
     "category": "Authentic Hadith Collection",
+    "urduCategory": "صحیح حدیث کا مجموعہ",
     "title": "Sahih Muslim (صحيح مسلم)",
+    "urduTitle": "صحیح مسلم",
     "author": "Imam Muslim ibn al-Hajjaj (d. 261 AH)",
+    "urduAuthor": "امام مسلم بن الحجاج (متوفی 261ھ)",
     "publisherEdition": "Kitab al-Iman (Cited in Ar-Raheeq Al-Makhtum, pp. 83, 86–87)",
+    "urduPublisherEdition": "کتاب الایمان (الرحیق المختوم، ص 83، 86–87 میں مذکور)",
     "scopeCovered": "Narration of Anas ibn Malik (RA) regarding Shaq al-Sadr (Opening of the Chest) and references to birth on a Monday.",
-    "verificationNote": "Authentic Hadith basis for the purification of the young Prophet's ﷺ heart."
+    "urduScopeCovered": "واقعہ شقِ صدر سے متعلق حضرت انس بن مالکؓ کی روایت اور پیر کے دن ولادت کا ذکر۔",
+    "verificationNote": "Authentic Hadith basis for the purification of the young Prophet's ﷺ heart.",
+    "urduVerificationNote": "بچپن میں قلبِ اطہر کی تطہیر (شقِ صدر) کا مستند اور صحیح حدیثی ماخذ۔"
   },
   {
     "id": "ref-06",
     "category": "Classical Biographical & Seerah Reference",
+    "urduCategory": "کلاسیکی تراجم و سیرت",
     "title": "At-Tabaqat al-Kubra & Zad al-Ma'ad",
+    "urduTitle": "الطبقات الکبریٰ اور زاد المعاد",
     "author": "Ibn Sa'd (d. 230 AH) & Ibn Qayyim al-Jawziyyah (d. 751 AH)",
+    "urduAuthor": "ابن سعد (متوفی 230ھ) اور ابن قیم الجوزیہ (متوفی 751ھ)",
     "publisherEdition": "Classical Biographical Works (Cited in Ar-Raheeq Al-Makhtum, pp. 82, 88–89)",
+    "urduPublisherEdition": "کلاسیکی کتبِ تراجم (الرحیق المختوم، ص 82، 88–89 میں مذکور)",
     "scopeCovered": "Details on Abdullah's passing in Yathrib and critical scholarly notes on the Bahira narration and Tirmidhi's transmission note regarding Bilal.",
-    "verificationNote": "Provides critical chain-of-narration (Isnad) context preserved in Ar-Raheeq Al-Makhtum."
+    "urduScopeCovered": "یثرب میں حضرت عبد اللہ کی وفات کی تفصیلات، بحیرا والی روایت پر علمی نقد، اور ترمذی میں حضرت بلال کے ذکر کی وضاحت۔",
+    "verificationNote": "Provides critical chain-of-narration (Isnad) context preserved in Ar-Raheeq Al-Makhtum.",
+    "urduVerificationNote": "اسناد سے متعلق اہم علمی تنبیہات فراہم کرتا ہے جو الرحیق المختوم میں محفوظ ہیں۔"
   }
 ]
