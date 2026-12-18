@@ -363,11 +363,10 @@
     });
 
     document.getElementById('btn-start-pro-quiz').addEventListener('click', () => {
-      const name = document.getElementById('q-name').value.trim();
- const nameInput = document.getElementById('q-name');
-const name = nameInput ? nameInput.value.trim() : '';
-if (!name) {
-  if (nameInput) {
+  const nameInput = document.getElementById('q-name');
+  const name = nameInput ? nameInput.value.trim() : '';
+  if (!name) {
+    if (nameInput) {
     nameInput.classList.add('quiz-input-error');
     nameInput.focus();
     nameInput.addEventListener('input', () => nameInput.classList.remove('quiz-input-error'), { once: true });
