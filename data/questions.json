@@ -2,157 +2,661 @@
   {
     "id": "q-01",
     "question": "According to Ar-Raheeq Al-Makhtum, which day of the week was Prophet Muhammad ﷺ born?",
-    "options": [
-      "Friday",
-      "Monday",
-      "Wednesday",
-      "Sunday"
-    ],
+    "urduQuestion": "الرحیق المختوم کے مطابق نبی کریم ﷺ ہفتے کے کس دن پیدا ہوئے؟",
+    "options": ["Friday", "Monday", "Wednesday", "Sunday"],
+    "urduOptions": ["جمعہ", "پیر", "بدھ", "اتوار"],
     "correctIndex": 1,
     "explanation": "Ar-Raheeq Al-Makhtum (printed p. 83) states that Prophet Muhammad ﷺ was born on a Monday morning in Rabi' al-Awwal during the Year of the Elephant.",
+    "urduExplanation": "الرحیق المختوم (ص 83) کے مطابق آپ ﷺ عام الفیل میں ربیع الاول کے پیر کی صبح پیدا ہوئے۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 83"
   },
   {
     "id": "q-02",
     "question": "Which date in Rabi' al-Awwal is preferred in Ar-Raheeq Al-Makhtum for the Prophet's ﷺ birth?",
-    "options": [
-      "1st Rabi' al-Awwal",
-      "9th Rabi' al-Awwal",
-      "18th Rabi' al-Awwal",
-      "27th Rabi' al-Awwal"
-    ],
+    "urduQuestion": "الرحیق المختوم میں ولادتِ نبوی ﷺ کے لیے ربیع الاول کی کون سی تاریخ راجح قرار دی گئی ہے؟",
+    "options": ["1st Rabi' al-Awwal", "9th Rabi' al-Awwal", "18th Rabi' al-Awwal", "27th Rabi' al-Awwal"],
+    "urduOptions": ["1 ربیع الاول", "9 ربیع الاول", "18 ربیع الاول", "27 ربیع الاول"],
     "correctIndex": 1,
-    "explanation": "Ar-Raheeq Al-Makhtum (printed p. 83) notes Monday, 9 Rabi' al-Awwal (corresponding to 20 or 22 April 571 CE), while acknowledging that 12 Rabi' al-Awwal is also commonly cited.",
+    "explanation": "Ar-Raheeq Al-Makhtum (printed p. 83) prefers Monday, 9 Rabi' al-Awwal (20 or 22 April 571 CE), while noting 12 Rabi' al-Awwal is also widely cited.",
+    "urduExplanation": "الرحیق المختوم (ص 83) میں 9 ربیع الاول (20 یا 22 اپریل 571ء) کو راجح قرار دیا گیا ہے، جبکہ 12 ربیع الاول بھی مشہور ہے۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 83"
   },
   {
     "id": "q-03",
     "question": "Who named the newborn Prophet 'Muhammad' inside the Kaaba?",
-    "options": [
-      "His uncle Abu Talib",
-      "His foster mother Halimah",
-      "His grandfather Abdul Muttalib",
-      "His maternal uncle Wahb"
-    ],
+    "urduQuestion": "خانہ کعبہ کے اندر نومولود نبی کریم ﷺ کا نام 'محمد' کس نے رکھا؟",
+    "options": ["His uncle Abu Talib", "His foster mother Halimah", "His grandfather Abdul Muttalib", "His maternal uncle Wahb"],
+    "urduOptions": ["چچا ابو طالب", "رضاعی والدہ حلیمہ", "دادا عبد المطلب", "ماموں وہب"],
     "correctIndex": 2,
     "explanation": "His grandfather Abdul Muttalib took him into the Kaaba, thanked Allah, and named him Muhammad—a distinctive name not common among the Arabs of that time.",
+    "urduExplanation": "دادا عبد المطلب نے آپ ﷺ کو خانہ کعبہ میں لے جا کر اللہ کی حمد کی اور محمد ﷺ نام رکھا۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 83"
   },
   {
     "id": "q-04",
     "question": "Where did the Prophet's ﷺ father, Abdullah ibn Abdul Muttalib, pass away according to the majority report?",
-    "options": [
-      "In Busra, Syria",
-      "In Yathrib (Madinah)",
-      "In Ta'if",
-      "In Sana'a, Yemen"
-    ],
+    "urduQuestion": "جمہور مؤرخین کے مطابق نبی کریم ﷺ کے والد حضرت عبد اللہ بن عبد المطلب کہاں وفات پا گئے؟",
+    "options": ["In Busra, Syria", "In Yathrib (Madinah)", "In Ta'if", "In Sana'a, Yemen"],
+    "urduOptions": ["بصریٰ، شام", "یثرب (مدینہ منورہ)", "طائف", "صنعاء، یمن"],
     "correctIndex": 1,
-    "explanation": "Abdullah passed away at age 25 in Yathrib (Madinah) and was buried there, with the majority of historians stating this occurred while Aminah was pregnant.",
+    "explanation": "Abdullah passed away at age 25 in Yathrib (Madinah) and was buried there, with the majority stating this occurred while Aminah was pregnant.",
+    "urduExplanation": "حضرت عبد اللہ 25 سال کی عمر میں یثرب (مدینہ) میں وفات پا گئے اور وہیں دفن ہوئے۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 82"
   },
   {
     "id": "q-05",
     "question": "Which desert clan fostered the young Prophet ﷺ during his early childhood years?",
-    "options": [
-      "Banu Tamim",
-      "Banu Sa'd ibn Bakr",
-      "Banu Ghifar",
-      "Banu Aslam"
-    ],
+    "urduQuestion": "نبی کریم ﷺ کی ابتدائی بچپن میں پرورش کس صحرائی قبیلے میں ہوئی؟",
+    "options": ["Banu Tamim", "Banu Sa'd ibn Bakr", "Banu Ghifar", "Banu Aslam"],
+    "urduOptions": ["بنو تمیم", "بنو سعد بن بکر", "بنو غفار", "بنو اسلم"],
     "correctIndex": 1,
     "explanation": "Halimah al-Sa'diyyah of Banu Sa'd ibn Bakr fostered him in the desert southeast/east of Makkah, where his presence coincided with abundant blessings.",
+    "urduExplanation": "قبیلہ بنو سعد بن بکر کی حضرت حلیمہ سعدیہ نے مکہ کے مشرق/جنوب مشرق کے صحرا میں آپ ﷺ کی پرورش کی۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 84–86"
   },
   {
     "id": "q-06",
     "question": "What happened at Al-Abwa' when the Prophet ﷺ was six years old?",
-    "options": [
-      "He joined his first trade caravan to Syria",
-      "His mother Aminah bint Wahb passed away on the return journey from Yathrib",
-      "The Pact of Hilf al-Fudul was signed",
-      "Abdul Muttalib excavated the Well of Zamzam"
-    ],
+    "urduQuestion": "جب نبی کریم ﷺ کی عمر چھ سال تھی تو مقام ابواء پر کیا واقعہ پیش آیا؟",
+    "options": ["He joined his first trade caravan to Syria", "His mother Aminah bint Wahb passed away on the return journey from Yathrib", "The Pact of Hilf al-Fudul was signed", "Abdul Muttalib excavated the Well of Zamzam"],
+    "urduOptions": ["پہلا تجارتی سفر شام", "یثرب سے واپسی پر والدہ آمنہ بنت وہب کی وفات", "معاہدہ حلف الفضول", "چاہِ زمزم کی کھدائی"],
     "correctIndex": 1,
     "explanation": "After visiting Yathrib for a month, Aminah fell ill on the way back to Makkah and passed away at Al-Abwa' when Muhammad ﷺ was six years old.",
+    "urduExplanation": "یثرب میں ایک ماہ قیام کے بعد واپسی پر مقام ابواء پر حضرت آمنہ بنت وہب وفات پا گئیں۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 87"
   },
   {
     "id": "q-07",
     "question": "Approximately how old was the Prophet ﷺ when his grandfather Abdul Muttalib passed away?",
-    "options": [
-      "4 years old",
-      "8 years, 2 months, and 10 days old",
-      "15 years old",
-      "20 years old"
-    ],
+    "urduQuestion": "دادا عبد المطلب کی وفات کے وقت نبی کریم ﷺ کی عمر کتنی تھی؟",
+    "options": ["4 years old", "8 years, 2 months, and 10 days old", "15 years old", "20 years old"],
+    "urduOptions": ["4 سال", "8 سال، 2 ماہ اور 10 دن", "15 سال", "20 سال"],
     "correctIndex": 1,
     "explanation": "Ar-Raheeq Al-Makhtum (printed p. 88) states that Abdul Muttalib passed away in Makkah when the Prophet ﷺ was 8 years, 2 months, and 10 days old.",
+    "urduExplanation": "الرحیق المختوم (ص 88) کے مطابق اس وقت آپ ﷺ کی عمر 8 سال، 2 ماہ اور 10 دن تھی۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 88"
   },
   {
     "id": "q-08",
     "question": "Who became the Prophet's ﷺ guardian after Abdul Muttalib's death?",
-    "options": [
-      "Al-Abbas ibn Abdul Muttalib",
-      "Abu Lahab ibn Abdul Muttalib",
-      "Abu Talib ibn Abdul Muttalib",
-      "Harb ibn Umayyah"
-    ],
+    "urduQuestion": "عبد المطلب کی وفات کے بعد نبی کریم ﷺ کے کفیل کون بنے؟",
+    "options": ["Al-Abbas ibn Abdul Muttalib", "Abu Lahab ibn Abdul Muttalib", "Abu Talib ibn Abdul Muttalib", "Harb ibn Umayyah"],
+    "urduOptions": ["عباس بن عبد المطلب", "ابو لہب بن عبد المطلب", "ابو طالب بن عبد المطلب", "حرب بن امیہ"],
     "correctIndex": 2,
     "explanation": "Abdul Muttalib entrusted him to his full brother-uncle Abu Talib, who cared for him with deep devotion ahead of his own children.",
+    "urduExplanation": "عبد المطلب نے کفالت چچا ابو طالب کے سپرد کی جنہوں نے آپ ﷺ کو اپنی اولاد سے بڑھ کر پالا۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 88"
   },
   {
     "id": "q-09",
     "question": "What was the young Prophet's ﷺ role during Harb al-Fijar at age fifteen?",
-    "options": [
-      "He commanded the Quraysh archers",
-      "He gathered arrows shot by the opposing side and handed them to his uncles",
-      "He negotiated the peace treaty in Syria",
-      "He served as guardian of Dar al-Nadwah"
-    ],
+    "urduQuestion": "15 سال کی عمر میں حربِ فجار کے دوران نبی کریم ﷺ کی ذمہ داری کیا تھی؟",
+    "options": ["He commanded the Quraysh archers", "He gathered arrows shot by the opposing side and handed them to his uncles", "He negotiated the peace treaty in Syria", "He served as guardian of Dar al-Nadwah"],
+    "urduOptions": ["قریش کے تیراندازوں کی قیادت", "دشمن کے تیر جمع کر کے چچاؤں کو دینا", "شام میں صلح نامہ", "دار الندوہ کی نگہبانی"],
     "correctIndex": 1,
     "explanation": "At age 15 during Harb al-Fijar, Muhammad ﷺ stayed near his uncles and picked up enemy arrows to hand to them rather than engaging in offensive fighting.",
+    "urduExplanation": "آپ ﷺ جنگ میں حملہ آور ہونے کے بجائے صرف دشمن کے تیر اکٹھے کر کے چچاؤں کو دیتے رہے۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 89"
   },
   {
     "id": "q-10",
     "question": "Where did the Quraysh clans gather in Dhul Qa'dah to form Hilf al-Fudul?",
-    "options": [
-      "At the house of Abdullah ibn Jud'an",
-      "At the oasis of Khaybar",
-      "At the monastery of Busra",
-      "At Wadi Muhassar"
-    ],
+    "urduQuestion": "ذوالقعدہ میں حلف الفضول کے معاہدے کے لیے قریش کے قبائل کہاں جمع ہوئے؟",
+    "options": ["At the house of Abdullah ibn Jud'an", "At the oasis of Khaybar", "At the monastery of Busra", "At Wadi Muhassar"],
+    "urduOptions": ["دارِ عبد اللہ بن جدعان", "خیبر کے نخلستان", "بصریٰ کی خانقاہ", "وادی محسر"],
     "correctIndex": 0,
     "explanation": "Five Quraysh clans met at the residence of Abdullah ibn Jud'an in Dhul Qa'dah to form Hilf al-Fudul, pledging to protect every oppressed person in Makkah.",
+    "urduExplanation": "قریش کے پانچ قبائل عبد اللہ بن جدعان کے گھر ہر مظلوم کی مدد کا عہد کرنے کے لیے جمع ہوئے۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 89–90"
   },
   {
     "id": "q-11",
     "question": "By which title of trustworthiness was Prophet Muhammad ﷺ widely known in Makkah prior to prophethood?",
-    "options": [
-      "Al-Faruq",
-      "Al-Amin",
-      "Sayf Allah",
-      "Dhul-Nurayn"
-    ],
+    "urduQuestion": "اعلانِ نبوت سے قبل مکہ میں نبی کریم ﷺ امانت کے کس لقب سے مشہور تھے؟",
+    "options": ["Al-Faruq", "Al-Amin", "Sayf Allah", "Dhul-Nurayn"],
+    "urduOptions": ["الفاروق", "الامین", "سیف اللہ", "ذوالنورین"],
     "correctIndex": 1,
     "explanation": "Because of his unwavering honesty, reliability, and upright conduct in Makkah, he was universally known by the title Al-Amin (The Trustworthy).",
+    "urduExplanation": "سچائی اور دیانت داری کے سبب پورا مکہ آپ ﷺ کو 'الامین' کہہ کر پکارتا تھا۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 90, 94–95"
   },
   {
     "id": "q-12",
     "question": "What work did the young Prophet ﷺ perform in Banu Sa'd and around Makkah for modest earnings?",
-    "options": [
-      "Tending sheep (shepherding)",
-      "Blacksmithing",
-      "Shipbuilding",
-      "Tax collecting"
-    ],
+    "urduQuestion": "بنو سعد اور مکہ کے گرد و نواح میں نبی کریم ﷺ معمولی اجرت پر کیا کام کرتے تھے؟",
+    "options": ["Tending sheep (shepherding)", "Blacksmithing", "Shipbuilding", "Tax collecting"],
+    "urduOptions": ["بکریاں چرانا", "لوہاری", "کشتی سازی", "محصول وصول کرنا"],
     "correctIndex": 0,
     "explanation": "Like earlier prophets mentioned in Sahih al-Bukhari, he tended sheep in Banu Sa'd and for the people of Makkah for modest wages.",
+    "urduExplanation": "صحیح بخاری کے مطابق سابقہ انبیاء کی سنت کی طرح آپ ﷺ نے معمولی اجرت (قیراط) پر بکریاں چرائیں۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 90, 93"
+  },
+  {
+    "id": "q-13",
+    "question": "Which group of Arabs is classified as 'Arab Musta'ribah' (Arabized Arabs)?",
+    "urduQuestion": "کون سے عرب 'عرب مستعربہ' کہلاتے ہیں؟",
+    "options": ["Extinct tribes like 'Ad and Thamud", "Original Qahtani Arabs of Yemen", "Adnani Arabs descending from Prophet Ismail عليه السلام", "Tribes of Abyssinia"],
+    "urduOptions": ["معدوم قبائل عاد و ثمود", "یمن کے قحطانی عرب", "حضرت اسماعیل علیہ السلام کی اولاد عدنانی عرب", "حبشہ کے قبائل"],
+    "correctIndex": 2,
+    "explanation": "Arab Ba'idah are extinct ancient tribes, Arab 'Aribah are Qahtani Arabs, and Arab Musta'ribah are Adnani Arabs descending from Ismail عليه السلام.",
+    "urduExplanation": "عاد و ثمود عرب بائدہ، قحطانی عرب عاربہ، اور حضرت اسماعیل علیہ السلام کی اولاد (عدنانی) عرب مستعربہ کہلاتے ہیں۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 33–56"
+  },
+  {
+    "id": "q-14",
+    "question": "Before Qusayy ibn Kilab unified Quraysh in Makkah, which tribe held custodianship of the Kaaba for roughly three centuries?",
+    "urduQuestion": "قصی بن کلاب کے قریش کو متحد کرنے سے پہلے تقریباً تین صدیوں تک کعبہ کی تولیت کس قبیلے کے پاس تھی؟",
+    "options": ["Banu Khuza'ah", "Banu Tamim", "Banu Ghifar", "Banu Sa'd"],
+    "urduOptions": ["بنو خزاعہ", "بنو تمیم", "بنو غفار", "بنو سعد"],
+    "correctIndex": 0,
+    "explanation": "Banu Khuza'ah held custodianship of the Kaaba for about three centuries before Qusayy ibn Kilab gathered Quraysh in Makkah.",
+    "urduExplanation": "قصی بن کلاب سے قبل تقریباً تین سو سال تک خانہ کعبہ کی تولیت بنو خزاعہ کے پاس تھی۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 50–53"
+  },
+  {
+    "id": "q-15",
+    "question": "Which office established by Qusayy ibn Kilab was specifically responsible for feeding pilgrims?",
+    "urduQuestion": "قصی بن کلاب کے قائم کردہ کس منصب کا تعلق حجاج کو کھانا کھلانے سے تھا؟",
+    "options": ["Hijabah", "Siqayah", "Rifadah", "Liwa"],
+    "urduOptions": ["حجابت", "سقایہ", "رفادہ", "لوا"],
+    "correctIndex": 2,
+    "explanation": "Hijabah was custodianship, Siqayah was watering pilgrims, Rifadah was feeding pilgrims, and Liwa was the war banner.",
+    "urduExplanation": "حجابت کلید برداری، سقایہ پانی پلانے، رفادہ کھانا کھلانے اور لوا جنگ کے جھنڈے کا منصب تھا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 50–53"
+  },
+  {
+    "id": "q-16",
+    "question": "Who is credited with introducing idol worship into Makkah by bringing the idol Hubal from Syria?",
+    "urduQuestion": "شام سے ہبل بت لا کر مکہ میں بت پرستی کی بنیاد کس نے ڈالی؟",
+    "options": ["Abrahah al-Ashram", "Harb ibn Umayyah", "'Amr ibn Luhayy", "al-'As ibn Wa'il"],
+    "urduOptions": ["ابرہہ الاشرم", "حرب بن امیہ", "عمرو بن لحی", "عاص بن وائل"],
+    "correctIndex": 2,
+    "explanation": "Khuza'ah chief 'Amr ibn Luhayy brought Hubal from Syria and introduced idolatry into Makkah, later leading to 360 idols around the Kaaba.",
+    "urduExplanation": "قبیلہ خزاعہ کے سردار عمرو بن لحی نے شام سے ہبل لا کر مکہ میں بت پرستی شروع کی۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 57–74"
+  },
+  {
+    "id": "q-17",
+    "question": "What was Hashim's original given name before he became known for breaking bread for pilgrims?",
+    "urduQuestion": "ہاشم بن عبد مناف کا اصل نام کیا تھا؟",
+    "options": ["Shaybah", "'Amr", "Al-Mughirah", "Kilab"],
+    "urduOptions": ["شیبہ", "عمرو", "المغیرہ", "کلاب"],
+    "correctIndex": 1,
+    "explanation": "Hashim's real name was 'Amr; he earned the title 'Hashim' (one who breaks bread) for feeding pilgrims.",
+    "urduExplanation": "ہاشم کا اصل نام عمرو تھا؛ حجاج کو روٹی کے ٹکڑے (ثريد) کھلانے کے باعث وہ ہاشم مشہور ہوئے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 76–77"
+  },
+  {
+    "id": "q-18",
+    "question": "What was the original name of Abdul Muttalib, the Prophet's ﷺ grandfather?",
+    "urduQuestion": "نبی کریم ﷺ کے دادا عبد المطلب کا اصل نام کیا تھا؟",
+    "options": ["Shaybah", "Qusayy", "Wahb", "Al-Harith"],
+    "urduOptions": ["شیبہ", "قصی", "وہب", "الحارث"],
+    "correctIndex": 0,
+    "explanation": "He was born with a lock of white hair and named Shaybah; people later mistook him for his uncle al-Muttalib's slave ('Abd al-Muttalib') when he arrived in Makkah.",
+    "urduExplanation": "ان کا اصل نام شیبہ تھا؛ چچا مطلب کے ساتھ مکہ آنے پر لوگ غلطی سے انہیں عبد المطلب کہنے لگے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 76–77"
+  },
+  {
+    "id": "q-19",
+    "question": "In the Prophetic lineage, up to which ancestor do all classical Arab genealogists universally agree?",
+    "urduQuestion": "نسبِ نبوی ﷺ میں کس جدِ امجد تک تمام ماہرینِ انساب کا اتفاق ہے؟",
+    "options": ["Hashim", "Qusayy", "'Adnan", "Qahtan"],
+    "urduOptions": ["ہاشم", "قصی", "عدنان", "قحطان"],
+    "correctIndex": 2,
+    "explanation": "Genealogists unanimously agree on the lineage from Muhammad ﷺ back to 'Adnan; beyond 'Adnan to Ismail and Ibrahim عليهما السلام has minor variations in spellings.",
+    "urduExplanation": "تمام ماہرینِ انساب عدنان تک کے سلسلہ نسب پر متفق ہیں۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 75"
+  },
+  {
+    "id": "q-20",
+    "question": "Which tribe had buried the Well of Zamzam centuries before Abdul Muttalib rediscovered it?",
+    "urduQuestion": "عبد المطلب کی دوبارہ دریافت سے صدیوں قبل کس قبیلے نے چاہِ زمزم کو بند کر دیا تھا؟",
+    "options": ["Banu Jurhum", "Banu Najjar", "Banu Zuhrah", "Banu Taym"],
+    "urduOptions": ["بنو جرہم", "بنو نجار", "بنو زہرہ", "بنو تیم"],
+    "correctIndex": 0,
+    "explanation": "When Banu Jurhum were forced out of Makkah centuries earlier, they buried Zamzam along with two golden gazelles and armor.",
+    "urduExplanation": "مکہ سے نکلتے وقت بنو جرہم نے چاہِ زمزم کو مٹی سے بند کر دیا تھا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 78–79"
+  },
+  {
+    "id": "q-21",
+    "question": "How did Abdul Muttalib's vow regarding his son Abdullah indirectly establish a legal custom in Makkah?",
+    "urduQuestion": "عبد اللہ کی قربانی کی نذر سے مکہ میں کون سا قانونی رواج قائم ہوا؟",
+    "options": ["Banning trade in winter", "Setting standard blood-money (Diyah) at 100 camels", "Ending tribal alliances", "Closing Dar al-Nadwah"],
+    "urduOptions": ["سردیوں کی تجارت پر پابندی", "دیت کا معیار 100 اونٹ مقرر ہونا", "قبائلی معاہدوں کا خاتمہ", "دار الندوہ کی بندش"],
+    "correctIndex": 1,
+    "explanation": "When lots fell on 100 camels instead of Abdullah, 100 camels became the standard blood-money (Diyah) in Makkah.",
+    "urduExplanation": "عبد اللہ کے بدلے 100 اونٹوں پر قرعہ نکلنے سے مکہ میں دیت سو اونٹ مقرر ہو گئی۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 80–81"
+  },
+  {
+    "id": "q-22",
+    "question": "At which exact location between Muzdalifah and Mina did Abrahah's lead elephant refuse to advance?",
+    "urduQuestion": "مزدلفہ اور منیٰ کے درمیان کس مقام پر ابرہہ کا مرکزی ہاتھی رک گیا تھا؟",
+    "options": ["Al-Abwa'", "Wadi Muhassar", "Ukaz", "Shi'b Bani Hashim"],
+    "urduOptions": ["ابواء", "وادی محسر", "عکاظ", "شعب بنی ہاشم"],
+    "correctIndex": 1,
+    "explanation": "At Wadi Muhassar, Abrahah's lead elephant knelt down and refused to face the Kaaba before the Ababil destroyed the army.",
+    "urduExplanation": "مزدلفہ اور منیٰ کے درمیان وادی محسر میں ہاتھی بیٹھ گیا اور لشکر تباہ ہوا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 79–80"
+  },
+  {
+    "id": "q-23",
+    "question": "Roughly how many days before the Prophet's ﷺ birth did the incident of the Elephant occur?",
+    "urduQuestion": "واقعہ اصحابِ فیل ولادتِ نبوی ﷺ سے تقریباً کتنے دن پہلے پیش آیا؟",
+    "options": ["10 days", "50 or 55 days", "180 days", "365 days"],
+    "urduOptions": ["10 دن", "50 یا 55 دن", "180 دن", "365 دن"],
+    "correctIndex": 1,
+    "explanation": "Most historians place the Year of the Elephant campaign 50 or 55 days prior to the birth of Prophet Muhammad ﷺ.",
+    "urduExplanation": "اکثر مؤرخین کے مطابق یہ واقعہ ولادت سے 50 یا 55 دن قبل پیش آیا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 80"
+  },
+  {
+    "id": "q-24",
+    "question": "Which tribe did Aminah bint Wahb belong to?",
+    "urduQuestion": "والدہ حضرت آمنہ بنت وہب کا تعلق کس قبیلے سے تھا؟",
+    "options": ["Banu Zuhrah", "Banu Makhzum", "Banu Taym", "Banu Najjar"],
+    "urduOptions": ["بنو زہرہ", "بنو مخزوم", "بنو تیم", "بنو نجار"],
+    "correctIndex": 0,
+    "explanation": "Aminah was the daughter of Wahb ibn Abd Manaf, chief of Banu Zuhrah.",
+    "urduExplanation": "حضرت آمنہ بنو زہرہ کے سردار وہب بن عبد مناف کی صاحبزادی تھیں۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 81"
+  },
+  {
+    "id": "q-25",
+    "question": "Which of the following was NOT part of the modest inheritance left by Abdullah ibn Abdul Muttalib?",
+    "urduQuestion": "حضرت عبد اللہ کے ترکے میں درج ذیل میں سے کون سی چیز شامل نہیں تھی؟",
+    "options": ["Five camels", "A flock of sheep", "Umm Ayman (Barakah)", "A large caravan of 100 camels"],
+    "urduOptions": ["پانچ اونٹ", "بکریوں کا ریوڑ", "ام ایمن (برکہ)", "100 اونٹوں کا بڑا قافلہ"],
+    "correctIndex": 3,
+    "explanation": "Abdullah left only five camels, a flock of sheep, and the maidservant Barakah (Umm Ayman)—not 100 camels (100 camels was his ransom).",
+    "urduExplanation": "100 اونٹ ان کا فدیہ تھا؛ ترکے میں صرف پانچ اونٹ، بکریاں اور ام ایمن تھیں۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 82"
+  },
+  {
+    "id": "q-26",
+    "question": "According to a minority report (contrasting with the majority), when did Abdullah pass away?",
+    "urduQuestion": "جمہور کے قول کے برعکس ایک مرجوح روایت کے مطابق حضرت عبد اللہ کی وفات کب ہوئی؟",
+    "options": ["Two months after the Prophet's ﷺ birth", "At the Prophet's ﷺ age of 6", "During Harb al-Fijar", "When the Prophet ﷺ was 12"],
+    "urduOptions": ["ولادت کے دو ماہ بعد", "6 سال کی عمر میں", "حربِ فجار کے دوران", "12 سال کی عمر میں"],
+    "correctIndex": 0,
+    "explanation": "While the majority say he died before birth, a minority report places his death two months after birth.",
+    "urduExplanation": "جمہور کے مطابق ولادت سے قبل، جبکہ ایک مرجوح روایت میں ولادت کے دو ماہ بعد وفات کا ذکر ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 82"
+  },
+  {
+    "id": "q-27",
+    "question": "Who was the very first woman to nurse Prophet Muhammad ﷺ after his mother in Makkah?",
+    "urduQuestion": "مکہ میں والدہ کے بعد سب سے پہلے نبی کریم ﷺ کو کس خاتون نے دودھ پلایا؟",
+    "options": ["Halimah al-Sa'diyyah", "Thuwaybah", "Salma bint 'Amr", "Umm Ayman"],
+    "urduOptions": ["حلیمہ سعدیہ", "ثویبہ", "سلمیٰ بنت عمرو", "ام ایمن"],
+    "correctIndex": 1,
+    "explanation": "Thuwaybah, freedwoman of Abu Lahab, nursed him briefly in Makkah before Halimah al-Sa'diyyah took him to Banu Sa'd.",
+    "urduExplanation": "حلیمہ سعدیہ سے پہلے ابو لہب کی آزاد کردہ باندی ثویبہ نے چند دن دودھ پلایا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 84"
+  },
+  {
+    "id": "q-28",
+    "question": "Through Thuwaybah's nursing, which uncle became the Prophet's ﷺ foster-brother?",
+    "urduQuestion": "ثویبہ کے دودھ پلانے سے کون سے چچا نبی کریم ﷺ کے رضاعی بھائی بنے؟",
+    "options": ["Abu Talib", "Abu Lahab", "Hamzah ibn Abdul Muttalib (RA)", "Zubayr ibn Abdul Muttalib"],
+    "urduOptions": ["ابو طالب", "ابو لہب", "حضرت حمزہ بن عبد المطلبؓ", "زبیر بن عبد المطلب"],
+    "correctIndex": 2,
+    "explanation": "Thuwaybah nursed both the Prophet ﷺ and Hamzah ibn Abdul Muttalib (RA), as well as Abu Salamah (RA).",
+    "urduExplanation": "ثویبہ نے حضرت حمزہؓ اور حضرت ابو سلمہؓ کو بھی دودھ پلایا تھا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 84"
+  },
+  {
+    "id": "q-29",
+    "question": "Why did other wet-nurses initially hesitate to take the infant Muhammad ﷺ?",
+    "urduQuestion": "دیگر دائیاں ابتدا میں نومولود محمد ﷺ کو لینے سے کیوں ہچکچائیں؟",
+    "options": ["They feared war in Makkah", "Because he was an orphan, expecting little financial reward", "He refused to travel", "They only took girls"],
+    "urduOptions": ["مکہ میں جنگ کا خوف تھا", "یتیم ہونے کی وجہ سے مالی انعام کی کم امید تھی", "سفر سے انکار تھا", "وہ صرف بچیوں کو لیتی تھیں"],
+    "correctIndex": 1,
+    "explanation": "Wet-nurses hoped for gifts from a child's father, so they passed over an orphan until Halimah accepted him.",
+    "urduExplanation": "دائیاں بچے کے والد سے انعام کی امید رکھتی تھیں، اس لیے یتیم بچے کو چھوڑ دیا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 84–85"
+  },
+  {
+    "id": "q-30",
+    "question": "Which trio names the Prophet's ﷺ foster siblings in Halimah's household?",
+    "urduQuestion": "حضرت حلیمہ سعدیہ کے گھر میں نبی کریم ﷺ کے رضاعی بہن بھائیوں کے نام کیا تھے؟",
+    "options": ["Ali, Ja'far, and Aqil", "Abdullah, Unaysah, and Shayma", "Hasan, Husayn, and Zaynab", "Masruh, Hamza, and Abu Salamah"],
+    "urduOptions": ["علی، جعفر اور عقیل", "عبد اللہ، انیسہ اور شیماء", "حسن، حسین اور زینب", "مسروح، حمزہ اور ابو سلمہ"],
+    "correctIndex": 1,
+    "explanation": "His foster siblings in Banu Sa'd were Abdullah, Unaysah, and Shayma (Judamah).",
+    "urduExplanation": "بنو سعد میں آپ ﷺ کے رضاعی بہن بھائی عبد اللہ، انیسہ اور شیماء تھے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 85–86"
+  },
+  {
+    "id": "q-31",
+    "question": "Which classical historian placed Shaq al-Sadr (Opening of the Chest) in the Prophet's ﷺ 3rd year rather than 4th/5th?",
+    "urduQuestion": "اکثر سیرت نگاروں (4/5 سال) کے برعکس کس مؤرخ نے شقِ صدر کو تیسرے سال ذکر کیا ہے؟",
+    "options": ["Ibn Ishaq", "Al-Bukhari", "At-Tirmidhi", "Ibn Taymiyyah"],
+    "urduOptions": ["ابن اسحاق", "امام بخاری", "امام ترمذی", "ابن تیمیہ"],
+    "correctIndex": 0,
+    "explanation": "Most Seerah scholars place Shaq al-Sadr in his 4th or 5th year, while Ibn Ishaq's report puts it in his 3rd year.",
+    "urduExplanation": "اکثر کے مطابق چوتھے یا پانچویں سال، مگر ابن اسحاق کی روایت میں تیسرے سال کا ذکر ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 86–87"
+  },
+  {
+    "id": "q-32",
+    "question": "Which companion narrated the authentic account of Shaq al-Sadr recorded in Sahih Muslim?",
+    "urduQuestion": "صحیح مسلم میں واقعہ شقِ صدر کی مستند روایت کس صحابی سے مروی ہے؟",
+    "options": ["Abu Hurayrah (RA)", "Anas ibn Malik (RA)", "Bilal ibn Rabah (RA)", "Salman al-Farsi (RA)"],
+    "urduOptions": ["حضرت ابو ہریرہؓ", "حضرت انس بن مالکؓ", "حضرت بلال بن رباحؓ", "حضرت سلمان فارسیؓ"],
+    "correctIndex": 1,
+    "explanation": "Anas ibn Malik (RA) narrated the authentic Hadith of Shaq al-Sadr found in Sahih Muslim.",
+    "urduExplanation": "صحیح مسلم میں شقِ صدر کی روایت حضرت انس بن مالکؓ سے مروی ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 86; Sahih Muslim 1/92"
+  },
+  {
+    "id": "q-33",
+    "question": "Roughly how far did Aminah travel to take the six-year-old Prophet ﷺ to Yathrib?",
+    "urduQuestion": "چھ سالہ نبی کریم ﷺ کو لے کر حضرت آمنہ نے یثرب کا تقریباً کتنا سفر طے کیا؟",
+    "options": ["50 km", "150 km", "500 km", "1,500 km"],
+    "urduOptions": ["50 کلومیٹر", "150 کلومیٹر", "500 کلومیٹر", "1500 کلومیٹر"],
+    "correctIndex": 2,
+    "explanation": "Yathrib (Madinah) is approximately 500 km north of Makkah, a demanding desert journey for a six-year-old.",
+    "urduExplanation": "یثرب (مدینہ) مکہ سے تقریباً 500 کلومیٹر کے فاصلے پر واقع ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 87"
+  },
+  {
+    "id": "q-34",
+    "question": "Who tenderly brought the six-year-old Prophet ﷺ back to Makkah after Aminah died at Al-Abwa'?",
+    "urduQuestion": "ابواء میں حضرت آمنہ کی وفات کے بعد چھ سالہ نبی کریم ﷺ کو مکہ واپس کون لایا؟",
+    "options": ["Halimah al-Sa'diyyah", "Umm Ayman (Barakah)", "Thuwaybah", "Bahira"],
+    "urduOptions": ["حلیمہ سعدیہ", "ام ایمن (برکہ)", "ثویبہ", "بحیرا"],
+    "correctIndex": 1,
+    "explanation": "Umm Ayman (Barakah) accompanied Aminah and brought the young orphan safely back to Abdul Muttalib in Makkah.",
+    "urduExplanation": "والدہ کی وفات کے بعد ام ایمن (برکہ) نے آپ ﷺ کو دادا عبد المطلب تک واپس پہنچایا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 87"
+  },
+  {
+    "id": "q-35",
+    "question": "Why did Abu Talib specifically receive guardianship of Muhammad ﷺ instead of Abu Lahab or al-Abbas?",
+    "urduQuestion": "ابو لہب یا عباس کے بجائے ابو طالب ہی کو نبی کریم ﷺ کی کفالت کیوں ملی؟",
+    "options": ["He was the richest uncle", "He was Abdullah's full brother from the same mother (Fatimah bint 'Amr)", "He lived in Yathrib", "He was the youngest uncle"],
+    "urduOptions": ["وہ سب سے امیر چچا تھے", "وہ حضرت عبد اللہ کے حقیقی بھائی (ہم مادر) تھے", "وہ یثرب میں رہتے تھے", "وہ سب سے چھوٹے چچا تھے"],
+    "correctIndex": 1,
+    "explanation": "Abu Talib was the full brother of Abdullah from the same mother, Fatimah bint 'Amr.",
+    "urduExplanation": "ابو طالب اور حضرت عبد اللہ دونوں ایک ہی والدہ (فاطمہ بنت عمرو) سے حقیقی بھائی تھے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 80, 88"
+  },
+  {
+    "id": "q-36",
+    "question": "Which scholar's criticism of the Kisra palace-turrets narration at birth is cited in Ar-Raheeq Al-Makhtum?",
+    "urduQuestion": "الرحیق المختوم میں ولادت کے وقت کسریٰ کے محل کے کنگرے گرنے کی روایت پر کس عالم کی تنقید نقل کی گئی ہے؟",
+    "options": ["Shaykh Muhammad al-Ghazali", "Ibn Battuta", "Al-Khwarizmi", "Ibn Sina"],
+    "urduOptions": ["شیخ محمد الغزالی", "ابن بطوطہ", "الخوارزمی", "ابن سینا"],
+    "correctIndex": 0,
+    "explanation": "Ar-Raheeq Al-Makhtum notes that Shaykh Muhammad al-Ghazali rejected those specific Bayhaqi reports as unestablished.",
+    "urduExplanation": "الرحیق المختوم میں شیخ محمد الغزالی کا اس روایت کو غیر ثابت قرار دینا نقل کیا گیا ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 83–84"
+  },
+  {
+    "id": "q-37",
+    "question": "During a severe drought in Makkah, what happened when Abu Talib leaned the young Prophet ﷺ against the Kaaba wall and prayed?",
+    "urduQuestion": "مکہ میں قحط کے دوران جب ابو طالب نے آپ ﷺ کو دیوارِ کعبہ سے لگا کر دعا کی تو کیا ہوا؟",
+    "options": ["A caravan arrived with gold", "Clouds gathered immediately and torrential rain fell", "The well of Zamzam overflowed twice", "The war ended"],
+    "urduOptions": ["سونے کا قافلہ آ گیا", "فوراً بادل گھر آئے اور موسلا دھار بارش برسی", "زمزم دو گنا ابل پڑا", "جنگ ختم ہو گئی"],
+    "correctIndex": 1,
+    "explanation": "Ibn 'Asakir narrates that clouds instantly filled the sky and torrential rain revitalized Makkah.",
+    "urduExplanation": "ابن عساکر کی روایت کے مطابق فوراً بادل چھا گئے اور موسلا دھار بارش برسی۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 88"
+  },
+  {
+    "id": "q-38",
+    "question": "How old was the Prophet ﷺ when he traveled with Abu Talib's caravan to Busra in Syria?",
+    "urduQuestion": "ابو طالب کے ساتھ بصریٰ (شام) کے تجارتی سفر کے وقت نبی کریم ﷺ کی عمر کتنی تھی؟",
+    "options": ["6 years", "12 years, 2 months, and 10 days", "18 years", "25 years"],
+    "urduOptions": ["6 سال", "12 سال، 2 ماہ اور 10 دن", "18 سال", "25 سال"],
+    "correctIndex": 1,
+    "explanation": "Ar-Raheeq Al-Makhtum cites 12 years, 2 months, and 10 days (while noting some reports say 9 years).",
+    "urduExplanation": "الرحیق المختوم میں 12 سال، 2 ماہ اور 10 دن (اور بعض روایات میں 9 سال) درج ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 88"
+  },
+  {
+    "id": "q-39",
+    "question": "What scholarly error in Tirmidhi's version of the Bahira story does Ar-Raheeq Al-Makhtum correct?",
+    "urduQuestion": "الرحیق المختوم میں ترمذی کی بحیرا والی روایت میں کس وہم کی تصحیح کی گئی ہے؟",
+    "options": ["Claiming Makkah was in Yemen", "Claiming Abu Bakr sent Bilal back with the Prophet ﷺ", "Claiming Abdul Muttalib was in Syria", "Claiming it happened at age 40"],
+    "urduOptions": ["مکہ کو یمن میں کہنا", "ابوبکرؓ کا بلالؓ کو ساتھ واپس بھیجنا", "عبد المطلب کا شام میں ہونا", "40 سال کی عمر میں واقعہ ہونا"],
+    "correctIndex": 1,
+    "explanation": "Ar-Raheeq Al-Makhtum (citing Zad al-Ma'ad) points out the transmission error mentioning Bilal and Abu Bakr at that early age.",
+    "urduExplanation": "زاد المعاد کے حوالے سے ترمذی میں حضرت بلالؓ اور ابوبکرؓ کے ذکر کو وہم قرار دیا گیا ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 88–89; Zad al-Ma'ad 1/17"
+  },
+  {
+    "id": "q-40",
+    "question": "What was the alternate name recorded for the Christian monk Bahira in Busra?",
+    "urduQuestion": "بصریٰ کے عیسائی راہب بحیرا کا دوسرا نام کیا ذکر ہوا ہے؟",
+    "options": ["Jirjis", "Harb", "Wahb", "Kilab"],
+    "urduOptions": ["جرجیس", "حرب", "وہب", "کلاب"],
+    "correctIndex": 0,
+    "explanation": "Historical reports give Bahira's personal name as Jirjis.",
+    "urduExplanation": "تاریخی روایات میں راہب بحیرا کا نام جرجیس بتایا گیا ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 88"
+  },
+  {
+    "id": "q-41",
+    "question": "Why was Harb al-Fijar given the name 'Sacrilegious War'?",
+    "urduQuestion": "جنگِ فجار کو 'حربِ فجار' کیوں کہا گیا؟",
+    "options": ["It used elephants", "It violated the sacred sanctuary and sacred months", "It lasted 40 years", "It took place in Busra"],
+    "urduOptions": ["اس میں ہاتھی استعمال ہوئے", "اس میں حرم اور حرمت والے مہینوں کی پامالی ہوئی", "یہ چالیس سال چلی", "یہ بصریٰ میں ہوئی"],
+    "correctIndex": 1,
+    "explanation": "Fighting inside the sacred territory during the sacred months violated Arab sanctity, hence 'Fijar' (sacrilegious).",
+    "urduExplanation": "حرم اور حرمت والے مہینوں کی پامالی کی وجہ سے اسے حربِ فجار کہا گیا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 89"
+  },
+  {
+    "id": "q-42",
+    "question": "Which two major confederations fought against each other in Harb al-Fijar?",
+    "urduQuestion": "حربِ فجار کن دو بڑے اتحادوں کے درمیان لڑی گئی؟",
+    "options": ["Quraysh/Kinanah vs. Qays 'Aylan", "Banu Hashim vs. Banu Zuhrah", "Romans vs. Persians", "Yathrib vs. Yemen"],
+    "urduOptions": ["قریش/کنانہ بمقابلہ قیس عیلان", "بنو ہاشم بمقابلہ بنو زہرہ", "روم بمقابلہ فارس", "یثرب بمقابلہ یمن"],
+    "correctIndex": 0,
+    "explanation": "Quraysh (allied with Banu Kinanah) fought against the Qays 'Aylan confederation near Ukaz.",
+    "urduExplanation": "یہ جنگ قریش و بنو کنانہ اور قیس عیلان کے درمیان ہوئی۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 89"
+  },
+  {
+    "id": "q-43",
+    "question": "Who withheld payment from the Zubaydi merchant, directly triggering the formation of Hilf al-Fudul?",
+    "urduQuestion": "زبید کے تاجر کا حق کس نے دبایا جس کے بعد حلف الفضول کا معاہدہ ہوا؟",
+    "options": ["Al-'As ibn Wa'il", "Abdullah ibn Jud'an", "Abu Talib", "Harb ibn Umayyah"],
+    "urduOptions": ["عاص بن وائل", "عبد اللہ بن جدعان", "ابو طالب", "حرب بن امیہ"],
+    "correctIndex": 0,
+    "explanation": "Al-'As ibn Wa'il refused to pay the visiting merchant from Zubayd, who then cried for justice on Jabal Abu Qubays.",
+    "urduExplanation": "عاص بن وائل نے زبیدی تاجر کی رقم روک لی تھی۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 89–90"
+  },
+  {
+    "id": "q-44",
+    "question": "From which mountain did the wronged Zubaydi merchant appeal publicly to Quraysh?",
+    "urduQuestion": "مظلوم زبیدی تاجر نے کس پہاڑ پر چڑھ کر قریش سے انصاف کی فریاد کی؟",
+    "options": ["Jabal al-Noor", "Jabal Abu Qubays", "Mount Uhud", "Jabal Thawr"],
+    "urduOptions": ["جبلِ نور", "جبلِ ابو قبیس", "جبلِ احد", "جبلِ ثور"],
+    "correctIndex": 1,
+    "explanation": "He climbed Jabal Abu Qubays overlooking the Kaaba and recited verses asking for justice.",
+    "urduExplanation": "اس نے جبلِ ابو قبیس پر چڑھ کر قریش کے سامنے اشعار میں فریاد کی۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 89–90"
+  },
+  {
+    "id": "q-45",
+    "question": "In which Islamic month was Hilf al-Fudul formed?",
+    "urduQuestion": "حلف الفضول کا معاہدہ کس اسلامی مہینے میں طے پایا؟",
+    "options": ["Muharram", "Rabi' al-Awwal", "Ramadan", "Dhul Qa'dah"],
+    "urduOptions": ["محرم", "ربیع الاول", "رمضان", "ذوالقعدہ"],
+    "correctIndex": 3,
+    "explanation": "The five Quraysh clans convened in the sacred month of Dhul Qa'dah right after Harb al-Fijar.",
+    "urduExplanation": "یہ معاہدہ حربِ فجار کے بعد ذوالقعدہ میں ہوا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 89"
+  },
+  {
+    "id": "q-46",
+    "question": "How many Quraysh clans joined together in Hilf al-Fudul?",
+    "urduQuestion": "حلف الفضول میں قریش کے کتنے قبائل شامل ہوئے تھے؟",
+    "options": ["Two", "Five", "Ten", "Twelve"],
+    "urduOptions": ["دو", "پانچ", "دس", "بارہ"],
+    "correctIndex": 1,
+    "explanation": "Five clans united: Banu Hashim, Banu al-Muttalib, Banu Asad, Banu Zuhrah, and Banu Taym.",
+    "urduExplanation": "بنو ہاشم، بنو المطلب، بنو اسد، بنو زہرہ اور بنو تیم سمیت پانچ قبائل شامل تھے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 89–90"
+  },
+  {
+    "id": "q-47",
+    "question": "What did the Prophet ﷺ later say he would NOT trade his participation in Hilf al-Fudul for?",
+    "urduQuestion": "نبی کریم ﷺ نے بعد میں فرمایا کہ وہ حلف الفضول میں شرکت کو کس چیز کے بدلے بھی نہیں چھوڑیں گے؟",
+    "options": ["Gold coins", "Red camels", "Ten horses", "A palace in Syria"],
+    "urduOptions": ["سونے کے سکے", "سرخ اونٹ", "دس گھوڑے", "شام کا محل"],
+    "correctIndex": 1,
+    "explanation": "He remarked he would not exchange it for red camels (the most prized wealth of Arabia) and would still honor it in Islam.",
+    "urduExplanation": "آپ ﷺ نے فرمایا کہ مجھے اس معاہدے کے بدلے سرخ اونٹ بھی پسند نہیں۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed p. 90"
+  },
+  {
+    "id": "q-48",
+    "question": "Which uncle rallied the five clans to form Hilf al-Fudul?",
+    "urduQuestion": "حلف الفضول کے لیے پانچ قبائل کو کس چچا نے اکٹھا کیا؟",
+    "options": ["Abu Lahab", "Zubayr ibn Abdul Muttalib", "Al-Harith", "Abu Talib"],
+    "urduOptions": ["ابو لہب", "زبیر بن عبد المطلب", "الحارث", "ابو طالب"],
+    "correctIndex": 1,
+    "explanation": "Zubayr ibn Abdul Muttalib stepped forward and rallied the clans at Abdullah ibn Jud'an's house.",
+    "urduExplanation": "زبیر بن عبد المطلب کی تحریک پر قبائل عبد اللہ بن جدعان کے گھر جمع ہوئے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 89–90"
+  },
+  {
+    "id": "q-49",
+    "question": "In which Sahih Hadith collection is the modest wage ('Qirats') for shepherding recorded?",
+    "urduQuestion": "معمولی اجرت (قیراط) پر بکریاں چرانے کی حدیث کس مستند کتاب میں مذکور ہے؟",
+    "options": ["Sahih al-Bukhari", "Sunan Ibn Majah", "Muwatta Malik", "Musnad Ahmad"],
+    "urduOptions": ["صحیح البخاری", "سنن ابن ماجہ", "موطا مالک", "مسند احمد"],
+    "correctIndex": 0,
+    "explanation": "Ar-Raheeq Al-Makhtum cites Sahih al-Bukhari (1/301) for the account of tending sheep for Qirats.",
+    "urduExplanation": "الرحیق المختوم نے اس کے لیے صحیح البخاری کا حوالہ دیا ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 90, 93"
+  },
+  {
+    "id": "q-50",
+    "question": "Which event occurred when the Prophet ﷺ was approximately 25 years old (brief context beyond age 20)?",
+    "urduQuestion": "20 سال کے بعد کے سیاق میں، تقریباً 25 سال کی عمر میں کون سا واقعہ پیش آیا؟",
+    "options": ["First revelation in Cave Hira", "Marriage to Khadijah bint Khuwaylid (RA)", "Rebuilding the Kaaba", "Hilf al-Fudul"],
+    "urduOptions": ["غارِ حرا میں پہلی وحی", "حضرت خدیجہؓ سے نکاح", "تعمیرِ کعبہ و حجرِ اسود", "حلف الفضول"],
+    "correctIndex": 1,
+    "explanation": "At age 25, his honesty in leading her Syrian caravan led to marriage with Khadijah bint Khuwaylid (RA).",
+    "urduExplanation": "25 سال کی عمر میں تجارت کے بعد حضرت خدیجہؓ سے نکاح ہوا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 90–95"
+  },
+  {
+    "id": "q-51",
+    "question": "At what age did the Prophet ﷺ resolve the Black Stone (Hajar al-Aswad) dispute during the rebuilding of the Kaaba?",
+    "urduQuestion": "تعمیرِ کعبہ کے موقع پر حجرِ اسود نصب کرنے کا تنازعہ آپ ﷺ نے کس عمر میں حل فرمایا؟",
+    "options": ["20", "25", "35", "40"],
+    "urduOptions": ["20 سال", "25 سال", "35 سال", "40 سال"],
+    "correctIndex": 2,
+    "explanation": "He resolved the Black Stone dispute peacefully at age 35, five years before the first revelation at 40.",
+    "urduExplanation": "35 سال کی عمر میں آپ ﷺ نے حجرِ اسود کا تنازعہ حکمت سے حل فرمایا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 93–95"
+  },
+  {
+    "id": "q-52",
+    "question": "Which chronological order is strictly CORRECT?",
+    "urduQuestion": "درج ذیل واقعات کی کون سی زمانی ترتیب بالکل درست ہے؟",
+    "options": ["Shaq al-Sadr → Al-Abwa' → Busra → Harb al-Fijar → Hilf al-Fudul", "Busra → Shaq al-Sadr → Al-Abwa' → Hilf al-Fudul → Harb al-Fijar", "Al-Abwa' → Shaq al-Sadr → Busra → Harb al-Fijar → Hilf al-Fudul", "Harb al-Fijar → Hilf al-Fudul → Busra → Al-Abwa' → Shaq al-Sadr"],
+    "urduOptions": ["شقِ صدر ← ابواء ← بصریٰ ← حربِ فجار ← حلف الفضول", "بصریٰ ← شقِ صدر ← ابواء ← حلف الفضول ← حربِ فجار", "ابواء ← شقِ صدر ← بصریٰ ← حربِ فجار ← حلف الفضول", "حربِ فجار ← حلف الفضول ← بصریٰ ← ابواء ← شقِ صدر"],
+    "correctIndex": 0,
+    "explanation": "Ages: ~4–5 (Shaq al-Sadr), 6 (Al-Abwa'), 12 (Busra), 15 (Harb al-Fijar), ~20 (Hilf al-Fudul).",
+    "urduExplanation": "عمریں: 4–5 سال (شقِ صدر)، 6 سال (ابواء)، 12 سال (بصریٰ)، 15 سال (حربِ فجار)، 20 سال (حلف الفضول)۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 86–90"
+  },
+  {
+    "id": "q-53",
+    "question": "Who said 'Leave my son alone; by Allah, he holds a great destiny' while seating him by the Kaaba?",
+    "urduQuestion": "'میرے بیٹے کو چھوڑ دو، قسم بخدا اس کی بڑی شان ہے' یہ جملہ کس نے فرمایا؟",
+    "options": ["Abu Talib", "Abdul Muttalib", "Halimah al-Sa'diyyah", "Bahira"],
+    "urduOptions": ["ابو طالب", "عبد المطلب", "حلیمہ سعدیہ", "بحیرا"],
+    "correctIndex": 1,
+    "explanation": "Abdul Muttalib allowed young Muhammad ﷺ to sit on his special mat beside the Kaaba and uttered these words.",
+    "urduExplanation": "دادا عبد المطلب نے کعبہ کے سائے میں اپنی مسند پر بٹھا کر یہ الفاظ کہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 87–88"
+  },
+  {
+    "id": "q-54",
+    "question": "Which place was halfway between Yathrib and Makkah and is NOT in Syria?",
+    "urduQuestion": "کون سا مقام یثرب اور مکہ کے درمیان واقع ہے (شام میں نہیں)؟",
+    "options": ["Busra", "Al-Abwa'", "Sana'a", "Hawran"],
+    "urduOptions": ["بصریٰ", "ابواء", "صنعاء", "حوران"],
+    "correctIndex": 1,
+    "explanation": "Al-Abwa' is halfway between Yathrib and Makkah, whereas Busra is in Hawran (Syria) and Sana'a is in Yemen.",
+    "urduExplanation": "ابواء مکہ و یثرب کے درمیان ہے، جبکہ بصریٰ شام اور صنعاء یمن میں ہیں۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 87–88"
+  },
+  {
+    "id": "q-55",
+    "question": "Which statement about the Bahira narration is MOST accurate according to Ar-Raheeq Al-Makhtum?",
+    "urduQuestion": "الرحیق المختوم کے مطابق بحیرا والی روایت کے بارے میں کون سی بات سب سے درست ہے؟",
+    "options": ["It is universally accepted as Sahih al-Bukhari", "It notes weakness in the Isnad (citing Ibn al-Jawzi)", "It happened when the Prophet ﷺ was 25", "It occurred at Al-Abwa'"],
+    "urduOptions": ["صحیح بخاری میں ہے", "اس کی سند میں ضعف کی تنبیہ کی گئی ہے (ابن جوزی کے حوالے سے)", "25 سال کی عمر میں پیش آیا", "ابواء میں ہوا"],
+    "correctIndex": 1,
+    "explanation": "Maulana Mubarakpuri honestly notes scholarly weakness in the Isnad of the Bahira report.",
+    "urduExplanation": "مولانا مبارکپوری نے دیانت داری سے اس روایت کی سند میں ضعف کی نشان دہی کی ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 88–89"
+  },
+  {
+    "id": "q-56",
+    "question": "In which Surah of the Qur'an is the destruction of Abrahah's army mentioned?",
+    "urduQuestion": "ابرہہ کے لشکر کی تباہی کا ذکر قرآن مجید کی کس سورت میں ہے؟",
+    "options": ["Surah Quraysh (106)", "Surah al-Fil (105)", "Surah al-Alaq (96)", "Surah ad-Duha (93)"],
+    "urduOptions": ["سورۃ قریش (106)", "سورۃ الفیل (105)", "سورۃ العلق (96)", "سورۃ الضحیٰ (93)"],
+    "correctIndex": 1,
+    "explanation": "Surah al-Fil (Chapter 105, verses 1–5) recounts the miraculous defeat of the People of the Elephant.",
+    "urduExplanation": "سورۃ الفیل (105) میں اصحابِ فیل کی تباہی کا ذکر ہے۔",
+    "reference": "Qur'an 105:1–5; Ar-Raheeq Al-Makhtum, p. 80"
+  },
+  {
+    "id": "q-57",
+    "question": "Which maternal tribe in Yathrib was Salma bint 'Amr (Hashim's wife and mother of Abdul Muttalib) from?",
+    "urduQuestion": "ہاشم کی اہلیہ اور عبد المطلب کی والدہ سلمیٰ بنت عمرو کا تعلق یثرب کے کس قبیلے سے تھا؟",
+    "options": ["Banu Najjar", "Banu Sa'd", "Banu Zuhrah", "Banu Asad"],
+    "urduOptions": ["بنو نجار", "بنو سعد", "بنو زہرہ", "بنو اسد"],
+    "correctIndex": 0,
+    "explanation": "Salma bint 'Amr belonged to Banu Najjar in Yathrib—making them maternal relatives of the Prophetic family.",
+    "urduExplanation": "سلمیٰ بنت عمرو کا تعلق یثرب کے قبیلہ بنو نجار سے تھا۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 76–77"
+  },
+  {
+    "id": "q-58",
+    "question": "Which clan was NOT one of the five participants in Hilf al-Fudul?",
+    "urduQuestion": "درج ذیل میں سے کون سا قبیلہ حلف الفضول کے پانچ قبائل میں شامل نہیں تھا؟",
+    "options": ["Banu Hashim", "Banu Zuhrah", "Banu Taym", "Banu Jurhum"],
+    "urduOptions": ["بنو ہاشم", "بنو زہرہ", "بنو تیم", "بنو جرہم"],
+    "correctIndex": 3,
+    "explanation": "Banu Jurhum had left Makkah centuries earlier; the five clans were Hashim, al-Muttalib, Asad, Zuhrah, and Taym.",
+    "urduExplanation": "بنو جرہم صدیوں پہلے مکہ چھوڑ چکے تھے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 89–90"
+  },
+  {
+    "id": "q-59",
+    "question": "Who said of Umm Ayman (Barakah): 'She is my mother after my mother'?",
+    "urduQuestion": "ام ایمن (برکہ) کو 'میری ماں کے بعد میری ماں' کس نے فرمایا؟",
+    "options": ["Prophet Muhammad ﷺ", "Abdul Muttalib", "Abu Talib", "Hashim"],
+    "urduOptions": ["نبی کریم ﷺ", "عبد المطلب", "ابو طالب", "ہاشم"],
+    "correctIndex": 0,
+    "explanation": "Prophet Muhammad ﷺ honored Umm Ayman throughout his life as a second mother.",
+    "urduExplanation": "نبی کریم ﷺ انہیں تاحیات 'میری ماں کے بعد میری ماں' کہہ کر عزت دیتے تھے۔",
+    "reference": "Ar-Raheeq Al-Makhtum, Printed pp. 82, 87"
+  },
+  {
+    "id": "q-60",
+    "question": "What exact page range of the Urdu edition of Ar-Raheeq Al-Makhtum serves as this project's primary benchmark?",
+    "urduQuestion": "اس پروجیکٹ کا بنیادی حوالہ الرحیق المختوم (اردو ایڈیشن) کے کن مطبوعہ صفحات پر مشتمل ہے؟",
+    "options": ["pp. 1–20", "pp. 33–95", "pp. 120–200", "pp. 250–310"],
+    "urduOptions": ["صفحات 1–20", "صفحات 33–95", "صفحات 120–200", "صفحات 250–310"],
+    "correctIndex": 1,
+    "explanation": "All events, dates, ages, and scholarly notes in Seerah Explorer are verified against printed pp. 33–95.",
+    "urduExplanation": "پورا پروجیکٹ مطبوعہ صفحات 33 تا 95 سے تصدیق شدہ ہے۔",
+    "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 33–95"
   }
 ]
