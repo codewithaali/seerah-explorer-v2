@@ -3,150 +3,230 @@
     "id": "chap-01",
     "number": "01",
     "title": "Pre-Islamic Arabia: Geography, Tribes & Governance",
+    "urduTitle": "قبل از اسلام عرب: جغرافیہ، قبائل اور نظم و نسق",
     "arabicTitle": "العرب: الموقع الجغرافي والأقوام والإمارة",
     "pageRange": "Printed pp. 33–56",
     "summary": "The strategic position of the Arabian Peninsula, the division of Arab tribes into Ba'idah, 'Aribah, and Musta'ribah, and how Qusayy ibn Kilab established Makkah's civic administration.",
+    "urduSummary": "جزیرہ نمائے عرب کا اہم جغرافیائی محل وقوع، عرب قبائل کی بائدہ، عاربہ اور مستعربہ میں تقسیم، اور قصی بن کلاب کے ذریعے مکہ کے شہری و دینی نظم و نسق کا قیام۔",
     "keyPoints": [
       "Arabia sits at the crossroads of Asia, Africa, and Europe, protected internally by vast deserts that preserved the independence of Hijaz from Persian and Roman empires.",
       "Historians divide Arabs into three groups: Arab Ba'idah (extinct ancient tribes like 'Ad and Thamud), Arab 'Aribah (Qahtani Arabs originating in Yemen), and Arab Musta'ribah (Adnani Arabs descending from Prophet Ismail عليه السلام).",
       "In the mid-5th century CE, Qusayy ibn Kilab united Quraysh in Makkah, built Dar al-Nadwah (the tribal parliament), and organized key pilgrimage institutions: Hijabah, Siqayah, Rifadah, and Liwa."
     ],
+    "urduKeyPoints": [
+      "عرب ایشیا، افریقہ اور یورپ کے سنگم پر واقع ہے؛ اس کے وسیع صحراؤں نے حجاز کو فارسی اور رومی سلطنتوں کے تسلط سے محفوظ رکھا۔",
+      "مؤرخین عربوں کو تین اقوام میں تقسیم کرتے ہیں: عرب بائدہ (معدوم قدیم قبائل جیسے عاد و ثمود)، عرب عاربہ (یمن کے قحطانی عرب)، اور عرب مستعربہ (حضرت اسماعیل علیہ السلام کی اولاد عدنانی عرب)۔",
+      "پانچویں صدی عیسوی کے وسط میں قصی بن کلاب نے قریش کو مکہ میں متحد کیا، دار الندوہ (قبائلی پارلیمنٹ) تعمیر کیا، اور حج کے اہم مناصب حجابت، سقایہ، رفادہ اور لوا منظم کیے۔"
+    ],
     "historicalLesson": "Strategic stability and institutional responsibility in Makkah laid the civic foundation into which the final Messenger ﷺ would later be born.",
+    "urduHistoricalLesson": "مکہ میں سیاسی استحکام اور ادارہ جاتی ذمہ داری نے وہ شہری بنیاد فراہم کی جس میں بعد ازاں آخری رسول ﷺ کی ولادت ہوئی۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 33–56"
   },
   {
     "id": "chap-02",
     "number": "02",
     "title": "Religious, Social & Moral Landscape of Jahiliyyah",
+    "urduTitle": "دورِ جاہلیت کا مذہبی، سماجی اور اخلاقی ماحول",
     "arabicTitle": "الأديان والمجتمع والأخلاق في الجاهلية",
     "pageRange": "Printed pp. 57–74",
     "summary": "How idolatry replaced the pure monotheism of Ibrahim عليه السلام through 'Amr ibn Luhayy, contrasted with the noble virtues that still survived among the Arabs.",
+    "urduSummary": "عمرو بن لحی کے ذریعے حضرت ابراہیم علیہ السلام کی خالص توحید کی جگہ بت پرستی کے رواج اور اس کے ساتھ عربوں میں باقی رہ جانے والی عمدہ اخلاقی صفات کا تذکرہ۔",
     "keyPoints": [
       "Originally followers of Prophet Ibrahim's ﷺ pure monotheism (Tawhid), the people of Makkah were introduced to idol worship when Khuza'ah chief 'Amr ibn Luhayy brought the idol Hubal from Syria and placed 360 idols around the Kaaba.",
       "Alongside polytheism, superstitions (divination arrows, omens, fortune-telling) and distorted pilgrimage innovations (Hums) prevailed, while Judaism, Christianity, Magianism, and Sabianism existed in border regions.",
       "Despite severe social injustice and tribal chauvinism, Arabs retained remarkable virtues: extraordinary generosity (Karam), fierce loyalty to covenants (Wafa' bi al-'Ahd), self-respect, and Bedouin simplicity."
     ],
+    "urduKeyPoints": [
+      "اہلِ مکہ ابتدا میں حضرت ابراہیم علیہ السلام کی خالص توحید پر قائم تھے، لیکن قبیلہ خزاعہ کے سردار عمرو بن لحی نے شام سے ہبل لا کر بت پرستی شروع کی اور خانہ کعبہ کے گرد 360 بت رکھے گئے۔",
+      "شرک کے ساتھ توہم پرستی (فال نکالنا، بدشگونی، کہانت) اور حج میں بدعات (حمس) رائج ہو گئیں، جبکہ سرحدی علاقوں میں یہودیت، عیسائیت، مجوسیت اور صابئیت بھی موجود تھیں۔",
+      "شدید سماجی ناانصافی اور قبائلی تعصب کے باوجود عربوں میں شاندار اوصاف باقی تھے: بے مثال سخاوت، ایفائے عہد، خودداری اور بدوی سادگی۔"
+    ],
     "historicalLesson": "Islam did not destroy noble human traits; rather, it purified Arabian courage, generosity, and fidelity from tribal arrogance and directed them toward truth.",
+    "urduHistoricalLesson": "اسلام نے عمدہ انسانی اوصاف کو ختم نہیں کیا، بلکہ عربوں کی شجاعت، سخاوت اور وفاداری کو قبائلی غرور سے پاک کر کے حق کی راہ میں لگایا۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 57–74"
   },
   {
     "id": "chap-03",
     "number": "03",
     "title": "The Prophetic Lineage & Family of Banu Hashim",
+    "urduTitle": "نسبِ نبوی اور خاندانِ بنی ہاشم",
     "arabicTitle": "نسب النبوة وأسرة بني هاشم",
     "pageRange": "Printed pp. 75–82",
     "summary": "The verified lineage of Prophet Muhammad ﷺ back to 'Adnan and Prophet Ibrahim عليه السلام, Hashim's trade initiatives, and Abdul Muttalib's rediscovery of Zamzam.",
+    "urduSummary": "نبی کریم ﷺ کا مستند سلسلہ نسب جو عدنان سے ہوتے ہوئے حضرت ابراہیم علیہ السلام تک پہنچتا ہے، ہاشم کی تجارتی تنظیم، اور عبد المطلب کے ذریعے زمزم کی دوبارہ کھدائی۔",
     "keyPoints": [
       "Verified Prophetic Lineage: Muhammad ﷺ ibn Abdullah ibn Abdul Muttalib (Shaybah) ibn Hashim ('Amr) ibn Abd Manaf ibn Qusayy ibn Kilab... back to 'Adnan (agreed upon by all genealogists) and onward to Prophet Ismail and Prophet Ibrahim عليهما السلام.",
       "Hashim organized Quraysh's famous biannual trade caravans (winter to Yemen, summer to Syria) and married Salma bint 'Amr of Banu Najjar in Yathrib, who bore Shaybah (Abdul Muttalib).",
       "Abdul Muttalib restored the lost Well of Zamzam, ransomed his son Abdullah with 100 camels after lots fell on him, and married Abdullah to Aminah bint Wahb of Banu Zuhrah."
     ],
+    "urduKeyPoints": [
+      "مستند سلسلہ نسب: محمد ﷺ بن عبد اللہ بن عبد المطلب (شیبہ) بن ہاشم (عمرو) بن عبد مناف بن قصی بن کلاب... عدنان تک (تمام ماہرینِ انساب کا اتفاق) اور آگے حضرت اسماعیل و ابراہیم علیہما السلام تک۔",
+      "ہاشم نے قریش کے مشہور دو سالانہ تجارتی قافلوں (سردیوں میں یمن اور گرمیوں میں شام) کو منظم کیا اور یثرب میں بنو نجار کی سلمیٰ بنت عمرو سے نکاح کیا، جن سے شیبہ (عبد المطلب) پیدا ہوئے۔",
+      "عبد المطلب نے گمشدہ چاہِ زمزم کو دوبارہ دریافت کیا، قرعہ نکلنے پر اپنے بیٹے عبد اللہ کو 100 اونٹوں کے فدیے سے بچایا، اور ان کا نکاح بنو زہرہ کی آمنہ بنت وہب سے کیا۔"
+    ],
     "historicalLesson": "Allah chose the purest lineage and most honorable household for His final Messenger ﷺ, while preparing him early for life without worldly wealth.",
+    "urduHistoricalLesson": "اللہ تعالیٰ نے اپنے آخری رسول ﷺ کے لیے پاکیزہ ترین نسب اور معزز ترین خاندان منتخب فرمایا، اور ابتدا ہی سے دنیاوی مال و دولت کے بغیر زندگی کی تربیت فرمائی۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 75–82"
   },
   {
     "id": "chap-04",
     "number": "04",
     "title": "The Year of the Elephant ('Am al-Fil)",
+    "urduTitle": "عام الفیل اور بیت الحرام کی حفاظت",
     "arabicTitle": "عام الفيل وحماية البيت الحرام",
     "pageRange": "Printed pp. 79–80",
     "summary": "Abrahah's military campaign to destroy the Kaaba and the miraculous divine intervention that safeguarded Makkah shortly before the Prophet's ﷺ birth.",
+    "urduSummary": "ابرہہ کی خانہ کعبہ کو گرانے کی عسکری مہم اور نبی کریم ﷺ کی ولادت سے کچھ عرصہ قبل اللہ تعالیٰ کی معجزانہ مدد سے مکہ کی حفاظت۔",
     "keyPoints": [
       "Seeking to divert Arab pilgrimage to his grand cathedral in Sana'a, Abyssinian viceroy Abrahah marched on Makkah with 60,000 troops and war elephants.",
       "At Wadi Muhassar, the lead elephant refused to advance toward the Kaaba, and Allah sent flocks of birds (Ababil) pelting the army with baked clay stones (Surah al-Fil, 105).",
       "Occurring 50 or 55 days before the Prophet's ﷺ birth (Feb/March 571 CE), this event elevated the sanctity of the Kaaba across the Roman and Persian worlds."
     ],
+    "urduKeyPoints": [
+      "عربوں کا حج صنعاء کے عظیم گرجا گھر کی طرف موڑنے کے لیے حبشہ کے نائب ابرہہ نے 60 ہزار فوج اور جنگی ہاتھیوں کے ساتھ مکہ پر چڑھائی کی۔",
+      "وادی محسر میں مرکزی ہاتھی خانہ کعبہ کی طرف بڑھنے سے رک گیا اور اللہ تعالیٰ نے پرندوں (ابابیل) کے جھنڈ بھیجے جنہوں نے کنکریوں سے لشکر کو تباہ کر دیا (سورۃ الفیل، 105)۔",
+      "یہ واقعہ نبی کریم ﷺ کی ولادت سے 50 یا 55 دن قبل (فروری/مارچ 571ء) پیش آیا، جس سے روم و فارس سمیت پوری دنیا میں کعبہ کی عظمت مزید بڑھ گئی۔"
+    ],
     "historicalLesson": "Allah Himself protected the Sacred House when its earthly guardians lacked military strength, heralding the imminent arrival of the final Prophet ﷺ.",
+    "urduHistoricalLesson": "جب بیت الحرام کے محافظوں کے پاس عسکری طاقت نہ تھی تو اللہ تعالیٰ نے خود اپنے گھر کی حفاظت فرمائی، جو آخری نبی ﷺ کی آمد کا پیش خیمہ تھا۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 79–80; Qur'an 105:1–5"
   },
   {
     "id": "chap-05",
     "number": "05",
     "title": "The Blessed Birth (Wiladat ba-Sa'adat)",
+    "urduTitle": "ولادتِ باسعادت اور محمد ﷺ نام رکھا جانا",
     "arabicTitle": "الولادة المباركة وتسميته محمداً ﷺ",
     "pageRange": "Printed pp. 83–84",
     "summary": "The birth of Prophet Muhammad ﷺ in Makkah on Monday, 9 Rabi' al-Awwal in the Year of the Elephant, his naming by Abdul Muttalib, and early nursing.",
+    "urduSummary": "عام الفیل میں پیر 9 ربیع الاول کو مکہ میں نبی کریم ﷺ کی ولادت، دادا عبد المطلب کا نام رکھنا، اور ابتدائی رضاعت۔",
     "keyPoints": [
       "Born in Shi'b Bani Hashim on a Monday morning in Rabi' al-Awwal, Year of the Elephant (9 Rabi' al-Awwal / 20 or 22 April 571 CE per Falaki & Mansurpuri; 12 Rabi' al-Awwal is also widely cited).",
       "His father Abdullah had passed away in Yathrib at age 25, leaving behind only five camels, a flock of sheep, and Barakah (Umm Ayman).",
       "Abdul Muttalib carried the newborn into the Kaaba, praised Allah, named him Muhammad ﷺ, and hosted a feast on the seventh day; Thuwaybah nursed him briefly before Halimah."
     ],
+    "urduKeyPoints": [
+      "عام الفیل میں ربیع الاول کے پیر کی صبح شعب بنی ہاشم میں ولادت ہوئی (فلکی و منصور پوری کے مطابق 9 ربیع الاول / 20 یا 22 اپریل 571ء؛ 12 ربیع الاول بھی مشہور ہے)۔",
+      "والد حضرت عبد اللہ 25 سال کی عمر میں یثرب میں وفات پا چکے تھے اور ترکے میں صرف پانچ اونٹ، بکریوں کا ریوڑ اور برکہ (ام ایمن) چھوڑ گئے تھے۔",
+      "عبد المطلب نومولود کو کعبہ میں لے گئے، اللہ کی حمد کی، محمد ﷺ نام رکھا اور ساتویں دن عقیقہ/دعوت کی؛ حلیمہ سے پہلے ثویبہ نے مختصر مدت دودھ پلایا۔"
+    ],
     "historicalLesson": "Being born an orphan stripped away reliance on paternal status, nurturing deep empathy for the vulnerable and total reliance upon Allah.",
+    "urduHistoricalLesson": "یتیمی کی حالت میں ولادت نے پدری سہارے پر انحصار کے بجائے کمزوروں کے لیے گہری ہمدردی اور مکمل توکل علیٰ اللہ کی تربیت فرمائی۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 83–84"
   },
   {
     "id": "chap-06",
     "number": "06",
     "title": "Childhood in Banu Sa'd & Opening of the Chest",
+    "urduTitle": "بنو سعد میں بچپن اور واقعہ شقِ صدر",
     "arabicTitle": "النشأة في بني سعد وحادثة شق الصدر",
     "pageRange": "Printed pp. 84–87",
     "summary": "Four to five formative years in the desert of Banu Sa'd under Halimah al-Sa'diyyah, marked by divine blessings and the purification of his heart.",
+    "urduSummary": "بنو سعد کے صحرا میں حضرت حلیمہ سعدیہ کی پرورش میں چار سے پانچ سال، الٰہی برکتیں، اور واقعہ شقِ صدر کے ذریعے قلبِ اطہر کی تطہیر۔",
     "keyPoints": [
       "Although other wet-nurses declined an orphan expecting little financial reward, Halimah al-Sa'diyyah took him, immediately witnessing overflowing milk, healthy flocks, and prosperity amid severe drought.",
       "He grew up speaking pure, eloquent desert Arabic alongside his foster siblings Abdullah, Unaysah, and Shayma.",
       "In his fourth or fifth year (third year per Ibn Ishaq), Angel Jibril عليه السلام opened his chest, removed a clot ('the portion of Satan'), and washed his heart with Zamzam water (Sahih Muslim), leading Halimah to return him to Aminah."
     ],
+    "urduKeyPoints": [
+      "دیگر دائیوں نے مالی فائدے کی کم امید پر یتیم بچے کو لینے سے انکار کیا، مگر حلیمہ سعدیہ نے آپ ﷺ کو گود لیا اور سخت قحط میں بھی دودھ، مویشیوں اور رزق میں برکت دیکھی۔",
+      "آپ ﷺ اپنے رضاعی بہن بھائیوں عبد اللہ، انیسہ اور شیماء کے ساتھ خالص اور فصیح صحرائی عربی بولتے ہوئے بڑے ہوئے۔",
+      "چوتھے یا پانچویں سال (ابن اسحاق کے مطابق تیسرے سال) حضرت جبریل علیہ السلام نے سینہ مبارک چاک کر کے 'حظِ شیطان' نکالا اور قلبِ اطہر کو زمزم سے دھویا (صحیح مسلم)، جس کے بعد حلیمہ نے آپ ﷺ کو والدہ کے حوالے کر دیا۔"
+    ],
     "historicalLesson": "Spiritual purification and desert resilience prepared the young Prophet ﷺ physically, linguistically, and spiritually for the heavy trust of revelation.",
+    "urduHistoricalLesson": "روحانی تطہیر اور صحرائی سختی نے کم عمر نبی ﷺ کو وحی کی بھاری امانت کے لیے جسمانی، لسانی اور روحانی طور پر تیار کیا۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 84–87; Sahih Muslim 1/92"
   },
   {
     "id": "chap-07",
     "number": "07",
     "title": "Bereavement & Guardianship (Ages 6 to 8+)",
+    "urduTitle": "والدہ و دادا کی وفات اور ابو طالب کی کفالت (6 تا 8+ سال)",
     "arabicTitle": "فقد الأم والجد وكفالة أبي طالب",
     "pageRange": "Printed pp. 87–88",
     "summary": "The loss of his mother Aminah at Al-Abwa' at age six, the passing of Abdul Muttalib at age eight, and the lifelong loyalty of his uncle Abu Talib.",
+    "urduSummary": "چھ سال کی عمر میں مقام ابواء پر والدہ آمنہ کی وفات، آٹھ سال کی عمر میں دادا عبد المطلب کا انتقال، اور چچا ابو طالب کی محبت بھری کفالت۔",
     "keyPoints": [
       "At age six, Aminah took him and Umm Ayman 500 km to Yathrib to visit Abdullah's grave; on the return trip, she passed away at Al-Abwa'.",
       "Abdul Muttalib cared for him with unmatched affection, seating him on his private mat beside the Kaaba, until passing away when Muhammad ﷺ was 8 years, 2 months, and 10 days old.",
       "His full uncle Abu Talib assumed guardianship, treating him above his own children; during a severe drought, Abu Talib prayed for rain with the young boy against the Kaaba wall and torrential rain immediately fell."
     ],
+    "urduKeyPoints": [
+      "چھ سال کی عمر میں والدہ آمنہ آپ ﷺ اور ام ایمن کو لے کر 500 کلومیٹر دور یثرب میں والد کی قبر کی زیارت کے لیے گئیں؛ واپسی پر ابواء کے مقام پر وفات پا گئیں۔",
+      "دادا عبد المطلب نے بے مثال شفقت سے کفالت کی اور کعبہ کے پاس اپنی خاص مسند پر بٹھاتے تھے؛ ان کی وفات کے وقت آپ ﷺ کی عمر 8 سال، 2 ماہ اور 10 دن تھی۔",
+      "حقیقی چچا ابو طالب نے کفالت سنبھالی اور اپنی اولاد سے بڑھ کر محبت کی؛ سخت قحط کے دوران آپ ﷺ کو دیوارِ کعبہ سے لگا کر دعا کی تو فوراً موسلا دھار بارش برسی۔"
+    ],
     "historicalLesson": "Successive personal losses cultivated extraordinary emotional resilience, gratitude, and lifelong loyalty toward family and caregivers like Umm Ayman and Abu Talib.",
+    "urduHistoricalLesson": "یکے بعد دیگرے صدمات نے غیر معمولی صبر، شکر گزاری اور ام ایمن و ابو طالب جیسے محسنوں کے ساتھ تاحیات وفاداری کا وصف پروان چڑھایا۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 87–88"
   },
   {
     "id": "chap-08",
     "number": "08",
     "title": "The Caravan to Busra & Monk Bahira",
+    "urduTitle": "بصریٰ کا تجارتی سفر اور راہب بحیرا کا واقعہ",
     "arabicTitle": "رحلة التجارة إلى بصرى وخبر الراهب بحيرا",
     "pageRange": "Printed pp. 88–89",
     "summary": "The journey to Busra in Syria at age twelve, the encounter with the monk Bahira, and classical scholarly verification of the narration.",
+    "urduSummary": "بارہ سال کی عمر میں شام کے شہر بصریٰ کا سفر، راہب بحیرا سے ملاقات، اور اس روایت کی سند پر محدثین کی علمی تحقیق۔",
     "keyPoints": [
       "At age 12 years, 2 months, and 10 days (some reports say 9), Muhammad ﷺ traveled with Abu Talib's trade caravan to Busra, then the Roman administrative center of Hawran in Syria.",
       "The monk Bahira (Jirjis) hosted the caravan, recognized biblical signs of prophethood—including the Seal of Prophethood between his shoulders—and warned Abu Talib to return him to Makkah for safety.",
       "Academic Note: Maulana Mubarakpuri explicitly notes that the chain of narration for this report has scholarly weakness (Ibn al-Jawzi) and corrects Tirmidhi's transmission error mentioning Bilal."
     ],
+    "urduKeyPoints": [
+      "12 سال، 2 ماہ اور 10 دن کی عمر میں (بعض روایات میں 9 سال) آپ ﷺ چچا ابو طالب کے ساتھ شام کے علاقے حوران کے مرکز بصریٰ کے تجارتی سفر پر گئے۔",
+      "راہب بحیرا (جرجیس) نے قافلے کی مہمان نوازی کی، نبوت کی نشانیاں (بشمول مہرِ نبوت) پہچانیں، اور ابو طالب کو حفاظت کے پیشِ نظر مکہ واپس لے جانے کا مشورہ دیا۔",
+      "علمی تنبیہ: مولانا مبارکپوری نے واضح کیا ہے کہ اس روایت کی سند میں ضعف پایا جاتا ہے (ابن جوزی) اور ترمذی میں حضرت بلال کے ذکر سے متعلق وہم کی تصحیح کی ہے۔"
+    ],
     "historicalLesson": "True Islamic scholarship distinguishes between well-established core history and narrations containing weak chains, upholding intellectual honesty.",
+    "urduHistoricalLesson": "حقیقی اسلامی تحقیق مستند تاریخی واقعات اور کمزور سند والی روایات کے درمیان فرق کرتی ہے اور علمی دیانت کو برقرار رکھتی ہے۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 88–89; Zad al-Ma'ad 1/17"
   },
   {
     "id": "chap-09",
     "number": "09",
     "title": "Harb al-Fijar & Hilf al-Fudul (Ages 15 to 20)",
+    "urduTitle": "حربِ فجار اور حلف الفضول (15 تا 20 سال)",
     "arabicTitle": "حرب الفجار وحلف الفضول",
     "pageRange": "Printed pp. 89–90",
     "summary": "Witnessing the futility of tribal warfare at age fifteen and participating at age twenty in Makkah's historic covenant for social justice.",
+    "urduSummary": "پندرہ سال کی عمر میں قبائلی جنگ کا مشاہدہ اور بیس سال کی عمر میں مظلوموں کی مدد کے لیے مکہ کے تاریخی معاہدے حلف الفضول میں شرکت۔",
     "keyPoints": [
       "At age 15, Muhammad ﷺ accompanied his uncles in Harb al-Fijar between Quraysh/Kinanah and Qays 'Aylan, limiting his role to gathering incoming arrows for his uncles.",
       "In Dhul Qa'dah following the war (~age 20), a merchant from Zubayd was cheated by al-'As ibn Wa'il and appealed publicly on Jabal Abu Qubays.",
       "Five Quraysh clans convened at Abdullah ibn Jud'an's house to form Hilf al-Fudul, vowing to defend every oppressed local or stranger—a pact the Prophet ﷺ later praised above red camels."
     ],
+    "urduKeyPoints": [
+      "15 سال کی عمر میں آپ ﷺ قریش/کنانہ اور قیس عیلان کے درمیان حربِ فجار میں چچاؤں کے ساتھ شریک ہوئے، اور صرف تیر اکٹھے کر کے چچاؤں کو دیتے رہے۔",
+      "جنگ کے بعد ذوالقعدہ میں (تقریباً 20 سال کی عمر) زبید کے ایک تاجر کا حق عاص بن وائل نے دبایا تو اس نے جبلِ ابو قبیس پر چڑھ کر فریاد کی۔",
+      "قریش کے پانچ قبائل عبد اللہ بن جدعان کے گھر جمع ہوئے اور حلف الفضول کا معاہدہ کیا کہ ہر مظلوم کی مدد کریں گے؛ بعد میں آپ ﷺ نے اسے سرخ اونٹوں سے بھی بہتر قرار دیا۔"
+    ],
     "historicalLesson": "Standing up for the oppressed and upholding human dignity are universal moral duties that Islam wholeheartedly affirms.",
+    "urduHistoricalLesson": "مظلوم کا ساتھ دینا اور انسانی وقار کی حفاظت کرنا آفاقی اخلاقی فرائض ہیں جن کی اسلام بھرپور تائید کرتا ہے۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 89–90"
   },
   {
     "id": "chap-10",
     "number": "10",
     "title": "Youth, Shepherding & Earning the Title 'Al-Amin'",
+    "urduTitle": "جوانی، بکریاں چرانا اور 'الامین' کا لقب",
     "arabicTitle": "حياة الكفاح ورعي الغنم ولقب الأمين",
     "pageRange": "Printed pp. 90, 93–95",
     "summary": "Hard work as a shepherd, divine protection from Jahiliyyah corruption, and establishing a peerless reputation as Al-Amin prior to marriage and prophethood.",
+    "urduSummary": "بکریاں چرانے کی محنت، جاہلیت کی برائیوں سے الٰہی حفاظت، اور نکاح و نبوت سے قبل 'الامین' کے بے مثال لقب کا حصول۔",
     "keyPoints": [
       "Throughout his youth, Muhammad ﷺ worked diligently tending sheep in Banu Sa'd and around Makkah for modest wages, embodying self-reliance and dignity of labor.",
       "Divinely protected from wine, idol-sacrifices, and pagan festivals, he became renowned across Makkah for truthfulness, modesty, generosity, and trustworthiness—earning the title 'Al-Amin'.",
       "Historical Context Beyond Age 20: At age 25, his integrity led Khadijah bint Khuwaylid (RA) to entrust him with her Syrian trade caravan and marry him; at 35 he resolved the Black Stone dispute; and at 40 he received the first revelation in Cave Hira."
     ],
+    "urduKeyPoints": [
+      "نوجوانی میں آپ ﷺ نے بنو سعد اور مکہ کے گرد معمولی اجرت پر بکریاں چرا کر خود انحصاری اور محنت کی عظمت کی مثال قائم کی۔",
+      "شراب، بتوں کے ذبیحے اور جاہلی میلوں سے اللہ تعالیٰ نے محفوظ رکھا؛ سچائی، حیا اور دیانت کے باعث پورے مکہ میں 'الامین' کے لقب سے مشہور ہوئے۔",
+      "20 سال کے بعد کا تاریخی سیاق: 25 سال کی عمر میں حضرت خدیجہؓ نے اپنا تجارتی قافلہ سونپا اور نکاح ہوا؛ 35 سال میں حجرِ اسود کا تنازعہ حل کیا؛ اور 40 سال میں غارِ حرا میں پہلی وحی نازل ہوئی۔"
+    ],
     "historicalLesson": "Before inviting humanity to truth, the Prophet ﷺ lived twenty-plus years of unimpeachable character so his life itself stood as proof of his honesty.",
+    "urduHistoricalLesson": "انسانیت کو حق کی دعوت دینے سے قبل نبی کریم ﷺ نے بیس سے زائد سال بے داغ کردار کے ساتھ گزارے تاکہ آپ ﷺ کی زندگی خود آپ کی سچائی کی دلیل بن جائے۔",
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 90–95"
   }
 ]
