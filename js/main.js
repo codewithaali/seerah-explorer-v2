@@ -1,7 +1,7 @@
 /* ==========================================================================
    Seerah Explorer — Core Application Logic (js/main.js)
    Handles Home-first navigation, Back-to-Top, full English/Urdu mode,
-   Lineage, Personalities, Scholarly Notes, Chapters & Popups.
+   Lineage, Personalities, Scholarly Notes, Chapters, Data Handout & Popups.
    ========================================================================== */
 
 (function () {
@@ -65,12 +65,13 @@
       librarySub: 'Search verified sources and page numbers from Ar-Raheeq Al-Makhtum (printed pp. 33–95).',
       quizTitle: 'Interactive Seerah Quiz (12 Questions)',
       quizSub: 'Test Events, Dates, Age, and History with shuffle mode and missed-question review.',
-      teamTitle: 'Project Team & Course Details'
+      teamTitle: 'Project Team & Course Details',
+      editTeamBtn: 'Edit Team Details'
     },
     ur: {
       skipLink: 'بنیادی متن تک جائیں',
       topNotice: '<strong>مستند ماخذ:</strong> <em>الرحیق المختوم</em> (اردو ایڈیشن، مطبوعہ صفحات 33 تا 95) • <strong>بصری اصول:</strong> انبیاء کرام یا صحابہ کرام (رضی اللہ عنہم) کی کوئی جسمانی تصویر نہیں',
-      printBtn: 'خلاصہ پرنٹ کریں',
+      printBtn: 'ہینڈ آؤٹ پرنٹ کریں',
       brandTitle: 'سیرت ایکسپلورر',
       navHome: 'ہوم',
       navAbout: 'تعارف',
@@ -121,73 +122,96 @@
       librarySub: 'الرحیق المختوم (صفحات 33 تا 95) اور دیگر مستند مراجع و صفحات تلاش کریں۔',
       quizTitle: 'تفاعلی سیرت کوئز (12 سوالات)',
       quizSub: 'واقعات، تاریخوں، عمر اور تاریخ کا امتحان دیں — شفل اور غلط سوالات کے جائزے کے ساتھ۔',
-      teamTitle: 'پروجیکٹ ٹیم اور کورس کی تفصیل'
+      teamTitle: 'پروجیکٹ ٹیم اور کورس کی تفصیل',
+      editTeamBtn: 'ٹیم کی تفصیل بدلیں'
     }
+  };
+
+  const ROLE_URDU_MAP = {
+    'Website Development': 'ویب سائٹ ڈویلپمنٹ',
+    'Research': 'تحقیق و حوالہ جات',
+    'Historical Research': 'تاریخی تحقیق',
+    'Documentary Production': 'ڈاکیومنٹری پروڈکشن',
+    'Presentation Design': 'پریزنٹیشن ڈیزائن',
+    'Research Verification & QA': 'تحقیقی تصدیق و معیار'
   };
 
   const LINEAGE_NODES = [
     {
       step: '01 • Blessed Subject',
+      urduStep: '01 • شخصیتِ مبارکہ',
       name: 'Prophet Muhammad ﷺ',
       urduName: 'نبی کریم محمد بن عبد اللہ ﷺ',
       arabic: 'محمد بن عبد اللہ ﷺ',
       role: 'Born in Shi\'b Bani Hashim, Makkah; known as Al-Amin.',
       urduRole: 'شعب ابی طالب/بنی ہاشم مکہ میں ولادت؛ الصادق اور الامین کے القاب سے معروف۔',
       history: 'Raised in Banu Sa\'d, orphaned in childhood, cared for by grandfather Abdul Muttalib and uncle Abu Talib, witnessed Harb al-Fijar at age 15 and Hilf al-Fudul around age 20.',
+      urduHistory: 'بنو سعد میں پرورش، بچپن میں یتیمی، دادا عبد المطلب اور چچا ابو طالب کی کفالت، 15 سال کی عمر میں حربِ فجار اور تقریباً 20 سال میں حلف الفضول کا مشاہدہ۔',
       ref: 'Ar-Raheeq Al-Makhtum, pp. 83–95'
     },
     {
       step: '02 • Father',
+      urduStep: '02 • والدِ گرامی',
       name: 'Abdullah ibn Abdul Muttalib',
       urduName: 'حضرت عبد اللہ بن عبد المطلب',
       arabic: 'عبد اللہ بن عبد المطلب',
       role: 'Ransomed for 100 camels; married Aminah bint Wahb.',
       urduRole: 'سو اونٹوں کے فدیے سے بچائے گئے؛ حضرت آمنہ بنت وہب سے نکاح ہوا۔',
       history: 'Passed away in Yathrib (majority report: before birth), leaving five camels, sheep, and Umm Ayman.',
+      urduHistory: 'جمہور کے مطابق ولادت سے قبل یثرب میں وفات پائی؛ ترکے میں پانچ اونٹ، بکریاں اور ام ایمن چھوڑیں۔',
       ref: 'Ar-Raheeq Al-Makhtum, pp. 80–82'
     },
     {
       step: '03 • Paternal Grandfather',
+      urduStep: '03 • دادا جان',
       name: 'Abdul Muttalib (Shaybah)',
       urduName: 'حضرت عبد المطلب (شیبہ بن ہاشم)',
       arabic: 'عبد المطلب (شیبہ بن ہاشم)',
       role: 'Leader of Quraysh, holder of Siqayah & Rifadah, excavator of Zamzam.',
       urduRole: 'سردارِ قریش، سقایہ و رفادہ کے ذمہ دار اور زمزم دوبارہ کھودنے والے۔',
       history: 'Named the newborn Muhammad ﷺ at the Kaaba and cared for him until passing away when the Prophet ﷺ was 8 years, 2 months, and 10 days old.',
+      urduHistory: 'خانہ کعبہ میں نام رکھا اور کفالت فرمائی؛ وفات کے وقت نبی کریم ﷺ کی عمر 8 سال، 2 ماہ، 10 دن تھی۔',
       ref: 'Ar-Raheeq Al-Makhtum, pp. 77–81, 87–88'
     },
     {
       step: '04 • Great-Grandfather',
+      urduStep: '04 • پردادا',
       name: 'Hashim (\'Amr)',
       urduName: 'ہاشم بن عبد مناف',
       arabic: 'ہاشم بن عبد مناف',
       role: 'Established Quraysh\'s winter/summer trade treaties (Ilaf).',
       urduRole: 'قریش کے گرما و سرما کے تجارتی معاہدے (ایلاف) قائم کیے۔',
       history: 'Married Salma bint \'Amr of Banu Najjar in Yathrib; died in Gaza while on a trade journey to Syria.',
+      urduHistory: 'یثرب میں سلمیٰ بنت عمرو سے نکاح کیا؛ شام کے تجارتی سفر میں غزہ میں وفات ہوئی۔',
       ref: 'Ar-Raheeq Al-Makhtum, pp. 76–77'
     },
     {
       step: '05 • Ancestor',
+      urduStep: '05 • جدِ امجد',
       name: 'Abd Manaf (Al-Mughirah)',
       urduName: 'عبد مناف بن قصی',
       arabic: 'عبد مناف بن قصی',
       role: 'Honored elder of Quraysh; sons included Hashim, Muttalib, Nawfal & Abd Shams.',
       urduRole: 'قریش کے معزز بزرگ؛ ہاشم، مطلب، نوفل اور عبد شمس ان کے صاحبزادے تھے۔',
       history: 'His descendants held central roles in Makkah\'s trade and hospitality.',
+      urduHistory: 'ان کی اولاد مکہ کی تجارت اور مہمان نوازی میں مرکزی مناصب پر رہی۔',
       ref: 'Ar-Raheeq Al-Makhtum, p. 76'
     },
     {
       step: '06 • Unifier of Quraysh',
+      urduStep: '06 • قریش کے جامع',
       name: 'Qusayy ibn Kilab',
       urduName: 'قصی بن کلاب',
       arabic: 'قصی بن کلاب',
       role: 'Gathered Quraysh into Makkah, built Dar al-Nadwah, and organized Kaaba offices.',
       urduRole: 'قریش کو مکہ میں جمع کیا، دار الندوہ بنایا اور خانہ کعبہ کے مناصب منظم کیے۔',
       history: 'Established Hijabah, Siqayah, Rifadah, and Liwa in the mid-5th century CE.',
+      urduHistory: 'پانچویں صدی عیسوی کے وسط میں حجابت، سقایہ، رفادہ اور لوا کے مناصب قائم کیے۔',
       ref: 'Ar-Raheeq Al-Makhtum, pp. 50–53, 76'
     },
     {
       step: '07 • Agreed Lineage Root',
+      urduStep: '07 • متفقہ سلسلہ نسب',
       name: '\'Adnan (to Ismail & Ibrahim عليهما السلام)',
       urduName: 'عدنان (حضرت اسماعیل و ابراہیم علیہما السلام تک)',
       arabic: 'عدنان (من ذریۃ اسماعیل و ابراہیم علیہما السلام)',
@@ -208,6 +232,7 @@
       mainView: 'Ar-Raheeq Al-Makhtum (p. 83) prefers Monday, 9 Rabi\' al-Awwal (20 or 22 April 571 CE).',
       urduMain: 'الرحیق المختوم (ص 83) کے مطابق راجح قول پیر 9 ربیع الاول (20 یا 22 اپریل 571ء) ہے۔',
       variantView: '12th of Rabi\' al-Awwal is also widely cited; 8th and 10th are occasionally mentioned.',
+      urduVariant: '12 ربیع الاول بھی مشہور ہے؛ 8 اور 10 تاریخ کا ذکر بھی ملتا ہے۔',
       ref: 'Ar-Raheeq Al-Makhtum, Printed p. 83'
     },
     {
@@ -219,6 +244,7 @@
       mainView: 'Majority of historians state Abdullah passed away in Yathrib before birth.',
       urduMain: 'جمہور مؤرخین کے مطابق حضرت عبد اللہ کی وفات یثرب میں ولادت سے قبل ہوئی۔',
       variantView: 'A minority report states he passed away two months after birth.',
+      urduVariant: 'ایک مرجوح روایت کے مطابق ولادت کے دو ماہ بعد وفات ہوئی۔',
       ref: 'Ar-Raheeq Al-Makhtum, Printed p. 82'
     },
     {
@@ -230,6 +256,7 @@
       mainView: 'Most Seerah scholars place Shaq al-Sadr in his 4th or 5th year in Banu Sa\'d (Sahih Muslim).',
       urduMain: 'اکثر سیرت نگاروں کے مطابق شق صدر کا واقعہ بنو سعد میں چوتھے یا پانچویں سال پیش آیا (صحیح مسلم)۔',
       variantView: 'Ibn Ishaq\'s report places the incident in his 3rd year.',
+      urduVariant: 'ابن اسحاق کی روایت میں یہ واقعہ تیسرے سال ذکر ہوا ہے۔',
       ref: 'Ar-Raheeq Al-Makhtum, Printed pp. 86–87'
     },
     {
@@ -241,6 +268,7 @@
       mainView: 'Ar-Raheeq Al-Makhtum (pp. 88–89) cites age 12 years, 2 months, 10 days, noting weakness in the narration\'s Isnad.',
       urduMain: 'الرحیق المختوم (ص 88–89) میں عمر 12 سال، 2 ماہ، 10 دن ذکر کی گئی ہے اور روایت کی سند پر علمی تنبیہ موجود ہے۔',
       variantView: 'Clarifies Tirmidhi transmission error regarding Bilal and Abu Bakr (per Zad al-Ma\'ad).',
+      urduVariant: 'زاد المعاد کے مطابق ترمذی کی سند میں بلال اور ابوبکر سے متعلق وہم کی وضاحت کی گئی ہے۔',
       ref: 'Ar-Raheeq Al-Makhtum, Printed pp. 88–89'
     }
   ];
@@ -289,6 +317,7 @@
 
   let allChapters = [];
   let activeChapterId = null;
+  let allPersonalities = [];
 
   window.SeerahApp = {
     isUrdu() {
@@ -336,10 +365,18 @@
     }
   };
 
+  function getLocalizedRole(role, ur) {
+    if (!ur) return role;
+    return ROLE_URDU_MAP[role] || role;
+  }
+
   function applyLanguage(lang) {
     const safeLang = lang === 'ur' ? 'ur' : 'en';
+    const ur = safeLang === 'ur';
     localStorage.setItem(LANG_STORAGE_KEY, safeLang);
-    document.body.classList.toggle('urdu-active', safeLang === 'ur');
+    document.body.classList.toggle('urdu-active', ur);
+    document.documentElement.lang = ur ? 'ur' : 'en';
+    document.documentElement.dir = ur ? 'rtl' : 'ltr';
 
     const dict = I18N[safeLang];
     document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -349,14 +386,148 @@
       }
     });
 
+    const editTeamBtn = document.getElementById('btn-open-team-editor');
+    if (editTeamBtn && dict.editTeamBtn) {
+      editTeamBtn.textContent = dict.editTeamBtn;
+    }
+
+    const chapterSearch = document.getElementById('chapter-search');
+    if (chapterSearch) {
+      chapterSearch.placeholder = ur ? 'باب، عنوان یا صفحہ تلاش کریں...' : 'Search chapters, title, or page...';
+    }
+
     const toggleBtn = document.getElementById('btn-lang-toggle');
     if (toggleBtn) {
-      toggleBtn.textContent = safeLang === 'ur' ? 'English / EN' : 'اردو / UR';
+      toggleBtn.textContent = ur ? 'English / EN' : 'اردو / UR';
     }
 
     initLineageTree();
     initScholarlyDisputes();
+    renderTeamSection();
+    if (allChapters.length) {
+      renderChaptersUI(chapterSearch ? chapterSearch.value : '');
+    }
+    if (allPersonalities.length) {
+      renderPersonalitiesGrid();
+    }
+
     document.dispatchEvent(new CustomEvent('seerah:langchange', { detail: { lang: safeLang } }));
+  }
+
+  function buildPrintHandoutHTML() {
+    const { escapeHTML, isUrdu } = window.SeerahApp;
+    const ur = isUrdu();
+    const team = getTeamData();
+
+    const teamRows = team.members
+      .map(
+        (m) => `
+        <tr>
+          <td>${escapeHTML(m.name)}</td>
+          <td>${escapeHTML(m.idOrInfo)}</td>
+          <td>${escapeHTML(getLocalizedRole(m.role, ur))}</td>
+          <td>${escapeHTML(m.task)}</td>
+        </tr>
+      `
+      )
+      .join('');
+
+    const disputesHTML = SCHOLARLY_DISPUTES.map(
+      (d) => `
+        <li>
+          <strong>${escapeHTML(ur ? d.urduTopic : d.topic)}</strong> (${escapeHTML(d.ageContext)} • ${escapeHTML(d.dateContext)})<br />
+          ${escapeHTML(ur ? d.urduMain : d.mainView)}<br />
+          <em>${escapeHTML(ur ? d.urduVariant : d.variantView)}</em> — <small>${escapeHTML(d.ref)}</small>
+        </li>
+      `
+    ).join('');
+
+    const lineageHTML = LINEAGE_NODES.map(
+      (n) => `<li><strong>${escapeHTML(ur ? n.urduName : n.name)}</strong> (${escapeHTML(n.arabic)}) — ${escapeHTML(ur ? n.urduRole : n.role)} <small>[${escapeHTML(n.ref)}]</small></li>`
+    ).join('');
+
+    const chaptersHTML = allChapters.length
+      ? allChapters
+          .map((c) => {
+            const title = ur && c.urduTitle ? c.urduTitle : c.title;
+            const summary = ur && c.urduSummary ? c.urduSummary : c.summary;
+            return `<li><strong>Ch. ${escapeHTML(c.number)}: ${escapeHTML(title)}</strong> (${escapeHTML(c.pageRange)}) — ${escapeHTML(summary)}</li>`;
+          })
+          .join('')
+      : `<li>${ur ? 'ابواب کا ڈیٹا لائیو سرور سے لوڈ کریں۔' : 'Load chapters via Live Server to include full chapter list.'}</li>`;
+
+    const peopleHTML = allPersonalities.length
+      ? allPersonalities
+          .map((p) => {
+            const name = ur && p.urduName ? p.urduName : p.name;
+            const bio = ur && p.urduBiography ? p.urduBiography : p.biography;
+            return `<li><strong>${escapeHTML(name)}</strong> (${escapeHTML(p.dates)}) — ${escapeHTML(bio)}</li>`;
+          })
+          .join('')
+      : `<li>${ur ? 'شخصیات کا ڈیٹا لائیو سرور سے لوڈ کریں۔' : 'Load personalities via Live Server to include full list.'}</li>`;
+
+    return `
+      <div class="handout-header">
+        <h1>${ur ? 'سیرت ایکسپلورر — تحقیقی ہینڈ آؤٹ' : 'Seerah Explorer — Academic Data Handout'}</h1>
+        <p>
+          <strong>${ur ? 'ادارہ:' : 'Institution:'}</strong> ${escapeHTML(team.institution)} |
+          <strong>${ur ? 'شعبہ:' : 'Department:'}</strong> ${escapeHTML(team.department)} |
+          <strong>${ur ? 'استاد:' : 'Instructor:'}</strong> ${escapeHTML(team.instructor)}
+        </p>
+        <p><small>${ur ? 'ماخذ: الرحیق المختوم (اردو ایڈیشن، صفحات 33–95) • انبیاء و صحابہ کی کوئی جسمانی تصویر نہیں' : 'Source: Ar-Raheeq Al-Makhtum (Urdu Ed., pp. 33–95) • Zero Physical Depictions'}</small></p>
+      </div>
+
+      <h2>${ur ? 'پروجیکٹ ٹیم' : 'Project Team Credits'}</h2>
+      <table class="handout-table">
+        <thead>
+          <tr>
+            <th>${ur ? 'نام' : 'Name'}</th>
+            <th>${ur ? 'رول نمبر' : 'Roll / Info'}</th>
+            <th>${ur ? 'کردار' : 'Role'}</th>
+            <th>${ur ? 'ذمہ داری' : 'Contribution'}</th>
+          </tr>
+        </thead>
+        <tbody>${teamRows}</tbody>
+      </table>
+
+      <h2>${ur ? 'علمی تنبیہات و اختلافی اقوال' : 'Scholarly Notes & Variant Reports'}</h2>
+      <ul class="handout-list">${disputesHTML}</ul>
+
+      <h2>${ur ? 'نسب نامہ مبارک' : 'Prophetic Lineage'}</h2>
+      <ol class="handout-list">${lineageHTML}</ol>
+
+      <h2>${ur ? 'تاریخی ابواب' : 'Historical Chapters'}</h2>
+      <ul class="handout-list">${chaptersHTML}</ul>
+
+      <h2>${ur ? 'ابتدائی شخصیات' : 'Key Personalities'}</h2>
+      <ul class="handout-list">${peopleHTML}</ul>
+    `;
+  }
+
+  function printDataHandout() {
+    let sheet = document.getElementById('print-handout-sheet');
+    if (!sheet) {
+      sheet = document.createElement('section');
+      sheet.id = 'print-handout-sheet';
+      sheet.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(sheet);
+    }
+
+    const ur = window.SeerahApp.isUrdu();
+    sheet.dir = ur ? 'rtl' : 'ltr';
+    sheet.lang = ur ? 'ur' : 'en';
+    sheet.innerHTML = buildPrintHandoutHTML();
+
+    document.body.classList.add('printing-handout');
+
+    const cleanup = () => {
+      document.body.classList.remove('printing-handout');
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+
+    window.print();
+    setTimeout(cleanup, 1200);
   }
 
   function initLanguageAndPrint() {
@@ -374,13 +545,7 @@
     const printBtn = document.getElementById('btn-print-summary');
     if (printBtn) {
       printBtn.addEventListener('click', () => {
-        const subPages = Array.from(document.querySelectorAll('.page-section'));
-        const prevStates = subPages.map((s) => s.classList.contains('hidden-page'));
-        subPages.forEach((s) => s.classList.remove('hidden-page'));
-        window.print();
-        subPages.forEach((s, idx) => {
-          if (prevStates[idx]) s.classList.add('hidden-page');
-        });
+        printDataHandout();
       });
     }
   }
@@ -496,25 +661,40 @@
     const countEl = document.getElementById('chapter-count');
     if (!tabsContainer || !panelContainer) return;
 
-    const { escapeHTML, openModal } = window.SeerahApp;
+    const { escapeHTML, openModal, isUrdu } = window.SeerahApp;
+    const ur = isUrdu();
     const q = filterQuery.trim().toLowerCase();
 
     const filtered = !q
       ? allChapters
       : allChapters.filter((ch) => {
-          const text = [ch.number, ch.title, ch.arabicTitle, ch.pageRange, ch.summary, ch.historicalLesson, ...(ch.keyPoints || [])]
+          const text = [
+            ch.number,
+            ch.title,
+            ch.urduTitle,
+            ch.arabicTitle,
+            ch.pageRange,
+            ch.summary,
+            ch.urduSummary,
+            ch.historicalLesson,
+            ch.urduHistoricalLesson,
+            ...(ch.keyPoints || []),
+            ...(ch.urduKeyPoints || [])
+          ]
             .join(' ')
             .toLowerCase();
           return text.includes(q);
         });
 
     if (countEl) {
-      countEl.textContent = `Showing ${filtered.length} of ${allChapters.length} chapters`;
+      countEl.textContent = ur
+        ? `کل ${allChapters.length} میں سے ${filtered.length} ابواب`
+        : `Showing ${filtered.length} of ${allChapters.length} chapters`;
     }
 
     if (!filtered.length) {
       tabsContainer.innerHTML = '';
-      panelContainer.innerHTML = '<p>No chapters matched your search.</p>';
+      panelContainer.innerHTML = ur ? '<p>کوئی باب نہیں ملا۔</p>' : '<p>No chapters matched your search.</p>';
       return;
     }
 
@@ -524,27 +704,34 @@
 
     function showDetail(chap) {
       activeChapterId = chap.id;
-      const pointsHTML = (chap.keyPoints || []).map((pt) => `<li>${escapeHTML(pt)}</li>`).join('');
+      const title = ur && chap.urduTitle ? chap.urduTitle : chap.title;
+      const summary = ur && chap.urduSummary ? chap.urduSummary : chap.summary;
+      const lesson = ur && chap.urduHistoricalLesson ? chap.urduHistoricalLesson : chap.historicalLesson;
+      const keyPoints = ur && Array.isArray(chap.urduKeyPoints) && chap.urduKeyPoints.length
+        ? chap.urduKeyPoints
+        : (chap.keyPoints || []);
+      const pointsHTML = keyPoints.map((pt) => `<li>${escapeHTML(pt)}</li>`).join('');
+
       panelContainer.innerHTML = `
         <div class="real-photo-box" style="height:120px;">
           <img src="assets/images/bg-library.jpg.jpg" alt="Historical manuscript and study background" onerror="this.style.display='none';" />
           <span class="photo-caption-tag">${escapeHTML(chap.pageRange)}</span>
         </div>
         <div class="chapter-head-meta">
-          <span class="age-pill">Chapter ${escapeHTML(chap.number)}</span>
+          <span class="age-pill">${ur ? 'باب' : 'Chapter'} ${escapeHTML(chap.number)}</span>
           <span class="page-ref-tag">${escapeHTML(chap.pageRange)}</span>
         </div>
-        <h3 class="chapter-detail-title">${escapeHTML(chap.title)}</h3>
+        <h3 class="chapter-detail-title">${escapeHTML(title)}</h3>
         <p class="chapter-detail-arabic" lang="ar" dir="rtl">${escapeHTML(chap.arabicTitle)}</p>
-        <p>${escapeHTML(chap.summary)}</p>
-        <h4>Key Historical Points</h4>
+        <p>${escapeHTML(summary)}</p>
+        <h4>${ur ? 'اہم تاریخی نکات' : 'Key Historical Points'}</h4>
         <ul class="chapter-keypoints">${pointsHTML}</ul>
         <div class="chapter-lesson-box">
-          <strong>Historical Takeaway:</strong> ${escapeHTML(chap.historicalLesson)}
+          <strong>${ur ? 'تاریخی سبق:' : 'Historical Takeaway:'}</strong> ${escapeHTML(lesson)}
         </div>
         <div class="timeline-footer">
-          <span><strong>Reference:</strong> ${escapeHTML(chap.reference)}</span>
-          <button type="button" class="btn btn-outline-dark btn-sm" id="btn-chapter-popup">Popup View</button>
+          <span><strong>${ur ? 'حوالہ:' : 'Reference:'}</strong> ${escapeHTML(chap.reference)}</span>
+          <button type="button" class="btn btn-outline-dark btn-sm" id="btn-chapter-popup">${ur ? 'پاپ اپ' : 'Popup View'}</button>
         </div>
       `;
 
@@ -552,15 +739,15 @@
       if (popupBtn) {
         popupBtn.addEventListener('click', () => {
           openModal(
-            `Chapter ${chap.number}: ${chap.title}`,
+            `${ur ? 'باب' : 'Chapter'} ${chap.number}: ${title}`,
             `
             <p class="chapter-detail-arabic" lang="ar" dir="rtl">${escapeHTML(chap.arabicTitle)}</p>
             <p><span class="page-ref-tag">${escapeHTML(chap.pageRange)}</span></p>
-            <p>${escapeHTML(chap.summary)}</p>
-            <h4>Key Points</h4>
+            <p>${escapeHTML(summary)}</p>
+            <h4>${ur ? 'اہم نکات' : 'Key Points'}</h4>
             <ul class="chapter-keypoints">${pointsHTML}</ul>
-            <div class="chapter-lesson-box"><strong>Lesson:</strong> ${escapeHTML(chap.historicalLesson)}</div>
-            <p class="person-footer"><strong>Reference:</strong> ${escapeHTML(chap.reference)}</p>
+            <div class="chapter-lesson-box"><strong>${ur ? 'سبق:' : 'Lesson:'}</strong> ${escapeHTML(lesson)}</div>
+            <p class="person-footer"><strong>${ur ? 'حوالہ:' : 'Reference:'}</strong> ${escapeHTML(chap.reference)}</p>
           `
           );
         });
@@ -570,12 +757,13 @@
     tabsContainer.innerHTML = '';
     filtered.forEach((chap) => {
       const btn = document.createElement('button');
+      const tabTitle = ur && chap.urduTitle ? chap.urduTitle : chap.title;
       btn.type = 'button';
       btn.className = `chapter-tab-btn${chap.id === activeChapterId ? ' active' : ''}`;
       btn.setAttribute('role', 'tab');
       btn.innerHTML = `
-        <span class="chapter-tab-num">Chapter ${escapeHTML(chap.number)} • ${escapeHTML(chap.pageRange)}</span>
-        <span class="chapter-tab-title">${escapeHTML(chap.title)}</span>
+        <span class="chapter-tab-num">${ur ? 'باب' : 'Chapter'} ${escapeHTML(chap.number)} • ${escapeHTML(chap.pageRange)}</span>
+        <span class="chapter-tab-title">${escapeHTML(tabTitle)}</span>
       `;
       btn.addEventListener('click', () => {
         tabsContainer.querySelectorAll('.chapter-tab-btn').forEach((b) => b.classList.remove('active'));
@@ -604,7 +792,7 @@
       const chapters = await loadJSON('data/chapters.json');
       allChapters = Array.isArray(chapters) ? chapters : [];
       activeChapterId = allChapters[0]?.id || null;
-      renderChaptersUI('');
+      renderChaptersUI(searchInput ? searchInput.value : '');
     } catch (err) {
       panelContainer.innerHTML = `<p>Unable to load chapters. Please run via Live Server. (${escapeHTML(err.message)})</p>`;
     }
@@ -620,7 +808,7 @@
     container.innerHTML = LINEAGE_NODES.map(
       (node, idx) => `
       <article class="lineage-node-card" data-lineage-idx="${idx}" tabindex="0" role="button">
-        <span class="lineage-step">${escapeHTML(node.step)}</span>
+        <span class="lineage-step">${escapeHTML(ur && node.urduStep ? node.urduStep : node.step)}</span>
         <h3 class="lineage-name">${escapeHTML(ur ? node.urduName : node.name)}</h3>
         <p class="lineage-arabic" lang="ar" dir="rtl">${escapeHTML(node.arabic)}</p>
         <p class="lineage-role">${escapeHTML(ur ? node.urduRole : node.role)}</p>
@@ -637,10 +825,9 @@
           ur ? item.urduName : item.name,
           `
           <p class="chapter-detail-arabic" lang="ar" dir="rtl">${escapeHTML(item.arabic)}</p>
-          <p><strong>Role:</strong> ${escapeHTML(item.role)}</p>
-          <p lang="ur" dir="rtl">${escapeHTML(item.urduRole)}</p>
-          <p><strong>Historical Context:</strong> ${escapeHTML(item.history)}</p>
-          <p class="person-footer"><strong>Reference:</strong> ${escapeHTML(item.ref)}</p>
+          <p><strong>${ur ? 'کردار:' : 'Role:'}</strong> ${escapeHTML(ur ? item.urduRole : item.role)}</p>
+          <p><strong>${ur ? 'تاریخی پس منظر:' : 'Historical Context:'}</strong> ${escapeHTML(ur && item.urduHistory ? item.urduHistory : item.history)}</p>
+          <p class="person-footer"><strong>${ur ? 'حوالہ:' : 'Reference:'}</strong> ${escapeHTML(item.ref)}</p>
           `
         );
       };
@@ -670,7 +857,7 @@
         </div>
         <h3>${escapeHTML(ur ? d.urduTopic : d.topic)}</h3>
         <p>${escapeHTML(ur ? d.urduMain : d.mainView)}</p>
-        <p><strong>Variant Note:</strong> ${escapeHTML(d.variantView)}</p>
+        <p><strong>${ur ? 'مختلف قول:' : 'Variant Note:'}</strong> ${escapeHTML(ur && d.urduVariant ? d.urduVariant : d.variantView)}</p>
         <div class="timeline-footer">
           <span>${escapeHTML(d.ref)}</span>
           <button type="button" class="btn btn-outline-dark btn-sm btn-dispute-popup" data-d-idx="${idx}">${ur ? 'پاپ اپ' : 'Popup'}</button>
@@ -690,10 +877,61 @@
             <span class="age-pill">${escapeHTML(d.ageContext)}</span>
             <span class="date-pill">${escapeHTML(d.dateContext)}</span>
           </div>
-          <p><strong>English:</strong> ${escapeHTML(d.mainView)}</p>
-          <p lang="ur" dir="rtl"><strong>اردو:</strong> ${escapeHTML(d.urduMain)}</p>
-          <div class="dispute-box"><strong>Variant / Isnad Note:</strong> ${escapeHTML(d.variantView)}</div>
-          <p class="person-footer"><strong>Reference:</strong> ${escapeHTML(d.ref)}</p>
+          <p><strong>${ur ? 'اردو:' : 'English:'}</strong> ${escapeHTML(ur ? d.urduMain : d.mainView)}</p>
+          <div class="dispute-box"><strong>${ur ? 'سند / اختلافی قول:' : 'Variant / Isnad Note:'}</strong> ${escapeHTML(ur && d.urduVariant ? d.urduVariant : d.variantView)}</div>
+          <p class="person-footer"><strong>${ur ? 'حوالہ:' : 'Reference:'}</strong> ${escapeHTML(d.ref)}</p>
+          `
+        );
+      });
+    });
+  }
+
+  function renderPersonalitiesGrid() {
+    const grid = document.getElementById('personalities-grid');
+    if (!grid) return;
+
+    const { escapeHTML, openModal, isUrdu } = window.SeerahApp;
+    const ur = isUrdu();
+
+    grid.innerHTML = allPersonalities
+      .map((person, idx) => {
+        const name = ur && person.urduName ? person.urduName : person.name;
+        const role = ur && person.urduRole ? person.urduRole : person.role;
+        const bio = ur && person.urduBiography ? person.urduBiography : person.biography;
+        return `
+          <article class="person-card">
+            <div>
+              <div class="person-monogram" lang="ar" aria-hidden="true">${escapeHTML(person.monogram)}</div>
+              <h3 class="person-name">${escapeHTML(name)}</h3>
+              <p class="person-arabic" lang="ar" dir="rtl">${escapeHTML(person.arabicName)}</p>
+              <p class="person-role">${escapeHTML(role)} • <span>${escapeHTML(person.dates)}</span></p>
+              <p class="person-bio">${escapeHTML(bio)}</p>
+            </div>
+            <div class="timeline-footer">
+              <span>${escapeHTML(person.reference)}</span>
+              <button type="button" class="btn btn-outline-dark btn-sm btn-person-popup" data-p-idx="${idx}">${ur ? 'تفصیل' : 'Details Popup'}</button>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    grid.querySelectorAll('.btn-person-popup').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = allPersonalities[Number(btn.dataset.pIdx)];
+        if (!p) return;
+        const name = ur && p.urduName ? p.urduName : p.name;
+        const role = ur && p.urduRole ? p.urduRole : p.role;
+        const bio = ur && p.urduBiography ? p.urduBiography : p.biography;
+        const relevance = ur && p.urduRelevance ? p.urduRelevance : p.relevance;
+        openModal(
+          name,
+          `
+          <p class="chapter-detail-arabic" lang="ar" dir="rtl">${escapeHTML(p.arabicName)}</p>
+          <p><strong>${ur ? 'کردار و زمانہ:' : 'Role & Era:'}</strong> ${escapeHTML(role)} (${escapeHTML(p.dates)})</p>
+          <p>${escapeHTML(bio)}</p>
+          <div class="chapter-lesson-box"><strong>${ur ? 'ابتدائی دور میں اہمیت:' : 'Significance in Early Years:'}</strong> ${escapeHTML(relevance)}</div>
+          <p class="person-footer"><strong>${ur ? 'حوالہ:' : 'Reference:'}</strong> ${escapeHTML(p.reference)}</p>
           `
         );
       });
@@ -704,46 +942,12 @@
     const grid = document.getElementById('personalities-grid');
     if (!grid) return;
 
-    const { escapeHTML, loadJSON, openModal } = window.SeerahApp;
+    const { escapeHTML, loadJSON } = window.SeerahApp;
 
     try {
       const people = await loadJSON('data/personalities.json');
-      grid.innerHTML = people
-        .map(
-          (person, idx) => `
-          <article class="person-card">
-            <div>
-              <div class="person-monogram" lang="ar" aria-hidden="true">${escapeHTML(person.monogram)}</div>
-              <h3 class="person-name">${escapeHTML(person.name)}</h3>
-              <p class="person-arabic" lang="ar" dir="rtl">${escapeHTML(person.arabicName)}</p>
-              <p class="person-role">${escapeHTML(person.role)} • <span>${escapeHTML(person.dates)}</span></p>
-              <p class="person-bio">${escapeHTML(person.biography)}</p>
-            </div>
-            <div class="timeline-footer">
-              <span>${escapeHTML(person.reference)}</span>
-              <button type="button" class="btn btn-outline-dark btn-sm btn-person-popup" data-p-idx="${idx}">Details Popup</button>
-            </div>
-          </article>
-        `
-        )
-        .join('');
-
-      grid.querySelectorAll('.btn-person-popup').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const p = people[Number(btn.dataset.pIdx)];
-          if (!p) return;
-          openModal(
-            p.name,
-            `
-            <p class="chapter-detail-arabic" lang="ar" dir="rtl">${escapeHTML(p.arabicName)}</p>
-            <p><strong>Role &amp; Era:</strong> ${escapeHTML(p.role)} (${escapeHTML(p.dates)})</p>
-            <p>${escapeHTML(p.biography)}</p>
-            <div class="chapter-lesson-box"><strong>Significance in Early Years:</strong> ${escapeHTML(p.relevance)}</div>
-            <p class="person-footer"><strong>Reference:</strong> ${escapeHTML(p.reference)}</p>
-            `
-          );
-        });
-      });
+      allPersonalities = Array.isArray(people) ? people : [];
+      renderPersonalitiesGrid();
     } catch (err) {
       grid.innerHTML = `<p>Unable to load personalities data. (${escapeHTML(err.message)})</p>`;
     }
@@ -823,22 +1027,21 @@
     const metaDisplay = document.getElementById('course-meta-display');
     if (!teamGrid) return;
 
-    const { escapeHTML } = window.SeerahApp;
+    const { escapeHTML, isUrdu } = window.SeerahApp;
+    const ur = isUrdu();
     const data = getTeamData();
 
     if (metaDisplay) {
-      metaDisplay.innerHTML = `
-        <strong>Institution:</strong> ${escapeHTML(data.institution)} &bull;
-        <strong>Department:</strong> ${escapeHTML(data.department)} &bull;
-        <strong>Instructor:</strong> ${escapeHTML(data.instructor)}
-      `;
+      metaDisplay.innerHTML = ur
+        ? `<strong>ادارہ:</strong> ${escapeHTML(data.institution)} • <strong>شعبہ:</strong> ${escapeHTML(data.department)} • <strong>استاد:</strong> ${escapeHTML(data.instructor)}`
+        : `<strong>Institution:</strong> ${escapeHTML(data.institution)} &bull; <strong>Department:</strong> ${escapeHTML(data.department)} &bull; <strong>Instructor:</strong> ${escapeHTML(data.instructor)}`;
     }
 
     teamGrid.innerHTML = data.members
       .map(
         (m) => `
         <article class="team-card">
-          <span class="team-role-badge">${escapeHTML(m.role)}</span>
+          <span class="team-role-badge">${escapeHTML(getLocalizedRole(m.role, ur))}</span>
           <h3 class="team-member-name">${escapeHTML(m.name)}</h3>
           <p class="team-member-meta">${escapeHTML(m.idOrInfo)}</p>
           <p class="team-member-task">${escapeHTML(m.task)}</p>
@@ -956,4 +1159,4 @@
     initDocumentaryPlayer();
     initTeamSection();
   });
-})();
+})();s

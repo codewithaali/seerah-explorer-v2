@@ -2001,3 +2001,51 @@ textarea {
   color: var(--ink-700);
   font-style: italic;
 }
+#print-handout-sheet {
+  display: none;
+}
+
+@media print {
+  body.printing-handout > *:not(#print-handout-sheet) {
+    display: none !important;
+  }
+
+  body.printing-handout #print-handout-sheet {
+    display: block !important;
+    background: #fff !important;
+    color: #111 !important;
+    padding: 20px;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  #print-handout-sheet h1,
+  #print-handout-sheet h2 {
+    margin: 16px 0 8px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 4px;
+  }
+
+  .handout-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+  }
+
+  .handout-table th,
+  .handout-table td {
+    border: 1px solid #999;
+    padding: 6px 8px;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .handout-list {
+    margin: 0 0 14px;
+    padding-inline-start: 20px;
+  }
+
+  .handout-list li {
+    margin-bottom: 6px;
+  }
+}
