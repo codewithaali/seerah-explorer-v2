@@ -2,87 +2,132 @@
   {
     "id": "plc-01",
     "name": "Makkah al-Mukarramah",
+    "urduName": "مکہ مکرمہ",
     "arabicName": "مكة المكرمة",
     "region": "Hijaz (Western Arabia)",
+    "urduRegion": "حجاز (مغربی عرب)",
     "mapPos": { "x": 46, "y": 73 },
     "isSchematicOnly": true,
     "historicalRole": "Birthplace of Prophet Muhammad ﷺ, site of the Sacred Kaaba, Dar al-Nadwah, Shi'b Bani Hashim, and Hilf al-Fudul, as well as the city where he grew up under Abdul Muttalib and Abu Talib and worked as a shepherd.",
+    "urduHistoricalRole": "نبی کریم ﷺ کی جائے پیدائش، خانہ کعبہ، دار الندوہ، شعب بنی ہاشم اور حلف الفضول کا مقام، نیز وہ شہر جہاں آپ ﷺ دادا عبد المطلب اور چچا ابو طالب کی کفالت میں بڑے ہوئے اور بکریاں چرائیں۔",
     "relatedEvents": [
       "Qusayy ibn Kilab unites Quraysh & organizes Kaaba offices",
       "Rediscovery of Zamzam & vow of Abdullah",
       "Birth in Shi'b Bani Hashim (9 Rabi' al-Awwal, Year of the Elephant)",
       "Rain supplication (Istisqa) by the Kaaba wall & Hilf al-Fudul"
     ],
+    "urduRelatedEvents": [
+      "قصی بن کلاب کا قریش کو متحد کرنا اور کعبہ کے مناصب منظم کرنا",
+      "چاہِ زمزم کی دوبارہ دریافت اور حضرت عبد اللہ کی قربانی کی نذر",
+      "شعب بنی ہاشم میں ولادتِ باسعادت (9 ربیع الاول، عام الفیل)",
+      "دیوارِ کعبہ کے پاس بارش کی دعا (استسقاء) اور حلف الفضول"
+    ],
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 50–53, 78–90"
   },
   {
     "id": "plc-02",
     "name": "Territory of Banu Sa'd ibn Bakr",
+    "urduName": "علاقہ بنو سعد بن بکر",
     "arabicName": "ديار بني سعد بن بكر",
     "region": "Desert Southeast / East of Makkah",
+    "urduRegion": "مکہ کے مشرق/جنوب مشرق کا صحرا",
     "mapPos": { "x": 58, "y": 76 },
     "isSchematicOnly": true,
     "historicalRole": "Bedouin desert homeland of foster mother Halimah al-Sa'diyyah where Prophet Muhammad ﷺ spent his early childhood (up to age ~4–5), gaining desert vigor, eloquent Arabic, and experiencing the Opening of the Chest (Shaq al-Sadr).",
+    "urduHistoricalRole": "رضاعی والدہ حضرت حلیمہ سعدیہ کا صحرائی وطن جہاں نبی کریم ﷺ نے ابتدائی بچپن (تقریباً 4 تا 5 سال) گزارا، جسمانی قوت و فصیح عربی سیکھی اور واقعہ شقِ صدر پیش آیا۔",
     "relatedEvents": [
       "Foster nursing & upbringing with Halimah al-Sa'diyyah",
       "Blossoming of livestock and household provisions",
       "Opening of the Chest (Shaq al-Sadr) by Angel Jibril عليه السلام"
+    ],
+    "urduRelatedEvents": [
+      "حضرت حلیمہ سعدیہ کے ہاں رضاعت اور پرورش",
+      "مویشیوں اور گھریلو رزق میں معجزانہ برکتیں",
+      "حضرت جبریل علیہ السلام کے ذریعے واقعہ شقِ صدر"
     ],
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 84–87"
   },
   {
     "id": "plc-03",
     "name": "Al-Abwa'",
+    "urduName": "مقام ابواء",
     "arabicName": "الأبواء",
     "region": "Between Makkah and Yathrib",
+    "urduRegion": "مکہ اور یثرب کے درمیان",
     "mapPos": { "x": 43, "y": 58 },
     "isSchematicOnly": true,
     "historicalRole": "Settlement located roughly halfway between Makkah and Yathrib where mother Aminah bint Wahb fell ill on the return journey from Madinah and passed away when Muhammad ﷺ was six years old.",
+    "urduHistoricalRole": "مکہ اور یثرب کے تقریباً وسط میں واقع بستی جہاں چھ سال کی عمر میں مدینہ سے واپسی کے سفر پر والدہ حضرت آمنہ بنت وہب بیمار ہوئیں اور وفات پا گئیں۔",
     "relatedEvents": [
       "Return journey from Yathrib at age 6",
       "Passing of Aminah bint Wahb and burial at Al-Abwa'"
+    ],
+    "urduRelatedEvents": [
+      "چھ سال کی عمر میں یثرب سے واپسی کا سفر",
+      "حضرت آمنہ بنت وہب کی وفات اور ابواء میں تدفین"
     ],
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 87"
   },
   {
     "id": "plc-04",
     "name": "Yathrib (Al-Madinah)",
+    "urduName": "یثرب (مدینہ منورہ)",
     "arabicName": "يثرب (المدينة المنورة)",
     "region": "Northern Hijaz",
+    "urduRegion": "شمالی حجاز",
     "mapPos": { "x": 45, "y": 46 },
     "isSchematicOnly": true,
     "historicalRole": "Oasis settlement north of Makkah where Abdullah ibn Abdul Muttalib passed away and was buried, and which Aminah visited with six-year-old Muhammad ﷺ and Umm Ayman to see his grave and maternal relatives of Banu Najjar.",
+    "urduHistoricalRole": "مکہ کے شمال میں واقع نخلستان جہاں والد حضرت عبد اللہ بن عبد المطلب کا انتقال اور تدفین ہوئی، اور جہاں چھ سال کی عمر میں حضرت آمنہ اور ام ایمن کے ساتھ قبر کی زیارت اور ننھیال (بنو نجار) سے ملاقات کے لیے تشریف لے گئے۔",
     "relatedEvents": [
       "Passing and burial of father Abdullah ibn Abdul Muttalib",
       "One-month visit with mother Aminah & Umm Ayman at age 6"
+    ],
+    "urduRelatedEvents": [
+      "والد حضرت عبد اللہ بن عبد المطلب کی وفات اور تدفین",
+      "چھ سال کی عمر میں والدہ آمنہ و ام ایمن کے ہمراہ ایک ماہ کا قیام"
     ],
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 82, 87"
   },
   {
     "id": "plc-05",
     "name": "Vicinity of Ukaz",
+    "urduName": "عکاظ اور نواحی علاقہ",
     "arabicName": "عكاظ ونواحيها",
     "region": "East of Makkah (Najd/Hijaz Border)",
+    "urduRegion": "مکہ کے مشرق (نجد/حجاز کی سرحد)",
     "mapPos": { "x": 62, "y": 66 },
     "isSchematicOnly": true,
     "historicalRole": "Historic regional gathering and market area near which the clashes of Harb al-Fijar unfolded between Quraysh/Kinanah and Qays 'Aylan when the Prophet ﷺ was fifteen years old.",
+    "urduHistoricalRole": "تاریخی تجارتی میلہ اور اجتماع کا علاقہ جس کے قریب پندرہ سال کی عمر میں قریش/کنانہ اور قیس عیلان کے درمیان حربِ فجار کی جھڑپیں ہوئیں۔",
     "relatedEvents": [
       "Harb al-Fijar (Sacrilegious War) at age 15",
       "Young Muhammad ﷺ collecting arrows for his uncles"
+    ],
+    "urduRelatedEvents": [
+      "پندرہ سال کی عمر میں حربِ فجار کا واقعہ",
+      "نبی کریم ﷺ کا اپنے چچاؤں کے لیے تیر اکٹھے کرنا"
     ],
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed p. 89"
   },
   {
     "id": "plc-06",
     "name": "Busra (Southern Syria / Bilad al-Sham)",
+    "urduName": "بصریٰ (جنوبی شام)",
     "arabicName": "بصرى (بلاد الشام)",
     "region": "Hawran Region, Levant (Syria)",
+    "urduRegion": "حوران، بلادِ شام",
     "mapPos": { "x": 52, "y": 14 },
     "isSchematicOnly": true,
     "historicalRole": "Northern destination of Quraysh's summer trade caravans in Bilad al-Sham where twelve-year-old Muhammad ﷺ traveled with Abu Talib and encountered the monk Bahira.",
+    "urduHistoricalRole": "بلادِ شام میں قریش کے گرمیوں کے تجارتی قافلوں کی شمالی منزل جہاں بارہ سال کی عمر میں نبی کریم ﷺ چچا ابو طالب کے ہمراہ گئے اور راہب بحیرا سے ملاقات کا ذکر ملتا ہے۔",
     "relatedEvents": [
       "Merchant caravan journey with Abu Talib at age ~12",
       "Meeting with the monk Bahira (subject to scholarly Isnad notes)"
+    ],
+    "urduRelatedEvents": [
+      "تقریباً 12 سال کی عمر میں ابو طالب کے ساتھ تجارتی سفر",
+      "راہب بحیرا سے ملاقات (سند پر علمی تنبیہ کے ساتھ)"
     ],
     "reference": "Ar-Raheeq Al-Makhtum (Urdu Ed.), Printed pp. 88–89"
   }

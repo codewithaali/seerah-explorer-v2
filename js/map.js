@@ -1,7 +1,7 @@
 /* ==========================================================================
    Seerah Explorer — Historical Places, Real Photos & Schematic Map (js/map.js)
    Loads real images from assets/images/places/, supports live photo attachment,
-   renders schematic route map, and opens detailed popup boxes.
+   renders schematic route map, popup boxes, and live English/Urdu switching.
    ========================================================================== */
 
 (function () {
@@ -9,18 +9,22 @@
 
   const PLACE_PHOTO_STORAGE_KEY = 'seerah_explorer_place_photos_v1';
 
-const DEFAULT_PLACE_IMAGES = {
-    'plc-01': 'assets/images/makkah.jpg.jpg',     // Makkah ke box, inspector aur popup mein
-    'plc-02': 'assets/images/banu-sad.jpg.jpg',   // Banu Sa'd ke box, inspector aur popup mein
-    'plc-03': 'assets/images/abwa.jpg.jpg',       // Al-Abwa' ke box, inspector aur popup mein
-    'plc-04': 'assets/images/yathrib.jpg.jpg',    // Yathrib ke box, inspector aur popup mein
-    'plc-05': 'assets/images/ukaz.jpg.jpg',       // Ukaz ke box, inspector aur popup mein
-    'plc-06': 'assets/images/busra.jpg.jpg'       // Busra ke box, inspector aur popup mein
+  const DEFAULT_PLACE_IMAGES = {
+    'plc-01': 'assets/images/makkah.jpg.jpg',
+    'plc-02': 'assets/images/banu-sad.jpg.jpg',
+    'plc-03': 'assets/images/abwa.jpg.jpg',
+    'plc-04': 'assets/images/yathrib.jpg.jpg',
+    'plc-05': 'assets/images/ukaz.jpg.jpg',
+    'plc-06': 'assets/images/busra.jpg.jpg'
   };
 
   let placesData = [];
   let activePlaceId = null;
   let pendingPhotoPlaceId = null;
+
+  function isUrdu() {
+    return Boolean(window.SeerahApp && window.SeerahApp.isUrdu && window.SeerahApp.isUrdu());
+  }
 
   function getSavedPhotos() {
     try {
@@ -37,17 +41,19 @@ const DEFAULT_PLACE_IMAGES = {
 
   function renderPlacePhotoHTML(place) {
     const { escapeHTML } = window.SeerahApp;
+    const ur = isUrdu();
+    const displayName = ur && place.urduName ? place.urduName : place.name;
     const src = getPlaceImageSrc(place.id);
     return `
       <div class="real-photo-box" data-photo-box="${escapeHTML(place.id)}">
         <img
           src="${escapeHTML(src)}"
-          alt="${escapeHTML(place.name)} historical location visual"
+          alt="${escapeHTML(displayName)} historical location visual"
           onerror="this.style.display='none';"
         />
-        <span class="photo-caption-tag">${escapeHTML(place.name)}</span>
+        <span class="photo-caption-tag">${escapeHTML(displayName)}</span>
         <button type="button" class="photo-pick-btn" data-pick-place="${escapeHTML(place.id)}">
-          Attach Photo
+          ${ur ? 'تصویر لگائیں' : 'Attach Photo'}
         </button>
       </div>
     `;
@@ -82,7 +88,6 @@ const DEFAULT_PLACE_IMAGES = {
         try {
           localStorage.setItem(PLACE_PHOTO_STORAGE_KEY, JSON.stringify(saved));
         } catch (_) {
-          // If image is large for localStorage, keep in memory for current session
           DEFAULT_PLACE_IMAGES[pendingPhotoPlaceId] = reader.result;
         }
         renderSchematicMap();
@@ -97,22 +102,29 @@ const DEFAULT_PLACE_IMAGES = {
     if (!inspector || !place) return;
 
     const { escapeHTML, openModal } = window.SeerahApp;
-    const eventsHTML = (place.relatedEvents || []).map((ev) => `<li>${escapeHTML(ev)}</li>`).join('');
+    const ur = isUrdu();
+    const displayName = ur && place.urduName ? place.urduName : place.name;
+    const region = ur && place.urduRegion ? place.urduRegion : place.region;
+    const role = ur && place.urduHistoricalRole ? place.urduHistoricalRole : place.historicalRole;
+    const related = ur && Array.isArray(place.urduRelatedEvents) && place.urduRelatedEvents.length
+      ? place.urduRelatedEvents
+      : (place.relatedEvents || []);
+    const eventsHTML = related.map((ev) => `<li>${escapeHTML(ev)}</li>`).join('');
 
     inspector.innerHTML = `
       ${renderPlacePhotoHTML(place)}
       <div class="timeline-top-meta" style="margin-bottom:6px;">
-        <span class="age-pill">${escapeHTML(place.region)}</span>
-        <span class="date-pill">Place &amp; History</span>
+        <span class="age-pill">${escapeHTML(region)}</span>
+        <span class="date-pill">${ur ? 'مقام و تاریخ' : 'Place &amp; History'}</span>
       </div>
-      <h3 class="place-title">${escapeHTML(place.name)}</h3>
+      <h3 class="place-title">${escapeHTML(displayName)}</h3>
       <p class="place-arabic" lang="ar" dir="rtl">${escapeHTML(place.arabicName)}</p>
-      <p style="margin:0 0 10px; color:var(--ink-700); font-size:0.92rem;">${escapeHTML(place.historicalRole)}</p>
-      <h4 style="margin:10px 0 6px; font-size:0.92rem; color:var(--night-900);">Events &amp; History Here</h4>
+      <p style="margin:0 0 10px; color:var(--ink-700); font-size:0.92rem;">${escapeHTML(role)}</p>
+      <h4 style="margin:10px 0 6px; font-size:0.92rem; color:var(--night-900);">${ur ? 'یہاں پیش آنے والے واقعات' : 'Events &amp; History Here'}</h4>
       <ul class="place-events-list">${eventsHTML}</ul>
       <div class="timeline-footer">
-        <span><strong>Ref:</strong> ${escapeHTML(place.reference)}</span>
-        <button type="button" class="btn btn-outline-dark btn-sm" id="btn-place-popup">Popup</button>
+        <span><strong>${ur ? 'حوالہ:' : 'Ref:'}</strong> ${escapeHTML(place.reference)}</span>
+        <button type="button" class="btn btn-outline-dark btn-sm" id="btn-place-popup">${ur ? 'پاپ اپ' : 'Popup'}</button>
       </div>
     `;
 
@@ -122,15 +134,15 @@ const DEFAULT_PLACE_IMAGES = {
     if (popupBtn) {
       popupBtn.addEventListener('click', () => {
         openModal(
-          place.name,
+          displayName,
           `
           ${renderPlacePhotoHTML(place)}
           <p class="chapter-detail-arabic" lang="ar" dir="rtl">${escapeHTML(place.arabicName)}</p>
-          <p><strong>Region:</strong> ${escapeHTML(place.region)}</p>
-          <p><strong>History:</strong> ${escapeHTML(place.historicalRole)}</p>
-          <h4>Key Milestones</h4>
+          <p><strong>${ur ? 'علاقہ:' : 'Region:'}</strong> ${escapeHTML(region)}</p>
+          <p><strong>${ur ? 'تاریخی حیثیت:' : 'History:'}</strong> ${escapeHTML(role)}</p>
+          <h4>${ur ? 'اہم واقعات' : 'Key Milestones'}</h4>
           <ul class="place-events-list">${eventsHTML}</ul>
-          <p class="person-footer"><strong>Reference:</strong> ${escapeHTML(place.reference)}</p>
+          <p class="person-footer"><strong>${ur ? 'حوالہ:' : 'Reference:'}</strong> ${escapeHTML(place.reference)}</p>
           `
         );
         bindPhotoPickers(document.getElementById('modal-body'));
@@ -170,6 +182,7 @@ const DEFAULT_PLACE_IMAGES = {
     if (!container || !placesData.length) return;
 
     const { escapeHTML, openModal } = window.SeerahApp;
+    const ur = isUrdu();
     const byId = Object.fromEntries(placesData.map((p) => [p.id, p]));
     const makkah = byId['plc-01'];
     const banuSad = byId['plc-02'];
@@ -197,12 +210,13 @@ const DEFAULT_PLACE_IMAGES = {
         const x = p.mapPos.x;
         const y = p.mapPos.y;
         const labelOffsetY = y < 20 ? 5.2 : -3.4;
+        const displayName = ur && p.urduName ? p.urduName : p.name;
         return `
-          <g class="map-marker-group" data-place-id="${escapeHTML(p.id)}" style="cursor:pointer;" tabindex="0" role="button" aria-label="Inspect ${escapeHTML(p.name)}">
+          <g class="map-marker-group" data-place-id="${escapeHTML(p.id)}" style="cursor:pointer;" tabindex="0" role="button" aria-label="Inspect ${escapeHTML(displayName)}">
             <circle class="marker-ring" cx="${x}" cy="${y}" r="3.6" fill="none" stroke="#FCE1B6" stroke-width="0.55" opacity="0.4" />
             <circle class="marker-dot" cx="${x}" cy="${y}" r="1.9" fill="#F0A548" stroke="#07131F" stroke-width="0.5" />
             <text x="${x}" y="${y + labelOffsetY}" text-anchor="middle" fill="#FFFFFF" font-size="3.1" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">
-              ${escapeHTML(p.name.split(' (')[0])}
+              ${escapeHTML(displayName.split(' (')[0])}
             </text>
           </g>
         `;
@@ -216,9 +230,9 @@ const DEFAULT_PLACE_IMAGES = {
         <line x1="0" y1="25" x2="100" y2="25" stroke="#F0A548" stroke-width="0.15" opacity="0.25" />
         <line x1="0" y1="50" x2="100" y2="50" stroke="#F0A548" stroke-width="0.15" opacity="0.25" />
         <line x1="0" y1="75" x2="100" y2="75" stroke="#F0A548" stroke-width="0.15" opacity="0.25" />
-        <text x="16" y="72" fill="#6CE5E8" font-size="2.8" opacity="0.7">RED SEA (SCHEMATIC)</text>
-        <text x="68" y="16" fill="#F0A548" font-size="3.0" opacity="0.8">BILAD AL-SHAM (NORTH)</text>
-        <text x="68" y="88" fill="#F0A548" font-size="3.0" opacity="0.8">HIJAZ &amp; NAJD (SCHEMATIC)</text>
+        <text x="16" y="72" fill="#6CE5E8" font-size="2.8" opacity="0.7">${ur ? 'بحیرہ احمر (خاکہ)' : 'RED SEA (SCHEMATIC)'}</text>
+        <text x="68" y="16" fill="#F0A548" font-size="3.0" opacity="0.8">${ur ? 'بلادِ شام (شمال)' : 'BILAD AL-SHAM (NORTH)'}</text>
+        <text x="68" y="88" fill="#F0A548" font-size="3.0" opacity="0.8">${ur ? 'حجاز و نجد (خاکہ)' : 'HIJAZ &amp; NAJD (SCHEMATIC)'}</text>
         ${routeLines.join('')}
         ${markersSVG}
       </svg>
@@ -237,7 +251,10 @@ const DEFAULT_PLACE_IMAGES = {
 
     if (pillsContainer) {
       pillsContainer.innerHTML = placesData
-        .map((p) => `<button type="button" class="place-pill-btn" data-place-id="${escapeHTML(p.id)}">${escapeHTML(p.name)}</button>`)
+        .map((p) => {
+          const displayName = ur && p.urduName ? p.urduName : p.name;
+          return `<button type="button" class="place-pill-btn" data-place-id="${escapeHTML(p.id)}">${escapeHTML(displayName)}</button>`;
+        })
         .join('');
       pillsContainer.querySelectorAll('.place-pill-btn').forEach((btn) => {
         btn.addEventListener('click', () => highlightPlace(btn.dataset.placeId));
@@ -246,17 +263,19 @@ const DEFAULT_PLACE_IMAGES = {
 
     if (galleryContainer) {
       galleryContainer.innerHTML = placesData
-        .map(
-          (p) => `
-          <article class="place-visual-card" data-gallery-place="${escapeHTML(p.id)}">
-            ${renderPlacePhotoHTML(p)}
-            <div class="place-visual-body">
-              <h4>${escapeHTML(p.name)}</h4>
-              <p>${escapeHTML(p.region)}</p>
-            </div>
-          </article>
-        `
-        )
+        .map((p) => {
+          const displayName = ur && p.urduName ? p.urduName : p.name;
+          const region = ur && p.urduRegion ? p.urduRegion : p.region;
+          return `
+            <article class="place-visual-card" data-gallery-place="${escapeHTML(p.id)}">
+              ${renderPlacePhotoHTML(p)}
+              <div class="place-visual-body">
+                <h4>${escapeHTML(displayName)}</h4>
+                <p>${escapeHTML(region)}</p>
+              </div>
+            </article>
+          `;
+        })
         .join('');
 
       bindPhotoPickers(galleryContainer);
@@ -266,16 +285,22 @@ const DEFAULT_PLACE_IMAGES = {
           const p = placesData.find((item) => item.id === card.dataset.galleryPlace);
           if (!p) return;
           highlightPlace(p.id);
-          const eventsHTML = (p.relatedEvents || []).map((ev) => `<li>${escapeHTML(ev)}</li>`).join('');
+          const displayName = ur && p.urduName ? p.urduName : p.name;
+          const region = ur && p.urduRegion ? p.urduRegion : p.region;
+          const role = ur && p.urduHistoricalRole ? p.urduHistoricalRole : p.historicalRole;
+          const related = ur && Array.isArray(p.urduRelatedEvents) && p.urduRelatedEvents.length
+            ? p.urduRelatedEvents
+            : (p.relatedEvents || []);
+          const eventsHTML = related.map((ev) => `<li>${escapeHTML(ev)}</li>`).join('');
           openModal(
-            p.name,
+            displayName,
             `
             ${renderPlacePhotoHTML(p)}
             <p class="chapter-detail-arabic" lang="ar" dir="rtl">${escapeHTML(p.arabicName)}</p>
-            <p><strong>Region:</strong> ${escapeHTML(p.region)}</p>
-            <p><strong>History:</strong> ${escapeHTML(p.historicalRole)}</p>
+            <p><strong>${ur ? 'علاقہ:' : 'Region:'}</strong> ${escapeHTML(region)}</p>
+            <p><strong>${ur ? 'تاریخی حیثیت:' : 'History:'}</strong> ${escapeHTML(role)}</p>
             <ul class="place-events-list">${eventsHTML}</ul>
-            <p class="person-footer"><strong>Reference:</strong> ${escapeHTML(p.reference)}</p>
+            <p class="person-footer"><strong>${ur ? 'حوالہ:' : 'Reference:'}</strong> ${escapeHTML(p.reference)}</p>
             `
           );
           bindPhotoPickers(document.getElementById('modal-body'));
@@ -291,6 +316,8 @@ const DEFAULT_PLACE_IMAGES = {
     if (!container) return;
 
     initGlobalPhotoInput();
+    document.addEventListener('seerah:langchange', renderSchematicMap);
+
     const { escapeHTML, loadJSON } = window.SeerahApp;
     try {
       const data = await loadJSON('data/places.json');
