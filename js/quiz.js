@@ -1,9 +1,9 @@
 /* ==========================================================================
    Seerah Explorer — Pro Exam & Public Quiz Engine (js/quiz.js)
-   Features: Student/Public intake, 30-from-60 Mixed mode, 12/24/36/48/60 &
-   Era Part selector, unique per-user shuffling, unseen-question tracking,
-   3-warning auto-fail proctor security (banner-based, no alert loop),
-   attempt history, PDF/Print paper & live English/Urdu switching.
+   Features: Practice vs Exam mode, optional per-question timer, keyboard
+   shortcuts, duplicate attempt tracking, verification code, weak-area
+   breakdown, wrong-MCQs re-test, 30-from-60 mixed pool, proctor lock,
+   history export (CSV/JSON) & PDF/Print paper.
    ========================================================================== */
 
 (function () {
@@ -25,6 +25,8 @@
   let baseQuestions = [];
   let session = null;
   let proctorGraceUntil = 0;
+  let questionTimerId = null;
+  let remainingSeconds = 0;
 
   function isUrdu() {
     return Boolean(window.SeerahApp && window.SeerahApp.isUrdu && window.SeerahApp.isUrdu());
@@ -32,6 +34,13 @@
 
   function esc(v) {
     return window.SeerahApp.escapeHTML(String(v || ''));
+  }
+
+  function clearQuestionTimer() {
+    if (questionTimerId) {
+      clearInterval(questionTimerId);
+      questionTimerId = null;
+    }
   }
 
   function hashSeed(str) {
@@ -70,6 +79,12 @@
     };
   }
 
+  function getPartIndexForQuestion(q) {
+    const idx = baseQuestions.findIndex((item) => item.id === q.id);
+    if (idx < 0) return 0;
+    return Math.min(ERA_PARTS.length - 1, Math.floor(idx / PART_SIZE));
+  }
+
   function loadHistory() {
     try {
       const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
@@ -82,11 +97,23 @@
   function saveAttempt(record) {
     const list = loadHistory();
     list.unshift(record);
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 100)));
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 150)));
   }
 
   function getUserKey(profile) {
     return `${profile.name}|${profile.rollOrOrg}|${profile.uni}`.trim().toLowerCase();
+  }
+
+  function getNextAttemptNumber(profile) {
+    const key = getUserKey(profile);
+    const count = loadHistory().filter((h) => h.userKey === key).length;
+    return count + 1;
+  }
+
+  function makeVerificationCode(record) {
+    const seed = `${record.attemptCodeBase}|${record.score}/${record.total}|${record.warnings}|${record.status}`;
+    const hex = hashSeed(seed).toString(16).toUpperCase().padStart(8, '0');
+    return `SRH-${hex.slice(0, 4)}-${hex.slice(4, 8)}`;
   }
 
   function loadSeenIds(userKey) {
@@ -107,6 +134,50 @@
     } catch (_) {
       // Ignore storage quota errors
     }
+  }
+
+  function downloadFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportHistoryJSON() {
+    downloadFile('seerah-quiz-history.json', JSON.stringify(loadHistory(), null, 2), 'application/json');
+  }
+
+  function exportHistoryCSV() {
+    const rows = loadHistory();
+    const headers = ['Attempt', 'VerifyCode', 'Mode', 'Name', 'UserType', 'RollOrOrg', 'Scope', 'Score', 'Total', 'Status', 'Warnings', 'Date'];
+    const csvEscape = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const lines = [
+      headers.map(csvEscape).join(','),
+      ...rows.map((h) =>
+        [
+          `#${h.attemptNo || 1}`,
+          h.verifyCode || '',
+          h.examMode || 'exam',
+          h.name,
+          h.userType,
+          h.rollOrOrg,
+          h.scopeLabel,
+          h.score,
+          h.total,
+          h.status,
+          h.warnings,
+          h.date
+        ]
+          .map(csvEscape)
+          .join(',')
+      )
+    ];
+    downloadFile('seerah-quiz-history.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
   }
 
   function buildQuestionPool(config, profile) {
@@ -152,13 +223,9 @@
     if (!bar) {
       bar = document.createElement('div');
       bar.id = 'quiz-proctor-banner';
-      bar.style.cssText =
-        'padding:10px 12px;border-radius:8px;margin-bottom:12px;font-weight:600;border:1px solid;';
       stage.prepend(bar);
     }
-    bar.style.background = isFail ? '#fdecec' : '#fff6e5';
-    bar.style.color = isFail ? '#8a1c1c' : '#7a4b00';
-    bar.style.borderColor = isFail ? '#e09b9b' : '#e5b869';
+    bar.classList.toggle('is-fail', Boolean(isFail));
     bar.textContent = message;
   }
 
@@ -179,13 +246,16 @@
     const idx = Math.min(session.index + 1, total);
     const pct = session.finished ? 100 : Math.round((idx / Math.max(1, total)) * 100);
     const score = session.answers.filter((a) => a && a.isCorrect).length;
+    const isExam = session.examMode === 'exam';
+    const timerPart = session.secondsPerQuestion > 0 && !session.finished ? ` • ${remainingSeconds}s` : '';
+    const warnPart = isExam
+      ? (ur ? ` • وارننگز: ${session.warnings}/${MAX_WARNINGS}` : ` • Warns: ${session.warnings}/${MAX_WARNINGS}`)
+      : (ur ? ' • پریکٹس' : ' • Practice');
 
     if (pText) {
       pText.textContent = session.finished
-        ? (ur ? 'امتحان مکمل' : 'Exam Completed')
-        : (ur
-            ? `سوال ${idx} از ${total} • وارننگز: ${session.warnings}/${MAX_WARNINGS}`
-            : `Q ${idx}/${total} • Warnings: ${session.warnings}/${MAX_WARNINGS}`);
+        ? (ur ? `کوشش #${session.attemptNo} مکمل` : `Attempt #${session.attemptNo} Completed`)
+        : (ur ? `سوال ${idx} از ${total}${warnPart}${timerPart}` : `Q ${idx}/${total}${warnPart}${timerPart}`);
     }
     if (sText) {
       sText.textContent = ur ? `اسکور: ${score}/${total}` : `Score: ${score}/${total}`;
@@ -196,6 +266,7 @@
   }
 
   function renderSetupScreen() {
+    clearQuestionTimer();
     session = null;
     proctorGraceUntil = 0;
     updateBars();
@@ -214,15 +285,15 @@
     ).join('');
 
     const historyRows = history.length
-      ? history.slice(0, 10).map(
+      ? history.slice(0, 12).map(
           (h) => `
           <tr>
-            <td>${esc(h.name)} (${esc(h.userType)})</td>
+            <td>#${esc(String(h.attemptNo || 1))} ${esc(h.name)} (${esc(h.userType)})</td>
             <td>${esc(h.rollOrOrg || '-')}</td>
             <td>${esc(h.scopeLabel)}</td>
             <td><strong>${esc(String(h.score))}/${esc(String(h.total))}</strong></td>
             <td>${esc(h.status)}</td>
-            <td>${esc(String(h.warnings))}/${MAX_WARNINGS}</td>
+            <td>${esc(h.verifyCode || '-')}</td>
           </tr>
         `
         ).join('')
@@ -233,11 +304,27 @@
         <h3>${ur ? 'امتحان شروع کرنے سے پہلے تفصیل درج کریں' : 'Candidate Setup & Exam Mode'}</h3>
         <p style="font-size:0.9rem; color:var(--ink-700);">
           ${ur
-            ? 'سیکیورٹی نوٹ: ٹیب یا ونڈو تبدیل کرنے پر 3 وارننگز ملیں گی؛ چوتھی بار امتحان خودکار فیل ہو جائے گا۔'
-            : 'Security Rule: Switching tabs/windows triggers 3 warnings; the 4th violation auto-fails the attempt.'}
+            ? 'ایگزام موڈ میں ٹیب تبدیل کرنے پر 3 وارننگز ملیں گی؛ پریکٹس موڈ میں کوئی لاک نہیں۔ شارٹ کٹ: A–D / 1–4 جواب، Enter اگلا سوال۔'
+            : 'Exam Mode enforces 3 tab-switch warnings before auto-fail; Practice Mode is unlocked. Shortcuts: A–D / 1–4 to answer, Enter for next.'}
         </p>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin:12px 0;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin:12px 0;">
+          <div>
+            <label style="display:block; font-size:0.82rem; font-weight:600;">${ur ? 'موڈ' : 'Session Mode'}</label>
+            <select id="q-exam-mode" style="width:100%; padding:8px; border-radius:8px;">
+              <option value="exam">${ur ? 'ایگزام موڈ (3 وارننگ لاک)' : 'Proctored Exam (3-Warning Lock)'}</option>
+              <option value="practice">${ur ? 'پریکٹس موڈ (بغیر لاک)' : 'Practice Mode (Unlocked)'}</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.82rem; font-weight:600;">${ur ? 'فی سوال ٹائمر' : 'Per-Question Timer'}</label>
+            <select id="q-timer-sec" style="width:100%; padding:8px; border-radius:8px;">
+              <option value="0" selected>${ur ? 'بند (No Timer)' : 'Off (No Timer)'}</option>
+              <option value="45">45s</option>
+              <option value="60">60s</option>
+              <option value="90">90s</option>
+            </select>
+          </div>
           <div>
             <label style="display:block; font-size:0.82rem; font-weight:600;">${ur ? 'آپ کون ہیں؟' : 'User Type'}</label>
             <select id="q-user-type" style="width:100%; padding:8px; border-radius:8px;">
@@ -312,20 +399,20 @@
         </div>
 
         <button type="button" class="btn btn-gold" id="btn-start-pro-quiz">
-          ${ur ? 'محفوظ امتحان شروع کریں' : 'Start Secured Quiz'}
+          ${ur ? 'ٹیسٹ شروع کریں' : 'Start Quiz'}
         </button>
 
-        <h4 style="margin:20px 0 8px;">${ur ? 'محفوظ شدہ نتائج (Previous Attempts)' : 'Saved Attempt History'}</h4>
+        <h4 style="margin:20px 0 8px;">${ur ? 'محفوظ شدہ نتائج (Attempt History)' : 'Saved Attempt History'}</h4>
         <div style="overflow-x:auto;">
           <table class="handout-table" style="width:100%; font-size:0.84rem;">
             <thead>
               <tr>
-                <th>${ur ? 'نام' : 'Candidate'}</th>
+                <th>${ur ? 'کوشش و نام' : 'Attempt / Candidate'}</th>
                 <th>${ur ? 'رول / ادارہ' : 'Roll / Org'}</th>
                 <th>${ur ? 'حصہ' : 'Scope'}</th>
                 <th>${ur ? 'اسکور' : 'Score'}</th>
                 <th>${ur ? 'حیثیت' : 'Status'}</th>
-                <th>${ur ? 'وارننگ' : 'Warns'}</th>
+                <th>${ur ? 'کوڈ' : 'Verify ID'}</th>
               </tr>
             </thead>
             <tbody>${historyRows}</tbody>
@@ -362,21 +449,36 @@
       });
     });
 
+    const historyActions = document.createElement('div');
+    historyActions.style.cssText = 'display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;';
+    historyActions.innerHTML = `
+      <button type="button" class="btn btn-outline-dark btn-sm" id="btn-export-csv">${ur ? 'CSV ڈاؤن لوڈ کریں' : 'Export CSV'}</button>
+      <button type="button" class="btn btn-outline-dark btn-sm" id="btn-export-json">${ur ? 'JSON ڈاؤن لوڈ کریں' : 'Export JSON'}</button>
+      <button type="button" class="btn btn-outline-dark btn-sm" id="btn-clear-history">${ur ? 'ہسٹری صاف کریں' : 'Clear History'}</button>
+    `;
+    stage.querySelector('.quiz-setup-box').appendChild(historyActions);
+    document.getElementById('btn-export-csv').addEventListener('click', exportHistoryCSV);
+    document.getElementById('btn-export-json').addEventListener('click', exportHistoryJSON);
+    document.getElementById('btn-clear-history').addEventListener('click', () => {
+      localStorage.removeItem(HISTORY_KEY);
+      renderSetupScreen();
+    });
+
     document.getElementById('btn-start-pro-quiz').addEventListener('click', () => {
-  const nameInput = document.getElementById('q-name');
-  const name = nameInput ? nameInput.value.trim() : '';
-  if (!name) {
-    if (nameInput) {
-    nameInput.classList.add('quiz-input-error');
-    nameInput.focus();
-    nameInput.addEventListener('input', () => nameInput.classList.remove('quiz-input-error'), { once: true });
-  }
-  showWarningBanner(
-    ur ? 'امتحان شروع کرنے سے پہلے اپنا پورا نام درج کریں۔' : 'Please enter your full name before starting the quiz.',
-    false
-  );
-  return;
-}
+      const nameInput = document.getElementById('q-name');
+      const name = nameInput ? nameInput.value.trim() : '';
+      if (!name) {
+        if (nameInput) {
+          nameInput.classList.add('quiz-input-error');
+          nameInput.focus();
+          nameInput.addEventListener('input', () => nameInput.classList.remove('quiz-input-error'), { once: true });
+        }
+        showWarningBanner(
+          ur ? 'امتحان شروع کرنے سے پہلے اپنا پورا نام درج کریں۔' : 'Please enter your full name before starting the quiz.',
+          false
+        );
+        return;
+      }
 
       const userType = userTypeEl.value;
       const profile = userType === 'student'
@@ -397,6 +499,8 @@
             rollOrOrg: `${document.getElementById('q-org').value.trim()} ${document.getElementById('q-goal').value.trim()}`.trim()
           };
 
+      const examMode = document.getElementById('q-exam-mode').value;
+      const secondsPerQuestion = Number(document.getElementById('q-timer-sec').value) || 0;
       const mixedCount = Number(document.getElementById('q-mixed-count').value) || 30;
       const selectedParts = Array.from(stage.querySelectorAll('.quiz-part-cb:checked')).map((c) => Number(c.value));
       const startQ = Number(document.getElementById('q-range-start').value) || 1;
@@ -426,9 +530,14 @@
             ? `Parts [${selectedParts.map((i) => ERA_PARTS[i].range).join(', ')}]`
             : `Range ${startQ}–${endQ}`;
 
+      const attemptNo = getNextAttemptNumber(profile);
       proctorGraceUntil = Date.now() + 1500;
+
       session = {
         profile,
+        examMode,
+        secondsPerQuestion,
+        attemptNo,
         scopeLabel,
         questions,
         answers: new Array(questions.length).fill(null),
@@ -438,6 +547,7 @@
         finished: false,
         failedBySecurity: false,
         recorded: false,
+        verifyCode: '',
         startedAt: new Date().toLocaleString()
       };
 
@@ -447,15 +557,24 @@
 
   function finishSession(failedBySecurity = false) {
     if (!session || session.finished) return;
+    clearQuestionTimer();
     session.finished = true;
     session.failedBySecurity = failedBySecurity;
 
     const score = session.answers.filter((a) => a && a.isCorrect).length;
     const total = session.questions.length;
+    const status = failedBySecurity ? 'AUTO-FAILED' : (session.examMode === 'practice' ? 'PRACTICE' : 'COMPLETED');
 
     if (!session.recorded) {
       session.recorded = true;
+      const attemptCodeBase = `${getUserKey(session.profile)}|#${session.attemptNo}|${session.startedAt}`;
+      session.verifyCode = makeVerificationCode({ attemptCodeBase, score, total, warnings: session.warnings, status });
+
       saveAttempt({
+        userKey: getUserKey(session.profile),
+        attemptNo: session.attemptNo,
+        verifyCode: session.verifyCode,
+        examMode: session.examMode,
         name: session.profile.name,
         userType: session.profile.userType,
         rollOrOrg: session.profile.rollOrOrg,
@@ -463,7 +582,7 @@
         score,
         total,
         warnings: session.warnings,
-        status: failedBySecurity ? 'AUTO-FAILED' : 'COMPLETED',
+        status,
         date: session.startedAt
       });
     }
@@ -473,7 +592,7 @@
   }
 
   function triggerSecurityViolation() {
-    if (!session || session.finished) return;
+    if (!session || session.finished || session.examMode !== 'exam') return;
     const now = Date.now();
     if (now < proctorGraceUntil) return;
     if (now - session.lastWarningAt < 2500) return;
@@ -500,6 +619,42 @@
       false
     );
     updateBars();
+  }
+
+  function computeWeakAreas() {
+    const stats = ERA_PARTS.map((p) => ({ part: p, total: 0, wrong: 0 }));
+    session.questions.forEach((q, i) => {
+      const pIdx = getPartIndexForQuestion(q);
+      stats[pIdx].total += 1;
+      const ans = session.answers[i];
+      if (!ans || !ans.isCorrect) stats[pIdx].wrong += 1;
+    });
+    return stats.filter((s) => s.total > 0);
+  }
+
+  function startWrongRetest() {
+    if (!session) return;
+    const wrongQuestions = session.questions.filter((_, i) => !session.answers[i] || !session.answers[i].isCorrect);
+    if (!wrongQuestions.length) return;
+
+    const attemptNo = getNextAttemptNumber(session.profile);
+    proctorGraceUntil = Date.now() + 1500;
+    session = {
+      ...session,
+      attemptNo,
+      scopeLabel: `Wrong-MCQs Re-Test (${wrongQuestions.length})`,
+      questions: wrongQuestions,
+      answers: new Array(wrongQuestions.length).fill(null),
+      index: 0,
+      warnings: 0,
+      lastWarningAt: 0,
+      finished: false,
+      failedBySecurity: false,
+      recorded: false,
+      verifyCode: '',
+      startedAt: new Date().toLocaleString()
+    };
+    renderQuestion();
   }
 
   function buildPrintablePaperHTML() {
@@ -531,15 +686,15 @@
       <div class="handout-header">
         <h1>${ur ? 'سیرت ایکسپلورر — مکمل MCQs پرچہ و نتیجہ' : 'Seerah Explorer — Official MCQ Exam Paper & Report'}</h1>
         <p>
+          <strong>${ur ? 'کوشش:' : 'Attempt:'}</strong> #${session.attemptNo} |
+          <strong>${ur ? 'تصدیقی کوڈ:' : 'Verify ID:'}</strong> ${esc(session.verifyCode)} |
           <strong>${ur ? 'نام:' : 'Name:'}</strong> ${esc(p.name)} (${esc(p.userType)}) |
-          <strong>${ur ? 'رول / ادارہ:' : 'Roll / Org:'}</strong> ${esc(p.rollOrOrg || '-')} |
-          <strong>${ur ? 'یونیورسٹی:' : 'Uni:'}</strong> ${esc(p.uni || '-')} |
-          <strong>${ur ? 'شعبہ/سیکشن:' : 'Dept/Sec:'}</strong> ${esc(p.dept)} ${esc(p.section)}
+          <strong>${ur ? 'رول / ادارہ:' : 'Roll / Org:'}</strong> ${esc(p.rollOrOrg || '-')}
         </p>
         <p>
           <strong>${ur ? 'حصہ:' : 'Scope:'}</strong> ${esc(session.scopeLabel)} |
           <strong>${ur ? 'اسکور:' : 'Score:'}</strong> ${score}/${total} |
-          <strong>${ur ? 'حیثیت:' : 'Status:'}</strong> ${session.failedBySecurity ? 'AUTO-FAILED (Security)' : 'COMPLETED'} |
+          <strong>${ur ? 'حیثیت:' : 'Status:'}</strong> ${session.failedBySecurity ? 'AUTO-FAILED (Security)' : (session.examMode === 'practice' ? 'PRACTICE' : 'COMPLETED')} |
           <strong>${ur ? 'وارننگز:' : 'Warnings:'}</strong> ${session.warnings}/${MAX_WARNINGS}
         </p>
       </div>
@@ -562,6 +717,7 @@
   }
 
   function renderSummary() {
+    clearQuestionTimer();
     const stage = document.getElementById('quiz-stage');
     if (!stage || !session) return;
     const ur = isUrdu();
@@ -571,6 +727,11 @@
     const wrongItems = session.questions
       .map((q, i) => ({ q, ans: session.answers[i], i }))
       .filter(({ ans }) => !ans || !ans.isCorrect);
+
+    const weakAreas = computeWeakAreas();
+    const weakHTML = weakAreas.length
+      ? `<ul class="missed-list">${weakAreas.map((w) => `<li><strong>${esc(ur ? w.part.ur : w.part.en)}:</strong> ${w.total - w.wrong}/${w.total} ${ur ? 'درست' : 'correct'} (${w.wrong} ${ur ? 'غلط' : 'wrong'})</li>`).join('')}</ul>`
+      : '';
 
     const wrongHTML = wrongItems.length
       ? `<ul class="missed-list">${wrongItems.map(({ q, ans, i }) => {
@@ -582,27 +743,31 @@
 
     stage.innerHTML = `
       <div class="quiz-summary-box">
-        <span class="age-pill">${session.failedBySecurity ? (ur ? 'سیکیورٹی فیل' : 'AUTO-FAILED') : (ur ? 'مکمل' : 'COMPLETED')}</span>
+        <span class="age-pill">${session.failedBySecurity ? (ur ? 'سیکیورٹی فیل' : 'AUTO-FAILED') : (ur ? `کوشش #${session.attemptNo}` : `Attempt #${session.attemptNo}`)}</span>
         <p class="quiz-score-big">${score} / ${total}</p>
-        <p style="font-size:0.9rem;">${esc(session.profile.name)} • ${esc(session.scopeLabel)} • ${ur ? 'وارننگز:' : 'Warnings:'} ${session.warnings}/${MAX_WARNINGS}</p>
+        <p style="font-size:0.9rem;">${esc(session.profile.name)} • ${esc(session.scopeLabel)} • <strong>${esc(session.verifyCode)}</strong></p>
+        <h4 style="margin:14px 0 6px;">${ur ? 'حصہ وار کارکردگی' : 'Topic / Part Breakdown'}</h4>
+        ${weakHTML}
         <h4 style="margin:14px 0 6px;">${ur ? 'غلط / رہ جانے والے سوالات' : 'Wrong / Unanswered Review'}</h4>
         ${wrongHTML}
         <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          ${wrongItems.length ? `<button type="button" class="btn btn-gold" id="btn-retry-wrong">${ur ? `صرف غلط (${wrongItems.length}) دوبارہ کریں` : `Retry Wrong MCQs (${wrongItems.length})`}</button>` : ''}
           <button type="button" class="btn btn-gold" id="btn-print-exam-pdf">${ur ? 'مکمل پیپر PDF / پرنٹ کریں' : 'Download / Print Full Paper PDF'}</button>
           <button type="button" class="btn btn-outline-dark" id="btn-back-setup">${ur ? 'نیا ٹیسٹ / ہوم' : 'New Attempt / History'}</button>
         </div>
       </div>
     `;
 
+    document.getElementById('btn-retry-wrong')?.addEventListener('click', startWrongRetest);
     document.getElementById('btn-print-exam-pdf').addEventListener('click', printExamPDF);
     document.getElementById('btn-back-setup').addEventListener('click', renderSetupScreen);
   }
 
   function renderQuestion() {
+    clearQuestionTimer();
     if (!session) return renderSetupScreen();
     if (session.finished) return renderSummary();
 
-    updateBars();
     const stage = document.getElementById('quiz-stage');
     const ur = isUrdu();
     const q = session.questions[session.index];
@@ -611,6 +776,9 @@
     const opts = ur && q.urduOptions ? q.urduOptions : q.options;
     const exp = ur && q.urduExplanation ? q.urduExplanation : q.explanation;
     const letters = ur ? ['الف', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D'];
+
+    remainingSeconds = session.secondsPerQuestion || 0;
+    updateBars();
 
     stage.innerHTML = `
       <h3 class="quiz-question">${esc(qText)}</h3>
@@ -631,6 +799,7 @@
     const nextBtn = document.getElementById('btn-q-next');
 
     function showFeedback(chosenIdx) {
+      clearQuestionTimer();
       const ok = chosenIdx === q.correctIndex;
       btns.forEach((b, i) => {
         b.disabled = true;
@@ -641,7 +810,28 @@
       nextBtn.disabled = false;
     }
 
-    if (existing) showFeedback(existing.chosenIdx);
+    if (existing) {
+      showFeedback(existing.chosenIdx);
+    } else if (session.secondsPerQuestion > 0) {
+      questionTimerId = setInterval(() => {
+        if (!session || session.finished || session.answers[session.index]) {
+          clearQuestionTimer();
+          return;
+        }
+        remainingSeconds -= 1;
+        updateBars();
+        if (remainingSeconds <= 0) {
+          clearQuestionTimer();
+          session.answers[session.index] = { chosenIdx: -1, isCorrect: false, timedOut: true };
+          btns.forEach((b, i) => {
+            b.disabled = true;
+            if (i === q.correctIndex) b.classList.add('correct');
+          });
+          fb.innerHTML = `<div class="quiz-feedback incorrect"><strong>${ur ? 'وقت ختم!' : 'Time Up!'}</strong> ${esc(exp)}</div>`;
+          nextBtn.disabled = false;
+        }
+      }, 1000);
+    }
 
     btns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -665,7 +855,7 @@
     document.getElementById('btn-q-submit-early').addEventListener('click', () => finishSession(false));
   }
 
-  function bindProctorListeners() {
+  function bindProctorAndKeys() {
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && session && !session.finished) {
         triggerSecurityViolation();
@@ -679,13 +869,29 @@
         triggerSecurityViolation();
       }
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (!session || session.finished) return;
+      const stage = document.getElementById('quiz-stage');
+      if (!stage) return;
+
+      const key = e.key.toLowerCase();
+      const map = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 };
+      if (Object.prototype.hasOwnProperty.call(map, key) && !session.answers[session.index]) {
+        const btn = stage.querySelector(`.quiz-option-btn[data-idx="${map[key]}"]`);
+        if (btn && !btn.disabled) btn.click();
+      } else if (e.key === 'Enter') {
+        const nextBtn = document.getElementById('btn-q-next');
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+      }
+    });
   }
 
   async function initQuiz() {
     const stage = document.getElementById('quiz-stage');
     if (!stage) return;
 
-    bindProctorListeners();
+    bindProctorAndKeys();
 
     const shuffleBtn = document.getElementById('btn-shuffle-quiz');
     if (shuffleBtn) {
