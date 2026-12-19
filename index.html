@@ -16,6 +16,24 @@
 <body>
   <div id="top"></div>
 
+  <!-- Reusable SVG Brand Marks (Navbar + PDF/Certificate Crest) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="visually-hidden" aria-hidden="true">
+    <symbol id="seerah-logo-navbar" viewBox="0 0 48 48">
+      <rect x="2" y="2" width="44" height="44" rx="13" fill="#0b1d2c" stroke="#e4b357" stroke-width="1.8" />
+      <path d="M13 34V22a11 11 0 0 1 22 0v12" fill="none" stroke="#f3d28b" stroke-width="2" stroke-linecap="round" />
+      <path d="M27.5 14.5A7.2 7.2 0 1 0 31 24.5 5.8 5.8 0 1 1 27.5 14.5Z" fill="#e4b357" />
+      <circle cx="24" cy="34" r="2.2" fill="#f3d28b" />
+    </symbol>
+
+    <symbol id="seerah-logo-crest" viewBox="0 0 96 96">
+      <circle cx="48" cy="48" r="44" fill="none" stroke="#c99636" stroke-width="2" stroke-dasharray="4 3" />
+      <circle cx="48" cy="48" r="37" fill="none" stroke="#0d2235" stroke-width="2" />
+      <path d="M26 62V38a22 22 0 0 1 44 0v24" fill="none" stroke="#c99636" stroke-width="2.4" />
+      <path d="M53 26a13 13 0 1 0 9 20 10.5 10.5 0 1 1-9-20Z" fill="#0d2235" />
+      <polygon points="48,66 51,72 58,72 52.5,76 54.5,82 48,78 41.5,82 43.5,76 38,72 45,72" fill="#c99636" />
+    </symbol>
+  </svg>
+
   <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
 
   <input type="file" id="real-photo-file-input" accept="image/*" class="visually-hidden" />
@@ -41,7 +59,11 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand-logo" data-section="home" aria-label="Seerah Explorer Home">
-        <span class="brand-emblem" aria-hidden="true">✦</span>
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="38" height="38">
+            <use href="#seerah-logo-navbar"></use>
+          </svg>
+        </span>
         <span class="brand-text">
           <span class="brand-title" data-i18n="brandTitle">Seerah Explorer</span>
           <span class="brand-sub" lang="ur" dir="rtl">الرحیق المختوم • ابتدائی بیس سال</span>
@@ -73,7 +95,7 @@
           <li><a href="#disputes" class="nav-link" data-section="disputes" data-i18n="navDisputes">Scholarly Notes</a></li>
           <li><a href="#documentary" class="nav-link" data-section="documentary" data-i18n="navDocumentary">Documentary</a></li>
           <li><a href="#library" class="nav-link" data-section="library" data-i18n="navLibrary">Library</a></li>
-          <li><a href="#quiz" class="nav-link" data-section="quiz" data-i18n="navQuiz">Quiz</a></li>
+          <li><a href="#quiz" class="nav-link nav-cta" data-section="quiz" data-i18n="navQuiz">Quiz</a></li>
           <li><a href="#team" class="nav-link" data-section="team" data-i18n="navTeam">Team</a></li>
         </ul>
       </nav>
@@ -187,7 +209,6 @@
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE TIMELINE SECTION -->
     <section class="section section-slate page-section hidden-page" id="timeline" aria-labelledby="timeline-heading">
       <div class="section-bg-photo" style="background-image:url('assets/images/bg-timeline.jpg.jpg');" aria-hidden="true"></div>
       <div class="container">
@@ -225,7 +246,6 @@
       </div>
     </section>
 
-    <!-- 4. DETAILED CHAPTERS SECTION -->
     <section class="section section-sand page-section hidden-page" id="chapters" aria-labelledby="chapters-heading">
       <div class="section-bg-photo" style="background-image:url('assets/images/bg-library.jpg.jpg');" aria-hidden="true"></div>
       <div class="container">
@@ -256,7 +276,6 @@
       </div>
     </section>
 
-    <!-- 5. LINEAGE TREE SECTION -->
     <section class="section section-slate page-section hidden-page" id="lineage" aria-labelledby="lineage-heading">
       <div class="section-bg-photo" style="background-image:url('assets/images/bg-places.jpg.jpg');" aria-hidden="true"></div>
       <div class="container">
@@ -272,7 +291,6 @@
       </div>
     </section>
 
-    <!-- 6. PERSONALITIES SECTION -->
     <section class="section section-sand page-section hidden-page" id="personalities" aria-labelledby="personalities-heading">
       <div class="section-bg-photo" style="background-image:url('assets/images/bg-hero.jpg.jpg');" aria-hidden="true"></div>
       <div class="container">
@@ -290,7 +308,6 @@
       </div>
     </section>
 
-    <!-- 7. HISTORICAL PLACES, REAL PHOTOS & SCHEMATIC MAP -->
     <section class="section section-slate page-section hidden-page" id="places-map" aria-labelledby="places-heading">
       <div class="section-bg-photo" style="background-image:url('assets/images/bg-places.jpg.jpg');" aria-hidden="true"></div>
       <div class="container">
@@ -331,7 +348,6 @@
       </div>
     </section>
 
-    <!-- 8. SCHOLARLY DISPUTES & VERIFICATION -->
     <section class="section section-sand page-section hidden-page" id="disputes" aria-labelledby="disputes-heading">
       <div class="section-bg-photo" style="background-image:url('assets/images/bg-library.jpg.jpg');" aria-hidden="true"></div>
       <div class="container">
@@ -347,7 +363,6 @@
       </div>
     </section>
 
-    <!-- 9. DOCUMENTARY SECTION -->
     <section class="section section-twilight page-section hidden-page" id="documentary" aria-labelledby="documentary-heading">
       <div class="section-bg-photo" style="background-image:url('assets/images/bg-hero.jpg.jpg'); opacity:0.18;" aria-hidden="true"></div>
       <div class="container">
@@ -355,7 +370,7 @@
           <span class="section-tag">Group Multimedia Presentation</span>
           <h2 class="section-title" id="documentary-heading" data-i18n="docTitle">Seerah Documentary Showcase</h2>
           <p class="section-subtitle" data-i18n="docSub">
-            Save your exported documentary at assets/videos/seerah-documentary.mp4 or choose a local MP4 file below.
+            Save your exported documentary at assets/videos/Documentary.mp4 or choose a local MP4 file below.
           </p>
         </div>
 
@@ -374,9 +389,9 @@
 
             <div class="video-fallback-overlay" id="video-fallback-overlay">
               <div class="fallback-badge">Documentary Video Slot Ready</div>
-              <h3>assets/videos/seerah-documentary.mp4</h3>
+              <h3>assets/videos/Documentary.mp4</h3>
               <p>
-                Place your group MP4 documentary in <code>assets/videos/seerah-documentary.mp4</code> or select an MP4
+                Place your group MP4 documentary in <code>assets/videos/Documentary.mp4</code> or select an MP4
                 file from your computer to preview during your presentation.
               </p>
               <label class="btn btn-amber video-upload-label" for="local-video-input">
@@ -404,7 +419,6 @@
       </div>
     </section>
 
-    <!-- 10. RESEARCH LIBRARY SECTION -->
     <section class="section section-sand page-section hidden-page" id="library" aria-labelledby="library-heading">
       <div class="section-bg-photo" style="background-image:url('assets/images/bg-library.jpg.jpg');" aria-hidden="true"></div>
       <div class="container">
@@ -433,16 +447,15 @@
       </div>
     </section>
 
-    <!-- 11. INTERACTIVE QUIZ SECTION -->
     <section class="section section-slate page-section hidden-page" id="quiz" aria-labelledby="quiz-heading">
       <div class="section-bg-photo" style="background-image:url('assets/images/bg-timeline.jpg.jpg');" aria-hidden="true"></div>
       <div class="container">
         <div class="section-header quiz-header-flex">
           <div>
             <span class="section-tag">Knowledge Assessment</span>
-            <h2 class="section-title" id="quiz-heading" data-i18n="quizTitle">Interactive Seerah Quiz (12 Questions)</h2>
+            <h2 class="section-title" id="quiz-heading" data-i18n="quizTitle">Interactive Seerah Quiz (30 Mixed / 60 Pool)</h2>
             <p class="section-subtitle" data-i18n="quizSub">
-              Test Events, Dates, Age, and History with shuffle mode and missed-question review.
+              Test Events, Dates, Age, and History with Practice/Exam modes, timers, and PDF report.
             </p>
           </div>
           <button type="button" class="btn btn-outline-dark btn-sm" id="btn-shuffle-quiz">
@@ -452,11 +465,11 @@
 
         <div class="quiz-card glass-light-card" id="quiz-card" aria-live="polite">
           <div class="quiz-topbar">
-            <span class="quiz-progress-text" id="quiz-progress-text">Question 1 of 12</span>
-            <span class="quiz-score-text" id="quiz-score-text">Score: 0 / 12</span>
+            <span class="quiz-progress-text" id="quiz-progress-text">Setup &amp; Registration</span>
+            <span class="quiz-score-text" id="quiz-score-text">Pool: 60 MCQs</span>
           </div>
           <div class="quiz-progress-track" aria-hidden="true">
-            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 8.33%;"></div>
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 0%;"></div>
           </div>
 
           <div id="quiz-stage" class="quiz-stage">
@@ -466,74 +479,63 @@
       </div>
     </section>
 
-    <!-- 12. PROJECT TEAM SECTION -->
-    <section class="section section-sand page-section hidden-page" id="team" aria-labelledby="team-heading">
-  <div class="section-bg-photo" style="background-image:url('assets/images/bg-places.jpg.jpg');" aria-hidden="true"></div>
-  <div class="container">
-    <div class="section-header team-header-row">
-      <div>
-        <span class="section-tag">Academic Credits</span>
-        <h2 class="section-title" id="team-heading" data-i18n="teamTitle">Project Team &amp; Course Details</h2>
-        <p class="section-subtitle" id="course-meta-display">
-          <strong>Institution:</strong> Hyderabad Institute for Management and Science (HITMS) &bull;
-          <strong>Department:</strong> Computer Science &bull;
-          <strong>Instructor:</strong> Sir Hafiz Sufiyan
-        </p>
-      </div>
-      <button type="button" class="btn btn-amber" id="btn-open-team-editor">
-        Edit Team Details
-      </button>
-    </div>
+<section class="section section-sand page-section hidden-page" id="team" aria-labelledby="team-heading">
+      <div class="section-bg-photo" style="background-image:url('assets/images/bg-places.jpg.jpg');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header team-header-row">
+          <div>
+            <span class="section-tag" data-i18n="teamTag">Academic Credits</span>
+            <h2 class="section-title" id="team-heading" data-i18n="teamTitle">Project Team &amp; Course Details</h2>
+            <p class="section-subtitle" id="course-meta-display">
+              <strong>Institution:</strong> Hyderabad Institute for Management and Science (HITMS) &bull;
+              <strong>Department:</strong> Computer Science &bull;
+              <strong>Instructor:</strong> Sir Hafiz Sufiyan
+            </p>
+          </div>
+          <div class="team-admin-controls">
+            <span class="team-mode-pill" id="team-mode-badge" data-i18n="teamPublicView">Public View</span>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="btn-toggle-admin" data-i18n="adminLoginBtn">
+              Admin Login
+            </button>
+            <button type="button" class="btn btn-amber btn-sm team-admin-only" id="btn-open-team-editor" data-i18n="editTeamBtn" hidden>
+              Edit Team &amp; Photos
+            </button>
+            <button type="button" class="btn btn-outline-dark btn-sm team-admin-only" id="btn-export-team-json" data-i18n="exportJsonBtn" hidden>
+              Export JSON
+            </button>
+            <label class="btn btn-outline-dark btn-sm team-admin-only" for="import-team-json-input" data-i18n="importJsonBtn" hidden>
+              Import JSON
+            </label>
+            <input type="file" id="import-team-json-input" accept="application/json,.json" class="visually-hidden" />
+          </div>
+        </div>
 
-    <div id="team-grid" class="cards-grid team-grid">
-      <div class="team-card">
-        <span class="team-role-badge">Website Development</span>
-        <h3 class="team-member-name">Abdul Aali</h3>
-        <p class="team-member-meta">Roll #: 001</p>
-        <p class="team-member-task">Core UI/UX theme styling, navigation bar, language switch, interactive Timeline, and Chapters module.</p>
-      </div>
+        <div class="filter-bar" id="team-role-filters" role="group" aria-label="Filter team by role">
+          <button type="button" class="filter-btn active" data-team-role="all" data-i18n="filterAll">All</button>
+          <button type="button" class="filter-btn" data-team-role="Website Development" data-i18n="filterWebDev">Web Dev</button>
+          <button type="button" class="filter-btn" data-team-role="Research" data-i18n="filterResearch">Research</button>
+        </div>
 
-      <div class="team-card">
-        <span class="team-role-badge">Website Development</span>
-        <h3 class="team-member-name">M. Hammad</h3>
-        <p class="team-member-meta">Roll #: 23</p>
-        <p class="team-member-task">Places &amp; Map integration, Research Library search, Interactive Quiz, Documentary section, and GitHub deployment.</p>
-      </div>
+        <div id="instructor-spotlight" class="instructor-card glass-light-card" aria-live="polite"></div>
 
-      <div class="team-card">
-        <span class="team-role-badge">Research</span>
-        <h3 class="team-member-name">M. Lakhmeer Allam</h3>
-        <p class="team-member-meta">Roll #: 27</p>
-        <p class="team-member-task">Historical research and data collection on the first 20 years of the Seerah.</p>
+        <div id="team-grid" class="cards-grid team-grid" aria-live="polite"></div>
       </div>
-
-      <div class="team-card">
-        <span class="team-role-badge">Research</span>
-        <h3 class="team-member-name">M. Rafay</h3>
-        <p class="team-member-meta">Roll #: 30</p>
-        <p class="team-member-task">Research, source verification, and event documentation.</p>
-      </div>
-
-      <div class="team-card">
-        <span class="team-role-badge">Research</span>
-        <h3 class="team-member-name">M. Waqar</h3>
-        <p class="team-member-meta">Roll #: 35</p>
-        <p class="team-member-task">Historical research and compilation of verified timeline details.</p>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer page-section hidden-page" id="site-footer">
     <div class="container footer-inner">
-      <div>
-        <p class="footer-brand">Seerah Explorer — The First Twenty Years of Prophet Muhammad ﷺ</p>
-        <p class="footer-copy">
-          Primary Reference: <em>Ar-Raheeq Al-Makhtum</em> (الرحیق المختوم — Urdu Ed., Printed pp. 33–95) &bull;
-          HITMS Computer Science Research Project.
-        </p>
+      <div class="footer-brand-wrap">
+        <svg viewBox="0 0 96 96" width="44" height="44" aria-hidden="true">
+          <use href="#seerah-logo-crest"></use>
+        </svg>
+        <div>
+          <p class="footer-brand">Seerah Explorer — The First Twenty Years of Prophet Muhammad ﷺ</p>
+          <p class="footer-copy">
+            Primary Reference: <em>Ar-Raheeq Al-Makhtum</em> (الرحیق المختوم — Urdu Ed., Printed pp. 33–95) &bull;
+            HITMS Computer Science Research Project.
+          </p>
+        </div>
       </div>
       <div class="footer-actions">
         <button type="button" class="back-to-top" id="btn-back-to-top">Back to Top ↑</button>
@@ -542,7 +544,6 @@
     </div>
   </footer>
 
-  <!-- Interactive Popup Modal -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
@@ -553,10 +554,10 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="js/main.js"></script>
   <script src="js/timeline.js"></script>
   <script src="js/map.js"></script>
   <script src="js/library.js"></script>
   <script src="js/quiz.js"></script>
 </body>
+</html>

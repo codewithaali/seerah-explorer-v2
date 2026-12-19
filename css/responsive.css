@@ -43,6 +43,8 @@
     top: 110px;
     left: 0;
     right: 0;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
     background: var(--emerald-950);
     border-bottom: 2px solid var(--gold-500);
     padding: 16px 20px 22px;
@@ -104,6 +106,7 @@
     overflow-x: auto;
     padding-bottom: 8px;
     gap: 8px;
+    -webkit-overflow-scrolling: touch;
   }
 
   .chapter-tab-btn {
@@ -120,8 +123,14 @@
     font-size: 0.75rem;
   }
 
+  .top-utility-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
   .primary-nav {
     top: 128px;
+    max-height: calc(100vh - 128px);
   }
 
   .section {
@@ -174,6 +183,33 @@
   .quiz-actions-row {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .footer-brand-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* RTL / Urdu Timeline Spacing */
+body.urdu-active .timeline-list {
+  padding-left: 0;
+  padding-right: 26px;
+}
+
+body.urdu-active .timeline-item::before {
+  left: auto;
+  right: -34px;
+}
+
+@media (max-width: 600px) {
+  body.urdu-active .timeline-list {
+    padding-right: 20px;
+  }
+
+  body.urdu-active .timeline-item::before {
+    right: -29px;
   }
 }
 

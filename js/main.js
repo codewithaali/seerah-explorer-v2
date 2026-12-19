@@ -1,14 +1,17 @@
 /* ==========================================================================
    Seerah Explorer — Core Application Logic (js/main.js)
    Handles Home-first navigation, Back-to-Top, full English/Urdu mode,
-   Lineage, Personalities, Scholarly Notes, Chapters, Data Handout & Popups.
+   Lineage, Personalities, Scholarly Notes, Chapters, Inline Doc Slots,
+   Team Photos/Links, Admin Lock, JSON Import/Export, Role Filters & Popups.
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const TEAM_STORAGE_KEY = 'seerah_explorer_team_v2';
+  const TEAM_STORAGE_KEY = 'seerah_explorer_team_v3';
   const LANG_STORAGE_KEY = 'seerah_explorer_lang_v1';
+  const ADMIN_SESSION_KEY = 'seerah_team_admin_unlocked_v1';
+  const ADMIN_PIN = '2026';
 
   const I18N = {
     en: {
@@ -60,13 +63,21 @@
       disputesTitle: 'Scholarly Notes & Variant Reports',
       disputesSub: 'Variant dates, ages, and Isnad notes highlighted in Ar-Raheeq Al-Makhtum (printed pp. 33–95).',
       docTitle: 'Seerah Documentary Showcase',
-      docSub: 'Save your exported documentary at assets/videos/seerah-documentary.mp4 or choose a local MP4 file below.',
+      docSub: 'Save your exported documentary at assets/videos/Documentary.mp4 or choose a local MP4 file below.',
       libraryTitle: 'Research Library & Bibliography',
       librarySub: 'Search verified sources and page numbers from Ar-Raheeq Al-Makhtum (printed pp. 33–95).',
       quizTitle: 'Interactive Seerah Quiz (12 Questions)',
       quizSub: 'Test Events, Dates, Age, and History with shuffle mode and missed-question review.',
+      teamTag: 'Academic Credits',
       teamTitle: 'Project Team & Course Details',
-      editTeamBtn: 'Edit Team Details'
+      teamPublicView: 'Public View',
+      adminLoginBtn: 'Admin Login',
+      editTeamBtn: 'Edit Team & Photos',
+      exportJsonBtn: 'Export JSON',
+      importJsonBtn: 'Import JSON',
+      filterAll: 'All',
+      filterWebDev: 'Web Dev',
+      filterResearch: 'Research'
     },
     ur: {
       skipLink: 'بنیادی متن تک جائیں',
@@ -117,17 +128,26 @@
       disputesTitle: 'علمی تنبیہات اور مختلف اقوال',
       disputesSub: 'الرحیق المختوم (صفحات 33 تا 95) میں مذکور تاریخوں، عمروں اور اسناد سے متعلق اہم علمی نکات۔',
       docTitle: 'گروپ ڈاکیومنٹری شوکیس',
-      docSub: 'اپنی ویڈیو کو assets/videos/seerah-documentary.mp4 میں رکھیں یا کمپیوٹر/فون سے مقامی MP4 فائل منتخب کریں۔',
+      docSub: 'اپنی ویڈیو کو assets/videos/Documentary.mp4 میں رکھیں یا کمپیوٹر/فون سے مقامی MP4 فائل منتخب کریں۔',
       libraryTitle: 'تحقیقی لائبریری اور حوالہ جات',
       librarySub: 'الرحیق المختوم (صفحات 33 تا 95) اور دیگر مستند مراجع و صفحات تلاش کریں۔',
       quizTitle: 'تفاعلی سیرت کوئز (12 سوالات)',
       quizSub: 'واقعات، تاریخوں، عمر اور تاریخ کا امتحان دیں — شفل اور غلط سوالات کے جائزے کے ساتھ۔',
+      teamTag: 'علمی اسناد',
       teamTitle: 'پروجیکٹ ٹیم اور کورس کی تفصیل',
-      editTeamBtn: 'ٹیم کی تفصیل بدلیں'
+      teamPublicView: 'عمومی منظر',
+      adminLoginBtn: 'ایڈمن لاگ ان',
+      editTeamBtn: 'ٹیم اور تصاویر بدلیں',
+      exportJsonBtn: 'JSON برآمد کریں',
+      importJsonBtn: 'JSON درآمد کریں',
+      filterAll: 'سب',
+      filterWebDev: 'ویب ڈویلپمنٹ',
+      filterResearch: 'تحقیق'
     }
   };
 
   const ROLE_URDU_MAP = {
+    'Team Lead • Website Development': 'ٹیم لیڈ • ویب سائٹ ڈویلپمنٹ',
     'Website Development': 'ویب سائٹ ڈویلپمنٹ',
     'Research': 'تحقیق و حوالہ جات',
     'Historical Research': 'تاریخی تحقیق',
@@ -136,6 +156,57 @@
     'Research Verification & QA': 'تحقیقی تصدیق و معیار'
   };
 
+  const TIMELINE_DOCS = [
+    {
+      badgeEn: 'Clip 1 • 571 CE',
+      badgeUr: 'قسط 1 • 571ء',
+      titleEn: 'Year of the Elephant & Birth',
+      titleUr: 'عام الفیل اور ولادتِ مبارکہ',
+      noteEn: "Short segment covering Abraha's campaign and early Makkah context.",
+      noteUr: 'ابرہہ کے لشکر اور مکہ کے ابتدائی پس منظر کا مختصر حصہ۔',
+      src: 'assets/videos/Documentary.mp4'
+    },
+    {
+      badgeEn: 'Clip 2 • Ages 0–5',
+      badgeUr: 'قسط 2 • عمر 0 تا 5 سال',
+      titleEn: "Banu Sa'd & Shaq al-Sadr",
+      titleUr: 'بنو سعد اور شقِ صدر',
+      noteEn: "Fosterage years with Halimah al-Sa'diyyah and scholarly notes.",
+      noteUr: 'حلیمہ سعدیہؓ کے ہاں پرورش اور علمی تنبیہات۔',
+      src: 'assets/videos/Documentary.mp4'
+    },
+    {
+      badgeEn: 'Clip 3 • Ages 12–20',
+      badgeUr: 'قسط 3 • عمر 12 تا 20 سال',
+      titleEn: 'Busra, Fijar & Hilf al-Fudul',
+      titleUr: 'بصریٰ، حربِ فجار اور حلف الفضول',
+      noteEn: 'Trade journey, youth events, and covenant of justice.',
+      noteUr: 'تجارتی سفر، ایامِ شباب اور حلف الفضول کا بیان۔',
+      src: 'assets/videos/Documentary.mp4'
+    }
+  ];
+
+  const CHAPTER_DOCS = [
+    {
+      badgeEn: 'Chapter Doc • pp. 33–65',
+      badgeUr: 'باب کی ڈاکیومنٹری • ص 33–65',
+      titleEn: 'Pre-Islamic Arabia & Lineage Documentary',
+      titleUr: 'قبل از اسلام عرب اور نسب نامہ ڈاکیومنٹری',
+      noteEn: 'Pairs with early chapters for quick revision before the quiz.',
+      noteUr: 'کوئز سے پہلے ابتدائی ابواب کے مختصر اعادے کے لیے۔',
+      src: 'assets/videos/Documentary.mp4'
+    },
+    {
+      badgeEn: 'Chapter Doc • pp. 66–95',
+      badgeUr: 'باب کی ڈاکیومنٹری • ص 66–95',
+      titleEn: 'Early Guardianship & Youth Documentary',
+      titleUr: 'کفالت اور دورِ شباب ڈاکیومنٹری',
+      noteEn: 'Pairs with guardianship & youth chapters plus scholarly variant notes.',
+      noteUr: 'کفالت و شباب کے ابواب اور اختلافی اقوال کے ساتھ منسلک۔',
+      src: 'assets/videos/Documentary.mp4'
+    }
+  ];
+
   const LINEAGE_NODES = [
     {
       step: '01 • Blessed Subject',
@@ -143,9 +214,9 @@
       name: 'Prophet Muhammad ﷺ',
       urduName: 'نبی کریم محمد بن عبد اللہ ﷺ',
       arabic: 'محمد بن عبد اللہ ﷺ',
-      role: 'Born in Shi\'b Bani Hashim, Makkah; known as Al-Amin.',
+      role: "Born in Shi'b Bani Hashim, Makkah; known as Al-Amin.",
       urduRole: 'شعب ابی طالب/بنی ہاشم مکہ میں ولادت؛ الصادق اور الامین کے القاب سے معروف۔',
-      history: 'Raised in Banu Sa\'d, orphaned in childhood, cared for by grandfather Abdul Muttalib and uncle Abu Talib, witnessed Harb al-Fijar at age 15 and Hilf al-Fudul around age 20.',
+      history: "Raised in Banu Sa'd, orphaned in childhood, cared for by grandfather Abdul Muttalib and uncle Abu Talib, witnessed Harb al-Fijar at age 15 and Hilf al-Fudul around age 20.",
       urduHistory: 'بنو سعد میں پرورش، بچپن میں یتیمی، دادا عبد المطلب اور چچا ابو طالب کی کفالت، 15 سال کی عمر میں حربِ فجار اور تقریباً 20 سال میں حلف الفضول کا مشاہدہ۔',
       ref: 'Ar-Raheeq Al-Makhtum, pp. 83–95'
     },
@@ -176,12 +247,12 @@
     {
       step: '04 • Great-Grandfather',
       urduStep: '04 • پردادا',
-      name: 'Hashim (\'Amr)',
+      name: "Hashim ('Amr)",
       urduName: 'ہاشم بن عبد مناف',
       arabic: 'ہاشم بن عبد مناف',
-      role: 'Established Quraysh\'s winter/summer trade treaties (Ilaf).',
+      role: "Established Quraysh's winter/summer trade treaties (Ilaf).",
       urduRole: 'قریش کے گرما و سرما کے تجارتی معاہدے (ایلاف) قائم کیے۔',
-      history: 'Married Salma bint \'Amr of Banu Najjar in Yathrib; died in Gaza while on a trade journey to Syria.',
+      history: "Married Salma bint 'Amr of Banu Najjar in Yathrib; died in Gaza while on a trade journey to Syria.",
       urduHistory: 'یثرب میں سلمیٰ بنت عمرو سے نکاح کیا؛ شام کے تجارتی سفر میں غزہ میں وفات ہوئی۔',
       ref: 'Ar-Raheeq Al-Makhtum, pp. 76–77'
     },
@@ -193,7 +264,7 @@
       arabic: 'عبد مناف بن قصی',
       role: 'Honored elder of Quraysh; sons included Hashim, Muttalib, Nawfal & Abd Shams.',
       urduRole: 'قریش کے معزز بزرگ؛ ہاشم، مطلب، نوفل اور عبد شمس ان کے صاحبزادے تھے۔',
-      history: 'His descendants held central roles in Makkah\'s trade and hospitality.',
+      history: "His descendants held central roles in Makkah's trade and hospitality.",
       urduHistory: 'ان کی اولاد مکہ کی تجارت اور مہمان نوازی میں مرکزی مناصب پر رہی۔',
       ref: 'Ar-Raheeq Al-Makhtum, p. 76'
     },
@@ -212,12 +283,12 @@
     {
       step: '07 • Agreed Lineage Root',
       urduStep: '07 • متفقہ سلسلہ نسب',
-      name: '\'Adnan (to Ismail & Ibrahim عليهما السلام)',
+      name: "'Adnan (to Ismail & Ibrahim عليهما السلام)",
       urduName: 'عدنان (حضرت اسماعیل و ابراہیم علیہما السلام تک)',
       arabic: 'عدنان (من ذریۃ اسماعیل و ابراہیم علیہما السلام)',
       role: 'Agreed consensus point of Arab genealogists; descendant of Prophet Ismail عليه السلام.',
       urduRole: 'ماہرینِ انساب کا متفقہ سلسلہ یہاں تک ہے؛ اس سے آگے حضرت اسماعیل و ابراہیم علیہما السلام تک نسب محفوظ ہے۔',
-      history: 'Genealogists agree up to \'Adnan; beyond \'Adnan to Prophet Ismail and Prophet Ibrahim عليهما السلام is preserved in classical genealogy.',
+      history: 'Genealogists agree up to Adnan; beyond Adnan to Prophet Ismail and Prophet Ibrahim عليهما السلام is preserved in classical genealogy.',
       ref: 'Ar-Raheeq Al-Makhtum, p. 75'
     }
   ];
@@ -225,19 +296,19 @@
   const SCHOLARLY_DISPUTES = [
     {
       id: 'disp-01',
-      topic: 'Date of Birth in Rabi\' al-Awwal',
+      topic: "Date of Birth in Rabi' al-Awwal",
       urduTopic: 'ماہ ربیع الاول میں تاریخِ ولادت',
       dateContext: 'Year of the Elephant (571 CE)',
       ageContext: 'Birth (Day 1)',
-      mainView: 'Ar-Raheeq Al-Makhtum (p. 83) prefers Monday, 9 Rabi\' al-Awwal (20 or 22 April 571 CE).',
+      mainView: "Ar-Raheeq Al-Makhtum (p. 83) prefers Monday, 9 Rabi' al-Awwal (20 or 22 April 571 CE).",
       urduMain: 'الرحیق المختوم (ص 83) کے مطابق راجح قول پیر 9 ربیع الاول (20 یا 22 اپریل 571ء) ہے۔',
-      variantView: '12th of Rabi\' al-Awwal is also widely cited; 8th and 10th are occasionally mentioned.',
+      variantView: "12th of Rabi' al-Awwal is also widely cited; 8th and 10th are occasionally mentioned.",
       urduVariant: '12 ربیع الاول بھی مشہور ہے؛ 8 اور 10 تاریخ کا ذکر بھی ملتا ہے۔',
       ref: 'Ar-Raheeq Al-Makhtum, Printed p. 83'
     },
     {
       id: 'disp-02',
-      topic: 'Father Abdullah\'s Passing',
+      topic: "Father Abdullah's Passing",
       urduTopic: 'والد حضرت عبد اللہ کی وفات کا وقت',
       dateContext: 'c. 570–571 CE',
       ageContext: 'Pre-Birth / Infancy',
@@ -253,9 +324,9 @@
       urduTopic: 'شق صدر مبارک کی عمر',
       dateContext: 'c. 574–576 CE',
       ageContext: 'Age ~4–5 vs. Age 3',
-      mainView: 'Most Seerah scholars place Shaq al-Sadr in his 4th or 5th year in Banu Sa\'d (Sahih Muslim).',
+      mainView: "Most Seerah scholars place Shaq al-Sadr in his 4th or 5th year in Banu Sa'd (Sahih Muslim).",
       urduMain: 'اکثر سیرت نگاروں کے مطابق شق صدر کا واقعہ بنو سعد میں چوتھے یا پانچویں سال پیش آیا (صحیح مسلم)۔',
-      variantView: 'Ibn Ishaq\'s report places the incident in his 3rd year.',
+      variantView: "Ibn Ishaq's report places the incident in his 3rd year.",
       urduVariant: 'ابن اسحاق کی روایت میں یہ واقعہ تیسرے سال ذکر ہوا ہے۔',
       ref: 'Ar-Raheeq Al-Makhtum, Printed pp. 86–87'
     },
@@ -265,9 +336,9 @@
       urduTopic: 'سفرِ بصریٰ اور راہب بحیرا کی روایت',
       dateContext: 'c. 583 CE',
       ageContext: '12 Yrs, 2 Mos, 10 Days',
-      mainView: 'Ar-Raheeq Al-Makhtum (pp. 88–89) cites age 12 years, 2 months, 10 days, noting weakness in the narration\'s Isnad.',
+      mainView: "Ar-Raheeq Al-Makhtum (pp. 88–89) cites age 12 years, 2 months, 10 days, noting weakness in the narration's Isnad.",
       urduMain: 'الرحیق المختوم (ص 88–89) میں عمر 12 سال، 2 ماہ، 10 دن ذکر کی گئی ہے اور روایت کی سند پر علمی تنبیہ موجود ہے۔',
-      variantView: 'Clarifies Tirmidhi transmission error regarding Bilal and Abu Bakr (per Zad al-Ma\'ad).',
+      variantView: "Clarifies Tirmidhi transmission error regarding Bilal and Abu Bakr (per Zad al-Ma'ad).",
       urduVariant: 'زاد المعاد کے مطابق ترمذی کی سند میں بلال اور ابوبکر سے متعلق وہم کی وضاحت کی گئی ہے۔',
       ref: 'Ar-Raheeq Al-Makhtum, Printed pp. 88–89'
     }
@@ -277,36 +348,62 @@
     institution: 'Hyderabad Institute for Management and Science (HITMS)',
     department: 'Computer Science',
     instructor: 'Sir Hafiz Sufiyan',
+    instructorProfile: {
+      name: 'Sir Hafiz Sufiyan',
+      bio: 'Course Instructor & Project Supervisor — Academic guidance, source verification for Ar-Raheeq Al-Makhtum (pp. 33–95), and evaluation review.',
+      photo: '',
+      photoPosition: 'center 20%'
+    },
     members: [
       {
-        role: 'Website Development',
+        role: 'Team Lead • Website Development',
         name: 'Abdul Aali',
-        idOrInfo: 'Roll #: 001',
-        task: 'Core UI/UX theme styling, navigation bar, language switch, interactive Timeline, and Chapters module.'
+        idOrInfo: 'Roll #: 001 • Team Leader',
+        task: 'Team leadership & coordination, core UI/UX theme styling, navigation bar, language switch, interactive Timeline, and Chapters module.',
+        photo: '',
+        photoPosition: 'center 20%',
+        linkedin: '',
+        github: ''
       },
       {
         role: 'Website Development',
         name: 'M. Hammad',
         idOrInfo: 'Roll #: 23',
-        task: 'Places & Map integration, Research Library search, Interactive Quiz, Documentary section, and GitHub deployment.'
+        task: 'Places & Map integration, Research Library search, Interactive Quiz, Documentary section, and GitHub deployment.',
+        photo: '',
+        photoPosition: 'center 20%',
+        linkedin: '',
+        github: ''
       },
       {
         role: 'Research',
         name: 'M. Lakhmeer Allam',
         idOrInfo: 'Roll #: 27',
-        task: 'Historical research and data collection on the first 20 years of the Seerah.'
+        task: 'Historical research and data collection on the first 20 years of the Seerah.',
+        photo: '',
+        photoPosition: 'center 20%',
+        linkedin: '',
+        github: ''
       },
       {
         role: 'Research',
         name: 'M. Rafay',
         idOrInfo: 'Roll #: 30',
-        task: 'Historical research, source verification, and event documentation.'
+        task: 'Historical research, source verification, and event documentation.',
+        photo: '',
+        photoPosition: 'center 20%',
+        linkedin: '',
+        github: ''
       },
       {
         role: 'Research',
         name: 'M. Waqar',
         idOrInfo: 'Roll #: 35',
-        task: 'Historical research and compilation of verified timeline details.'
+        task: 'Historical research and compilation of verified timeline details.',
+        photo: '',
+        photoPosition: 'center 20%',
+        linkedin: '',
+        github: ''
       }
     ]
   };
@@ -315,9 +412,130 @@
     return JSON.parse(JSON.stringify(DEFAULT_TEAM_DATA));
   }
 
+  function isSafeUrl(url) {
+    return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+  }
+
+  function isAdminUnlocked() {
+    return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+  }
+
+  function getInitials(name = '') {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    return parts.length ? parts.slice(0, 2).map((p) => p[0].toUpperCase()).join('') : 'TM';
+  }
+
+  function renderAvatarHTML(name, photo, pos) {
+    const { escapeHTML } = window.SeerahApp;
+    const initials = escapeHTML(getInitials(name));
+    const safe = photo && (isSafeUrl(photo) || photo.startsWith('data:image/') || photo.startsWith('assets/'))
+      ? escapeHTML(photo)
+      : '';
+    if (!safe) {
+      return `<div class="member-avatar-wrap" aria-hidden="true"><span class="member-initials">${initials}</span></div>`;
+    }
+    return `
+      <div class="member-avatar-wrap">
+        <img
+          src="${safe}"
+          alt="${escapeHTML(name)} portrait"
+          style="object-position:${escapeHTML(pos || 'center 20%')};"
+          onerror="const p=this.parentElement;if(p){p.innerHTML='<span class=&quot;member-initials&quot;>${initials}</span>';}"
+        />
+      </div>
+    `;
+  }
+
+  function getChapterDoc(chap) {
+    if (chap && chap.doc && typeof chap.doc === 'object') {
+      return { ...CHAPTER_DOCS[0], ...chap.doc };
+    }
+    const num = Number(chap?.number || chap?.id || 1);
+    return num <= 5 ? CHAPTER_DOCS[0] : CHAPTER_DOCS[1];
+  }
+
+  function getTimelineDoc(ev, index = 0) {
+    if (ev && ev.doc && typeof ev.doc === 'object') {
+      return { ...TIMELINE_DOCS[index % TIMELINE_DOCS.length], ...ev.doc };
+    }
+    const t = `${ev?.ageLabel || ''} ${ev?.title || ''}`.toLowerCase();
+    if (t.includes('elephant') || t.includes('birth') || t.includes('571')) return TIMELINE_DOCS[0];
+    if (t.includes("sa'd") || t.includes('shaq') || t.includes('0–5')) return TIMELINE_DOCS[1];
+    if (t.includes('busra') || t.includes('fijar') || t.includes('fudul') || t.includes('20')) return TIMELINE_DOCS[2];
+    return TIMELINE_DOCS[index % TIMELINE_DOCS.length];
+  }
+
+  function renderInlineDocBox(doc, contextType = 'chapter') {
+    const { escapeHTML, isUrdu } = window.SeerahApp;
+    const ur = isUrdu();
+    const item = doc || (contextType === 'timeline' ? TIMELINE_DOCS[0] : CHAPTER_DOCS[0]);
+    const badge = ur ? (item.badgeUr || item.badgeEn) : (item.badgeEn || item.badgeUr);
+    const title = ur ? (item.titleUr || item.titleEn) : (item.titleEn || item.titleUr);
+    const note = ur ? (item.noteUr || item.noteEn) : (item.noteEn || item.noteUr);
+    const src = item.src || 'assets/videos/Documentary.mp4';
+
+    return `
+      <div class="doc-box-card inline-doc-slot" data-doc-type="${escapeHTML(contextType)}">
+        <span class="doc-box-badge">${escapeHTML(badge)}</span>
+        <h4 class="doc-box-title">${escapeHTML(title)}</h4>
+        <p class="doc-box-meta">${escapeHTML(note)}</p>
+        <div class="inline-doc-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn btn-outline-dark btn-sm doc-inline-preview-btn" data-doc-title="${escapeHTML(title)}" data-doc-note="${escapeHTML(note)}" data-doc-src="${escapeHTML(src)}">
+            ${ur ? 'پریویو دیکھیں' : 'Preview Clip'}
+          </button>
+          <button type="button" class="btn btn-amber btn-sm doc-inline-full-btn" data-doc-src="${escapeHTML(src)}">
+            ${ur ? 'مکمل ڈاکیومنٹری' : 'Full Player'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  let docDelegationBound = false;
+  function bindInlineDocEvents() {
+    if (docDelegationBound) return;
+    docDelegationBound = true;
+
+    document.addEventListener('click', (e) => {
+      const previewBtn = e.target.closest('.doc-inline-preview-btn');
+      if (previewBtn) {
+        const { escapeHTML, isUrdu, openModal } = window.SeerahApp;
+        const ur = isUrdu();
+        const title = previewBtn.dataset.docTitle || (ur ? 'ڈاکیومنٹری پریویو' : 'Documentary Preview');
+        const note = previewBtn.dataset.docNote || '';
+        const src = previewBtn.dataset.docSrc || 'assets/videos/Documentary.mp4';
+
+        openModal(
+          title,
+          `
+          <p>${escapeHTML(note)}</p>
+          <video controls preload="metadata" style="width:100%;border-radius:10px;background:#07131f;">
+            <source src="${escapeHTML(src)}" type="video/mp4" />
+          </video>
+          `
+        );
+        return;
+      }
+
+      const fullBtn = e.target.closest('.doc-inline-full-btn');
+      if (fullBtn) {
+        const src = fullBtn.dataset.docSrc;
+        const video = document.getElementById('seerah-video-player');
+        if (video && src) {
+          video.dataset.localLoaded = 'true';
+          video.src = src;
+          video.load();
+        }
+        openSection('documentary');
+      }
+    });
+  }
+
   let allChapters = [];
   let activeChapterId = null;
   let allPersonalities = [];
+  let activeRoleFilter = 'all';
+  let pendingPhotoTarget = null;
 
   window.SeerahApp = {
     isUrdu() {
@@ -341,6 +559,10 @@
       }
       return response.json();
     },
+
+    getChapterDoc,
+    getTimelineDoc,
+    renderInlineDocBox,
 
     openModal(title, htmlContent) {
       const backdrop = document.getElementById('modal-backdrop');
@@ -385,11 +607,6 @@
         el.innerHTML = dict[key];
       }
     });
-
-    const editTeamBtn = document.getElementById('btn-open-team-editor');
-    if (editTeamBtn && dict.editTeamBtn) {
-      editTeamBtn.textContent = dict.editTeamBtn;
-    }
 
     const chapterSearch = document.getElementById('chapter-search');
     if (chapterSearch) {
@@ -519,13 +736,11 @@
     sheet.innerHTML = buildPrintHandoutHTML();
 
     document.body.classList.add('printing-handout');
-
     const cleanup = () => {
       document.body.classList.remove('printing-handout');
       window.removeEventListener('afterprint', cleanup);
     };
     window.addEventListener('afterprint', cleanup);
-
     window.print();
     setTimeout(cleanup, 1200);
   }
@@ -544,9 +759,7 @@
 
     const printBtn = document.getElementById('btn-print-summary');
     if (printBtn) {
-      printBtn.addEventListener('click', () => {
-        printDataHandout();
-      });
+      printBtn.addEventListener('click', () => printDataHandout());
     }
   }
 
@@ -669,20 +882,10 @@
       ? allChapters
       : allChapters.filter((ch) => {
           const text = [
-            ch.number,
-            ch.title,
-            ch.urduTitle,
-            ch.arabicTitle,
-            ch.pageRange,
-            ch.summary,
-            ch.urduSummary,
-            ch.historicalLesson,
-            ch.urduHistoricalLesson,
-            ...(ch.keyPoints || []),
-            ...(ch.urduKeyPoints || [])
-          ]
-            .join(' ')
-            .toLowerCase();
+            ch.number, ch.title, ch.urduTitle, ch.arabicTitle, ch.pageRange,
+            ch.summary, ch.urduSummary, ch.historicalLesson, ch.urduHistoricalLesson,
+            ...(ch.keyPoints || []), ...(ch.urduKeyPoints || [])
+          ].join(' ').toLowerCase();
           return text.includes(q);
         });
 
@@ -711,6 +914,7 @@
         ? chap.urduKeyPoints
         : (chap.keyPoints || []);
       const pointsHTML = keyPoints.map((pt) => `<li>${escapeHTML(pt)}</li>`).join('');
+      const chapterDocHTML = renderInlineDocBox(getChapterDoc(chap), 'chapter');
 
       panelContainer.innerHTML = `
         <div class="real-photo-box" style="height:120px;">
@@ -729,29 +933,28 @@
         <div class="chapter-lesson-box">
           <strong>${ur ? 'تاریخی سبق:' : 'Historical Takeaway:'}</strong> ${escapeHTML(lesson)}
         </div>
+        ${chapterDocHTML}
         <div class="timeline-footer">
           <span><strong>${ur ? 'حوالہ:' : 'Reference:'}</strong> ${escapeHTML(chap.reference)}</span>
           <button type="button" class="btn btn-outline-dark btn-sm" id="btn-chapter-popup">${ur ? 'پاپ اپ' : 'Popup View'}</button>
         </div>
       `;
 
-      const popupBtn = document.getElementById('btn-chapter-popup');
-      if (popupBtn) {
-        popupBtn.addEventListener('click', () => {
-          openModal(
-            `${ur ? 'باب' : 'Chapter'} ${chap.number}: ${title}`,
-            `
-            <p class="chapter-detail-arabic" lang="ar" dir="rtl">${escapeHTML(chap.arabicTitle)}</p>
-            <p><span class="page-ref-tag">${escapeHTML(chap.pageRange)}</span></p>
-            <p>${escapeHTML(summary)}</p>
-            <h4>${ur ? 'اہم نکات' : 'Key Points'}</h4>
-            <ul class="chapter-keypoints">${pointsHTML}</ul>
-            <div class="chapter-lesson-box"><strong>${ur ? 'سبق:' : 'Lesson:'}</strong> ${escapeHTML(lesson)}</div>
-            <p class="person-footer"><strong>${ur ? 'حوالہ:' : 'Reference:'}</strong> ${escapeHTML(chap.reference)}</p>
+      document.getElementById('btn-chapter-popup')?.addEventListener('click', () => {
+        openModal(
+          `${ur ? 'باب' : 'Chapter'} ${chap.number}: ${title}`,
           `
-          );
-        });
-      }
+          <p class="chapter-detail-arabic" lang="ar" dir="rtl">${escapeHTML(chap.arabicTitle)}</p>
+          <p><span class="page-ref-tag">${escapeHTML(chap.pageRange)}</span></p>
+          <p>${escapeHTML(summary)}</p>
+          <h4>${ur ? 'اہم نکات' : 'Key Points'}</h4>
+          <ul class="chapter-keypoints">${pointsHTML}</ul>
+          <div class="chapter-lesson-box"><strong>${ur ? 'سبق:' : 'Lesson:'}</strong> ${escapeHTML(lesson)}</div>
+          ${chapterDocHTML}
+          <p class="person-footer"><strong>${ur ? 'حوالہ:' : 'Reference:'}</strong> ${escapeHTML(chap.reference)}</p>
+          `
+        );
+      });
     }
 
     tabsContainer.innerHTML = '';
@@ -783,10 +986,7 @@
     if (!panelContainer) return;
 
     const { escapeHTML, loadJSON } = window.SeerahApp;
-
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => renderChaptersUI(e.target.value));
-    }
+    searchInput?.addEventListener('input', (e) => renderChaptersUI(e.target.value));
 
     try {
       const chapters = await loadJSON('data/chapters.json');
@@ -943,7 +1143,6 @@
     if (!grid) return;
 
     const { escapeHTML, loadJSON } = window.SeerahApp;
-
     try {
       const people = await loadJSON('data/personalities.json');
       allPersonalities = Array.isArray(people) ? people : [];
@@ -978,26 +1177,22 @@
       if (!video.dataset.localLoaded) overlay.classList.remove('hidden');
     });
 
-    if (fileInput) {
-      fileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        video.dataset.localLoaded = 'true';
-        video.src = URL.createObjectURL(file);
-        video.load();
-        overlay.classList.add('hidden');
-        if (durationBadge) durationBadge.textContent = file.name;
-      });
-    }
+    fileInput?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      video.dataset.localLoaded = 'true';
+      video.src = URL.createObjectURL(file);
+      video.load();
+      overlay.classList.add('hidden');
+      if (durationBadge) durationBadge.textContent = file.name;
+    });
 
-    if (fullscreenBtn) {
-      fullscreenBtn.addEventListener('click', async () => {
-        try {
-          if (video.requestFullscreen) await video.requestFullscreen();
-          else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
-        } catch (_) {}
-      });
-    }
+    fullscreenBtn?.addEventListener('click', async () => {
+      try {
+        if (video.requestFullscreen) await video.requestFullscreen();
+        else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+      } catch (_) {}
+    });
   }
 
   function getTeamData() {
@@ -1005,13 +1200,33 @@
       const saved = localStorage.getItem(TEAM_STORAGE_KEY);
       if (!saved) return cloneTeamDefaults();
       const parsed = JSON.parse(saved);
+      const defaults = cloneTeamDefaults();
+      const members = Array.isArray(parsed.members) && parsed.members.length
+        ? parsed.members.map((m, idx) => ({
+            role: m.role || defaults.members[idx]?.role || 'Research',
+            name: m.name || defaults.members[idx]?.name || `Member ${idx + 1}`,
+            idOrInfo: m.idOrInfo || defaults.members[idx]?.idOrInfo || '',
+            task: m.task || defaults.members[idx]?.task || '',
+            photo: m.photo || defaults.members[idx]?.photo || '',
+            photoPosition: m.photoPosition || defaults.members[idx]?.photoPosition || 'center 20%',
+            linkedin: m.linkedin || '',
+            github: m.github || ''
+          }))
+        : defaults.members;
+
+      const instructorName = parsed.instructor || defaults.instructor;
+      const instructorProfile = {
+        ...defaults.instructorProfile,
+        ...(parsed.instructorProfile || {}),
+        name: (parsed.instructorProfile && parsed.instructorProfile.name) || instructorName
+      };
+
       return {
-        institution: parsed.institution || DEFAULT_TEAM_DATA.institution,
-        department: parsed.department || DEFAULT_TEAM_DATA.department,
-        instructor: parsed.instructor || DEFAULT_TEAM_DATA.instructor,
-        members: Array.isArray(parsed.members) && parsed.members.length
-          ? parsed.members
-          : cloneTeamDefaults().members
+        institution: parsed.institution || defaults.institution,
+        department: parsed.department || defaults.department,
+        instructor: instructorProfile.name || instructorName,
+        instructorProfile,
+        members
       };
     } catch (_) {
       return cloneTeamDefaults();
@@ -1022,14 +1237,41 @@
     localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(data));
   }
 
+  function syncAdminControls() {
+    const unlocked = isAdminUnlocked();
+    const badge = document.getElementById('team-mode-badge');
+    const loginBtn = document.getElementById('btn-toggle-admin');
+    const dict = I18N[window.SeerahApp.isUrdu() ? 'ur' : 'en'];
+
+    if (badge) {
+      badge.textContent = unlocked ? 'Admin Mode' : dict.teamPublicView;
+      badge.classList.toggle('is-admin', unlocked);
+    }
+    if (loginBtn) {
+      loginBtn.textContent = unlocked ? 'Lock Admin' : dict.adminLoginBtn;
+    }
+    document.querySelectorAll('#team .team-admin-only').forEach((el) => {
+      el.hidden = !unlocked;
+    });
+  }
+
+  function matchesTeamRoleFilter(role, filter) {
+    if (!filter || filter === 'all') return true;
+    return String(role || '').toLowerCase().includes(String(filter).toLowerCase());
+  }
+
   function renderTeamSection() {
     const teamGrid = document.getElementById('team-grid');
     const metaDisplay = document.getElementById('course-meta-display');
+    const spotlight = document.getElementById('instructor-spotlight');
     if (!teamGrid) return;
 
-    const { escapeHTML, isUrdu } = window.SeerahApp;
+    const { escapeHTML, isUrdu, openModal } = window.SeerahApp;
     const ur = isUrdu();
+    const unlocked = isAdminUnlocked();
     const data = getTeamData();
+
+    syncAdminControls();
 
     if (metaDisplay) {
       metaDisplay.innerHTML = ur
@@ -1037,21 +1279,209 @@
         : `<strong>Institution:</strong> ${escapeHTML(data.institution)} &bull; <strong>Department:</strong> ${escapeHTML(data.department)} &bull; <strong>Instructor:</strong> ${escapeHTML(data.instructor)}`;
     }
 
-    teamGrid.innerHTML = data.members
+    if (spotlight) {
+      const inst = data.instructorProfile || {};
+      spotlight.innerHTML = `
+        ${renderAvatarHTML(inst.name || data.instructor, inst.photo, inst.photoPosition)}
+        <div>
+          <span class="instructor-label">${ur ? 'کورس انسٹرکٹر و نگران' : 'Course Instructor & Supervisor'}</span>
+          <h3 class="instructor-name">${escapeHTML(inst.name || data.instructor)}</h3>
+          <p class="instructor-meta">${escapeHTML(data.institution)} • ${escapeHTML(data.department)}</p>
+          <p class="team-member-task">${escapeHTML(inst.bio || '')}</p>
+          ${unlocked ? `<div class="team-card-actions"><button type="button" class="team-photo-mini-btn btn-instructor-photo">${ur ? 'تصویر بدلیں' : 'Upload Photo'}</button></div>` : ''}
+        </div>
+      `;
+
+      spotlight.querySelector('.btn-instructor-photo')?.addEventListener('click', () => {
+        triggerTeamPhotoPicker({ type: 'instructor' });
+      });
+    }
+
+    const filteredMembers = data.members
+      .map((m, idx) => ({ m, idx }))
+      .filter(({ m }) => matchesTeamRoleFilter(m.role, activeRoleFilter));
+
+    teamGrid.innerHTML = filteredMembers
       .map(
-        (m) => `
+        ({ m, idx }) => `
         <article class="team-card">
-          <span class="team-role-badge">${escapeHTML(getLocalizedRole(m.role, ur))}</span>
-          <h3 class="team-member-name">${escapeHTML(m.name)}</h3>
-          <p class="team-member-meta">${escapeHTML(m.idOrInfo)}</p>
+          <div class="team-card-top">
+            ${renderAvatarHTML(m.name, m.photo, m.photoPosition)}
+            <div>
+              <span class="team-role-badge">${escapeHTML(getLocalizedRole(m.role, ur))}</span>
+              <h3 class="team-member-name">${escapeHTML(m.name)}</h3>
+              <p class="team-member-meta">${escapeHTML(m.idOrInfo)}</p>
+            </div>
+          </div>
           <p class="team-member-task">${escapeHTML(m.task)}</p>
+          <div class="team-card-actions">
+            ${isSafeUrl(m.linkedin) ? `<a class="social-link-pill" href="${escapeHTML(m.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ''}
+            ${isSafeUrl(m.github) ? `<a class="social-link-pill secondary" href="${escapeHTML(m.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ''}
+            <button type="button" class="social-link-pill secondary btn-team-details" data-idx="${idx}">${ur ? 'تفصیل' : 'Details'}</button>
+            ${unlocked ? `<button type="button" class="team-photo-mini-btn btn-team-photo" data-idx="${idx}">${ur ? 'تصویر' : 'Photo'}</button>` : ''}
+          </div>
         </article>
       `
       )
       .join('');
+
+    teamGrid.querySelectorAll('.btn-team-details').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = data.members[Number(btn.dataset.idx)];
+        if (!m) return;
+        openModal(
+          m.name,
+          `
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px;">
+            ${renderAvatarHTML(m.name, m.photo, m.photoPosition)}
+            <div>
+              <span class="team-role-badge">${escapeHTML(getLocalizedRole(m.role, ur))}</span>
+              <p style="margin:2px 0 0;font-weight:700;">${escapeHTML(m.idOrInfo)}</p>
+            </div>
+          </div>
+          <p>${escapeHTML(m.task)}</p>
+          <div class="team-card-actions" style="margin-top:12px;">
+            ${isSafeUrl(m.linkedin) ? `<a class="social-link-pill" href="${escapeHTML(m.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ''}
+            ${isSafeUrl(m.github) ? `<a class="social-link-pill secondary" href="${escapeHTML(m.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ''}
+          </div>
+          `
+        );
+      });
+    });
+
+    teamGrid.querySelectorAll('.btn-team-photo').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!isAdminUnlocked()) return;
+        triggerTeamPhotoPicker({ type: 'member', index: Number(btn.dataset.idx) });
+      });
+    });
+  }
+
+  function readFileAsCompressedDataURL(file, maxSide = 360, quality = 0.72) {
+    return new Promise((resolve) => {
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+
+      img.onload = () => {
+        try {
+          const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            URL.revokeObjectURL(objectUrl);
+            return resolve('');
+          }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const out = canvas.toDataURL('image/jpeg', quality);
+          URL.revokeObjectURL(objectUrl);
+          resolve(out);
+        } catch (_) {
+          URL.revokeObjectURL(objectUrl);
+          resolve('');
+        }
+      };
+
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      };
+
+      img.src = objectUrl;
+    });
+  }
+
+function triggerTeamPhotoPicker(target) {
+    if (!isAdminUnlocked()) return;
+
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.style.display = 'none';
+    document.body.appendChild(input);
+
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      input.remove();
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || '');
+        if (!dataUrl.startsWith('data:image/')) return;
+
+        const latest = getTeamData();
+        if (target.type === 'instructor') {
+          latest.instructorProfile = {
+            ...(latest.instructorProfile || {}),
+            photo: dataUrl
+          };
+        } else if (typeof target.index === 'number' && latest.members[target.index]) {
+          latest.members[target.index].photo = dataUrl;
+        }
+
+        try {
+          localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(latest));
+        } catch (err) {
+          alert('Photo bohot badi hai — choti image (under 1MB) use karein.');
+          return;
+        }
+
+        renderTeamSection();
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    input.click();
+  }
+
+  function openAdminLoginModal() {
+    if (isAdminUnlocked()) {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      renderTeamSection();
+      return;
+    }
+
+    window.SeerahApp.openModal(
+      'Admin Login',
+      `
+      <form id="team-admin-form" class="admin-auth-box">
+        <div class="edit-form-field">
+          <label for="team-admin-pin">Admin PIN</label>
+          <input id="team-admin-pin" type="password" inputmode="numeric" required />
+        </div>
+        <p id="team-admin-err" class="admin-auth-error" hidden>Incorrect PIN.</p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-amber btn-sm">Unlock</button>
+        </div>
+      </form>
+      `
+    );
+
+    document.getElementById('team-admin-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('team-admin-pin')?.value === ADMIN_PIN) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+        window.SeerahApp.closeModal();
+        renderTeamSection();
+      } else {
+        const err = document.getElementById('team-admin-err');
+        if (err) err.hidden = false;
+      }
+    });
   }
 
   function openTeamEditorModal() {
+    if (!isAdminUnlocked()) {
+      openAdminLoginModal();
+      return;
+    }
+
     const { escapeHTML, openModal, closeModal } = window.SeerahApp;
     const data = getTeamData();
 
@@ -1077,13 +1507,35 @@
               <label for="m-task-${i}">Responsibility / Contribution</label>
               <input id="m-task-${i}" type="text" value="${escapeHTML(m.task)}" />
             </div>
+            <div class="edit-form-field">
+              <label for="m-linkedin-${i}">LinkedIn URL</label>
+              <input id="m-linkedin-${i}" type="url" placeholder="https://linkedin.com/in/..." value="${escapeHTML(m.linkedin || '')}" />
+            </div>
+            <div class="edit-form-field">
+              <label for="m-github-${i}">GitHub URL</label>
+              <input id="m-github-${i}" type="url" placeholder="https://github.com/..." value="${escapeHTML(m.github || '')}" />
+            </div>
+            <div class="edit-form-field">
+              <label for="m-photo-${i}">Photo Path / URL</label>
+              <input id="m-photo-${i}" type="text" value="${escapeHTML(m.photo || '')}" />
+            </div>
+            <div class="edit-form-field">
+              <label for="m-pos-${i}">Photo Framing</label>
+              <select id="m-pos-${i}">
+                <option value="center 20%" ${m.photoPosition === 'center 20%' ? 'selected' : ''}>Portrait / Top</option>
+                <option value="center center" ${m.photoPosition === 'center center' ? 'selected' : ''}>Center</option>
+                <option value="center top" ${m.photoPosition === 'center top' ? 'selected' : ''}>Top Edge</option>
+              </select>
+            </div>
           </div>
         </div>
       `
       )
       .join('');
 
-    const formHTML = `
+    openModal(
+      'Edit Project Team & Course Details',
+      `
       <form id="team-editor-form">
         <div class="edit-form-grid">
           <div class="edit-form-field">
@@ -1105,51 +1557,94 @@
           <button type="submit" class="btn btn-amber btn-sm">Save Team Changes</button>
         </div>
       </form>
-    `;
+      `
+    );
 
-    openModal('Edit Project Team & Course Details', formHTML);
+    document.getElementById('btn-reset-team')?.addEventListener('click', () => {
+      localStorage.removeItem(TEAM_STORAGE_KEY);
+      renderTeamSection();
+      closeModal();
+    });
 
-    const form = document.getElementById('team-editor-form');
-    const resetBtn = document.getElementById('btn-reset-team');
+    document.getElementById('team-editor-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const instructorName = document.getElementById('edit-instructor').value.trim();
+      const updatedMembers = data.members.map((orig, i) => ({
+        role: document.getElementById(`m-role-${i}`).value.trim(),
+        name: document.getElementById(`m-name-${i}`).value.trim(),
+        idOrInfo: document.getElementById(`m-info-${i}`).value.trim(),
+        task: document.getElementById(`m-task-${i}`).value.trim(),
+        linkedin: document.getElementById(`m-linkedin-${i}`).value.trim(),
+        github: document.getElementById(`m-github-${i}`).value.trim(),
+        photo: document.getElementById(`m-photo-${i}`).value.trim(),
+        photoPosition: document.getElementById(`m-pos-${i}`).value || orig.photoPosition || 'center 20%'
+      }));
 
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        localStorage.removeItem(TEAM_STORAGE_KEY);
-        renderTeamSection();
-        closeModal();
+      saveTeamData({
+        institution: document.getElementById('edit-institution').value.trim(),
+        department: document.getElementById('edit-department').value.trim(),
+        instructor: instructorName,
+        instructorProfile: { ...data.instructorProfile, name: instructorName },
+        members: updatedMembers
       });
-    }
 
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const updatedMembers = data.members.map((_, i) => ({
-          role: document.getElementById(`m-role-${i}`).value.trim(),
-          name: document.getElementById(`m-name-${i}`).value.trim(),
-          idOrInfo: document.getElementById(`m-info-${i}`).value.trim(),
-          task: document.getElementById(`m-task-${i}`).value.trim()
-        }));
-
-        saveTeamData({
-          institution: document.getElementById('edit-institution').value.trim(),
-          department: document.getElementById('edit-department').value.trim(),
-          instructor: document.getElementById('edit-instructor').value.trim(),
-          members: updatedMembers
-        });
-
-        renderTeamSection();
-        closeModal();
-      });
-    }
+      renderTeamSection();
+      closeModal();
+    });
   }
 
   function initTeamSection() {
     renderTeamSection();
-    const editBtn = document.getElementById('btn-open-team-editor');
-    if (editBtn) editBtn.addEventListener('click', openTeamEditorModal);
+
+    document.getElementById('btn-toggle-admin')?.addEventListener('click', openAdminLoginModal);
+    document.getElementById('btn-open-team-editor')?.addEventListener('click', openTeamEditorModal);
+
+    document.getElementById('btn-export-team-json')?.addEventListener('click', () => {
+      if (!isAdminUnlocked()) return;
+      const blob = new Blob([JSON.stringify(getTeamData(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'team.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    const importInput = document.getElementById('import-team-json-input');
+    importInput?.addEventListener('change', () => {
+      if (!isAdminUnlocked()) return;
+      const file = importInput.files && importInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const current = getTeamData();
+          saveTeamData({
+            ...current,
+            ...parsed,
+            instructorProfile: { ...current.instructorProfile, ...(parsed.instructorProfile || {}) }
+          });
+          renderTeamSection();
+        } catch (_) {}
+      };
+      reader.readAsText(file);
+      importInput.value = '';
+    });
+
+    document.querySelectorAll('#team-role-filters [data-team-role]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeRoleFilter = btn.dataset.teamRole || 'all';
+        document.querySelectorAll('#team-role-filters [data-team-role]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderTeamSection();
+      });
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    bindInlineDocEvents();
     checkProtocolBadge();
     initNavigation();
     initModal();
@@ -1159,4 +1654,4 @@
     initDocumentaryPlayer();
     initTeamSection();
   });
-})();s
+})();
